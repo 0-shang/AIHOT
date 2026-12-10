@@ -343,18 +343,35 @@ export class RocketsDataPipeline {
       };
     }
 
-    // 重新按胜率降序、净胜分降序排序
+    // 重新按胜场优势、胜率、净胜分排序
     entries.sort((a, b) => {
+      // 1. 优先比净胜场 (胜场 - 负场)
+      const diffWinsA = a.wins - a.losses;
+      const diffWinsB = b.wins - b.losses;
+      if (diffWinsB !== diffWinsA) return diffWinsB - diffWinsA;
+
+      // 2. 净胜场相同时比胜率
       const pctA = parseFloat(a.winPct || "0");
       const pctB = parseFloat(b.winPct || "0");
       if (pctB !== pctA) return pctB - pctA;
+
+      // 3. 胜率也相同时比净胜分
       const diffA = parseFloat(a.diff || "0");
       const diffB = parseFloat(b.diff || "0");
       return diffB - diffA;
     });
 
+    const leaderWins = entries[0]?.wins ?? 0;
+    const leaderLosses = entries[0]?.losses ?? 0;
+
     entries.forEach((e, idx) => {
       e.rank = idx + 1;
+      if (idx === 0) {
+        e.gamesBehind = "-";
+      } else {
+        const gb = ((leaderWins - e.wins) + (e.losses - leaderLosses)) / 2;
+        e.gamesBehind = gb <= 0 ? "-" : (Number.isInteger(gb) ? String(gb) : gb.toFixed(1));
+      }
     });
 
     const newRocketsRank = entries.findIndex((e) => e.isRockets || e.abbr === "HOU") + 1;
@@ -407,7 +424,7 @@ export class RocketsDataPipeline {
   async getStandings(): Promise<StandingsData> {
     const now = Date.now();
     // 内存缓存 15 分钟内直接返回
-    if (this.memoryStandings && this.memoryStandings.entries?.length >= 10 && (now - this.lastStandingsCheckMs < 15 * 60 * 1000)) {
+    if (this.memoryStandings && this.memoryStandings.entries?.length >= 10 && this.memoryStandings.eastEntries?.length && (now - this.lastStandingsCheckMs < 15 * 60 * 1000)) {
       return this.memoryStandings;
     }
 

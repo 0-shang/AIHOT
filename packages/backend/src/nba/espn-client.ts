@@ -364,7 +364,69 @@ export class EspnClient {
     }
   }
 
-  /** 获取西部联盟战绩排名 */
+  private parseConferenceEntries(confNode: any): TeamStandingItem[] {
+    const entries: TeamStandingItem[] = [];
+    (confNode?.standings?.entries || []).forEach((e: any, idx: number) => {
+      const statsMap: Record<string, string> = {};
+      for (const s of e.stats || []) {
+        statsMap[s.name] = s.displayValue ?? String(s.value ?? "");
+      }
+
+      const abbr = (e.team?.abbreviation || "").toUpperCase();
+      const isRockets = abbr === "HOU" || e.team?.id === ROCKETS_TEAM_ID;
+      const rank = idx + 1;
+
+      const info = NBA_TEAMS_INFO[abbr];
+      const teamName = info ? `${info.city}${info.name}` : e.team?.displayName || abbr;
+
+      entries.push({
+        id: e.team?.id || String(idx),
+        rank,
+        name: teamName,
+        city: info?.city || e.team?.location || "",
+        abbr,
+        logo: e.team?.logos?.[0]?.href || `https://a.espncdn.com/i/teamlogos/nba/500/${abbr.toLowerCase()}.png`,
+        wins: Number(statsMap["wins"] || 0),
+        losses: Number(statsMap["losses"] || 0),
+        winPct: statsMap["winPercent"] || ".000",
+        gamesBehind: statsMap["gamesBehind"] || "-",
+        streak: statsMap["streak"] || "-",
+        lastTen: statsMap["Last Ten Games"] || "-",
+        homeRecord: statsMap["Home"] || "-",
+        awayRecord: statsMap["Road"] || "-",
+        pointsFor: Number(statsMap["pointsFor"] || 0),
+        pointsAgainst: Number(statsMap["pointsAgainst"] || 0),
+        diff: statsMap["pointDifferential"] || statsMap["differential"] || "0",
+        isRockets,
+      });
+    });
+
+    entries.sort((a, b) => {
+      const diffWinsA = a.wins - a.losses;
+      const diffWinsB = b.wins - b.losses;
+      if (diffWinsB !== diffWinsA) return diffWinsB - diffWinsA;
+      const pctA = a.wins + a.losses > 0 ? a.wins / (a.wins + a.losses) : 0;
+      const pctB = b.wins + b.losses > 0 ? b.wins / (b.wins + b.losses) : 0;
+      if (pctB !== pctA) return pctB - pctA;
+      return parseFloat(b.diff || "0") - parseFloat(a.diff || "0");
+    });
+
+    const leaderWins = entries[0]?.wins ?? 0;
+    const leaderLosses = entries[0]?.losses ?? 0;
+    entries.forEach((e, i) => {
+      e.rank = i + 1;
+      if (i === 0) {
+        e.gamesBehind = "-";
+      } else {
+        const gb = ((leaderWins - e.wins) + (e.losses - leaderLosses)) / 2;
+        e.gamesBehind = gb <= 0 ? "-" : (Number.isInteger(gb) ? String(gb) : gb.toFixed(1));
+      }
+    });
+
+    return entries;
+  }
+
+  /** 获取东西部联盟战绩排名 */
   async fetchStandings(): Promise<StandingsData> {
     try {
       const url = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings";
@@ -373,58 +435,13 @@ export class EspnClient {
 
       const data = (await res.json()) as any;
       const west = data.children?.find((c: any) => c.name?.includes("Western"));
-      const entries: TeamStandingItem[] = [];
-
-      let rocketsRank: number | undefined;
-
-      (west?.standings?.entries || []).forEach((e: any, idx: number) => {
-        const statsMap: Record<string, string> = {};
-        for (const s of e.stats || []) {
-          statsMap[s.name] = s.displayValue ?? String(s.value ?? "");
-        }
-
-        const abbr = (e.team?.abbreviation || "").toUpperCase();
-        const isRockets = abbr === "HOU" || e.team?.id === ROCKETS_TEAM_ID;
-        const rank = idx + 1;
-        if (isRockets) rocketsRank = rank;
-
-        const info = NBA_TEAMS_INFO[abbr];
-        const teamName = info ? `${info.city}${info.name}` : e.team?.displayName || abbr;
-
-        entries.push({
-          id: e.team?.id || String(idx),
-          rank,
-          name: teamName,
-          city: info?.city || e.team?.location || "",
-          abbr,
-          logo: e.team?.logos?.[0]?.href || `https://a.espncdn.com/i/teamlogos/nba/500/${abbr.toLowerCase()}.png`,
-          wins: Number(statsMap["wins"] || 0),
-          losses: Number(statsMap["losses"] || 0),
-          winPct: statsMap["winPercent"] || ".000",
-          gamesBehind: statsMap["gamesBehind"] || "-",
-          streak: statsMap["streak"] || "-",
-          lastTen: statsMap["Last Ten Games"] || "-",
-          homeRecord: statsMap["Home"] || "-",
-          awayRecord: statsMap["Road"] || "-",
-          pointsFor: Number(statsMap["pointsFor"] || 0),
-          pointsAgainst: Number(statsMap["pointsAgainst"] || 0),
-          diff: statsMap["pointDifferential"] || statsMap["differential"] || "0",
-          isRockets,
-        });
-      });
-      entries.sort((a, b) => {
-        const pctA = a.wins + a.losses > 0 ? a.wins / (a.wins + a.losses) : 0;
-        const pctB = b.wins + b.losses > 0 ? b.wins / (b.wins + b.losses) : 0;
-        if (pctB !== pctA) return pctB - pctA;
-        return parseFloat(b.diff || "0") - parseFloat(a.diff || "0");
-      });
-      entries.forEach((e, i) => {
-        e.rank = i + 1;
-      });
+      const east = data.children?.find((c: any) => c.name?.includes("Eastern"));
+      const entries = this.parseConferenceEntries(west);
+      const eastEntries = this.parseConferenceEntries(east);
 
       const isRegularSeason = new Date().getTime() >= new Date("2026-10-21T00:00:00Z").getTime();
       const rocketsIdx = entries.findIndex((e) => e.isRockets || e.abbr === "HOU");
-      if (rocketsIdx !== -1) rocketsRank = rocketsIdx + 1;
+      const rocketsRank = rocketsIdx !== -1 ? rocketsIdx + 1 : undefined;
 
       return {
         conference: "西部联盟 (Western Conference)",
@@ -433,6 +450,7 @@ export class EspnClient {
         isOffseason: !isRegularSeason,
         rocketsRank,
         entries,
+        eastEntries,
       };
     } catch {
       return {
@@ -441,6 +459,7 @@ export class EspnClient {
         updatedAt: new Date().toISOString(),
         isOffseason: true,
         entries: [],
+        eastEntries: [],
       };
     }
   }

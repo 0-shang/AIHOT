@@ -1,0 +1,1 @@
+import{K as e}from"./shared-B8k1QC81.js";async function t({request:t,serverLoader:n}){return e(t.url,n,18e4)}export{t as clientLoader};

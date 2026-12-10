@@ -1,7 +1,7 @@
 // Public read layer, item level. Every exit (site API, v1, RSS, MCP, sitemap) reads
 // items through these functions; visibility, release gate and body licences are applied here.
 import type { CategoryKey, ChannelKey } from "@aihot/contracts/taxonomy";
-import type { FeedItemSummary, ItemSummary, MediaView, PodcastView, SourceKind, XPostView } from "@aihot/contracts/site";
+import type { FeedItemSummary, ItemSummary, MediaView, PodcastView, SourceKind, VideoView, XPostView } from "@aihot/contracts/site";
 import { sql, type Db } from "../db.ts";
 import { proxiedImage, proxiedImageSet, proxiedVideo } from "../media/imgproxy.ts";
 import { displayTags } from "./rules.ts";
@@ -133,15 +133,22 @@ export function categoryCondition(category: CategoryKey | null | undefined, v1 =
       AND (p.channel = 'x' OR p.category = 'videos' OR p.source_id LIKE 'yt-%' OR p.body_mode = 'full')`;
   }
   if (category === "news") {
-    // 动态栏目：球队官方动态、伤病、战报与全网快讯（含 DunkCentral, HoopCentral 等聚合快讯），以及专注休斯敦火箭的博主与社区，图文必须具备正文
+    // 动态栏目：球队官方动态、伤病、战报、全网快讯与非随队媒体账号，图文必须具备正文
     // 若来自全网聚合信源（rss-web-rockets-global 等），只展示 Sports Illustrated 与 roundtable
     return sql`AND (
       p.category = 'news'
       OR p.source_id IN (
-        'x-houston-rockets', 'x-clutchfans', 'x-sleeper-rockets', 'x-spacecity-hn', 'x-rocketsnation-cp', 'x-rockets-wire',
-        'x-thedunkcentral-rockets', 'x-thehoopcentral-rockets'
+        'x-houston-rockets', 'x-clutchfans', 'x-sleeper-rockets', 'x-spacecity-hn', 'x-rocketsnation-cp',
+        'x-rockets-wire', 'x-spacecity-scoop', 'x-nbatv-rockets', 'x-thedunkcentral-rockets',
+        'x-thehoopcentral-rockets', 'x-lockedon-rockets'
       )
       OR (p.category IS NULL AND (p.channel = 'news' OR p.first_party))
+    )
+    AND p.source_id NOT IN (
+      'x-kelly-iko', 'x-will-guillory', 'x-ben-dubose', 'x-jackson-gatlin', 'x-adam-spolane',
+      'x-lachard-binkley', 'x-varun-shankar', 'x-david-weiner', 'x-roosh-williams', 'x-bradeaux',
+      'x-big-sarge', 'x-biased-houston', 'x-michael-shapiro', 'x-alykhan-bijani',
+      'x-will-kunkel', 'x-mark-berman', 'x-craig-ackerman', 'x-cayleigh-griffin'
     )
     AND (
       p.source_id NOT IN ('rss-web-rockets-global', 'rss-google-news-rockets')
@@ -159,8 +166,9 @@ export function categoryCondition(category: CategoryKey | null | undefined, v1 =
       AND (coalesce(p.title, '') || ' ' || coalesce(p.summary, '')) !~* '(\\yICE\\y|执法事件|去世多年|Ken Paxton|参议员竞选|出资投放广告)'`;
   }
   if (category === "videos") {
-    // 视频栏目：官方与随队精彩视频录像（必须具备实际可播放视频媒体或专职视频信源，排除无视频呈现的文字快讯）
-    return sql`AND (
+    // 视频栏目：专职呈现 YouTube 高清视频及官方录像集锦，推特视频完全留在队记推文流中，绝不混入
+    return sql`AND p.channel != 'x'
+    AND (
       p.category = 'videos'
       OR p.source_id LIKE 'yt-%'
     )
@@ -176,24 +184,23 @@ export function categoryCondition(category: CategoryKey | null | undefined, v1 =
     )`;
   }
   if (category === "beat_tweets") {
-    // 队记推文栏目：随队名记推文流，排除官方推特、全网快讯账号以及泛推特热议搜索
-    return sql`AND (
-      p.category = 'beat_tweets'
-      OR (
-        (p.channel = 'x' OR p.source_id LIKE 'x-%')
-        AND p.source_id NOT IN ('x-houston-rockets', 'x-thedunkcentral-rockets', 'x-thehoopcentral-rockets', 'x-search-rockets-global')
-      )
-    )
-    AND p.source_id != 'x-search-rockets-global'`;
+    // 队记推文栏目：严格限定只展示真正的火箭随队记者/内部人士推特，非队记媒体号统一留在动态栏
+    return sql`AND p.source_id IN (
+      'x-kelly-iko', 'x-will-guillory', 'x-ben-dubose', 'x-jackson-gatlin', 'x-adam-spolane',
+      'x-lachard-binkley', 'x-varun-shankar', 'x-david-weiner', 'x-roosh-williams', 'x-bradeaux',
+      'x-big-sarge', 'x-biased-houston', 'x-michael-shapiro', 'x-clutchfans', 'x-alykhan-bijani',
+      'x-will-kunkel', 'x-mark-berman', 'x-craig-ackerman', 'x-cayleigh-griffin'
+    )`;
   }
   if (category === "analysis") {
-    // 专栏：长文深度报道、战术剖析，必须具备实质完整正文
+    // 专栏：长文深度报道、战术剖析，严格要求具备完整正文，且完成中文翻译，杜绝摘要导流与纯英文草稿
     return sql`AND (
       p.category = 'analysis'
       OR p.tags && ARRAY['深度专栏', '战术分析', '球员前瞻', '战术拆解', '高阶战术', '战术复盘', '深度分析', '战术剖析', '专栏', '深度']::text[]
     )
     AND p.body_mode = 'full'
-    AND p.channel != 'x'`;
+    AND p.channel != 'x'
+    AND (p.title ~ '[一-鿿]' OR coalesce(p.summary, '') ~ '[一-鿿]')`;
   }
   if (category === "trades") {
     // 流言栏目：仅展示实质交易、签约、买断、合同谈判等交易流言，排除排名与非交易内容
@@ -343,19 +350,21 @@ export function topicCondition(topicTags: string[] | null | undefined) {
 }
 
 function mediaView(m: Record<string, any>, mode: "card" | "thumb" | "full" = "thumb", responsive = false): MediaView | null {
-  const url = proxiedImage(m.url, mode);
+  const isYt = (m.url && (m.url.includes("youtube.com") || m.url.includes("youtu.be"))) || (m.videoUrl && (m.videoUrl.includes("youtube.com") || m.videoUrl.includes("youtu.be")));
+  const imgTarget = (isYt && m.poster) ? m.poster : (m.poster ?? m.url);
+  const url = proxiedImage(imgTarget, mode) || imgTarget;
   if (!url) return null;
-  const rawVideo = (m.videoUrl && typeof m.videoUrl === "string") ? m.videoUrl : (m.kind === "video" && typeof m.url === "string" && m.url.includes(".mp4") ? m.url : null);
+  const rawVideo = (m.videoUrl && typeof m.videoUrl === "string") ? m.videoUrl : (m.kind === "video" && typeof m.url === "string" && (m.url.includes(".mp4") || isYt) ? m.url : null);
   return {
     kind: m.kind === "video" ? "video" : "image",
     url,
-    videoUrl: rawVideo ? proxiedVideo(rawVideo) : null,
-    ...(responsive && mode !== "full" ? { fullUrl: proxiedImage(m.url, "full")! } : {}),
-    ...(responsive && proxiedImageSet(m.poster ?? m.url, mode === "full" ? "body" : "card") ? { srcSet: proxiedImageSet(m.poster ?? m.url, mode === "full" ? "body" : "card")! } : {}),
+    videoUrl: rawVideo ? (isYt ? rawVideo : proxiedVideo(rawVideo)) : null,
+    ...(responsive && mode !== "full" ? { fullUrl: proxiedImage(imgTarget, "full") || imgTarget } : {}),
+    ...(responsive && proxiedImageSet(imgTarget, mode === "full" ? "body" : "card") ? { srcSet: proxiedImageSet(imgTarget, mode === "full" ? "body" : "card")! } : {}),
     width: typeof m.width === "number" ? m.width : null,
     height: typeof m.height === "number" ? m.height : null,
     alt: m.alt ?? null,
-    poster: m.poster ? proxiedImage(m.poster, mode === "card" ? "card" : "thumb") : null,
+    poster: m.poster ? (proxiedImage(m.poster, mode === "card" ? "card" : "thumb") || m.poster) : null,
   };
 }
 
@@ -433,6 +442,21 @@ export function toItemSummary(row: ItemRow): ItemSummary {
       author: rawPodcast?.author ?? row.author ?? null,
     };
   }
+  const rawMedia = Array.isArray(row.media) ? row.media : [];
+  const videoMedia = rawMedia.find((m: any) => m?.kind === "video" || m?.type === "video");
+  let video: VideoView | null = null;
+  // 推特(X)推文由原生的 x.media / MediaThumbs 独立处理，绝不挂载专栏大视频模型
+  if (row.channel !== "x" && videoMedia) {
+    const rawUrl = String((videoMedia as any).videoUrl || (videoMedia as any).url || "");
+    const direct = rawUrl.includes(".mp4") || rawUrl.includes(".m3u8") || rawUrl.includes("r2.dev") || rawUrl.includes("clutchwire")
+      ? rawUrl
+      : null;
+    video = {
+      videoUrl: rawUrl || row.url,
+      poster: (videoMedia as any).poster || null,
+      directUrl: direct,
+    };
+  }
   return {
     id: row.id,
     revision: row.revision,
@@ -460,6 +484,7 @@ export function toItemSummary(row: ItemRow): ItemSummary {
     story: row.story_public_id ? { publicId: row.story_public_id, title: row.story_title ?? "" } : null,
     x,
     podcast,
+    video,
   };
 }
 
@@ -473,6 +498,7 @@ export function toFeedItemSummary(row: ItemRow): FeedItemSummary {
     links: item.links,
     url: row.url,
     podcast: item.podcast,
+    video: item.video,
     x: item.x ? {
       authorName: item.x.authorName, handle: item.x.handle, avatarUrl: item.x.avatarUrl,
       ...(item.x.avatarSrcSet ? { avatarSrcSet: item.x.avatarSrcSet } : {}), media: item.x.media,

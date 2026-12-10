@@ -90,45 +90,29 @@ export function RocketsScheduleRail({
 
   return (
     <section>
-      {/* 头部标题与月份单行滑动轨道 */}
+      {/* 月份单行滑动轨道 + 桌面端左右翻页 */}
       <div className="flex flex-col gap-2.5 mb-3 px-0.5">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-4 bg-[#CE1141] rounded-full inline-block"></span>
-            <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight">
-              2026-27 全季赛程与战报
-            </h2>
-            <span className="text-xs text-slate-500 dark:text-zinc-400 font-mono">
-              ({games.length} 场)
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-
-            {/* 桌面端左右翻页按钮 */}
-            <div className="hidden sm:flex items-center gap-1 flex-shrink-0">
-              <button
-                type="button"
-                onClick={() => handleScroll("left")}
-                className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors"
-                title="向左滚动"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={() => handleScroll("right")}
-                className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors"
-                title="向右滚动"
-              >
-                ›
-              </button>
-            </div>
-          </div>
+        <div className="hidden sm:flex items-center justify-end gap-1">
+          <button
+            type="button"
+            onClick={() => handleScroll("left")}
+            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors"
+            title="向左滚动"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => handleScroll("right")}
+            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors"
+            title="向右滚动"
+          >
+            ›
+          </button>
         </div>
 
-        {/* 现代移动优先月份胶囊栏：单行横滑、不换行不拥挤 */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none max-w-full -mx-1 px-1 sm:mx-0 sm:px-0">
+        {/* 现代移动优先月份胶囊栏：单行横滑、通栏底线分隔 */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-2.5 lg:pb-1 scrollbar-none -mx-4 px-4 lg:mx-0 lg:px-0 border-b border-line-soft lg:border-b-0">
           <button
             type="button"
             onClick={() => setSelectedMonth("ALL")}
@@ -160,10 +144,10 @@ export function RocketsScheduleRail({
         </div>
       </div>
 
-      {/* 赛程卡片轨道：采用 NBA 官方规范队标 + 现代上下对阵记分牌 */}
+      {/* 桌面端赛程卡片轨道：采用 NBA 官方规范队标 + 现代上下对阵记分牌 */}
       <div
         ref={scrollRef}
-        className="flex items-stretch gap-3 overflow-x-auto pb-2 scroll-smooth select-none focus:outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-1 px-1 sm:mx-0 sm:px-0"
+        className="hidden lg:flex items-stretch gap-3 overflow-x-auto pb-2 scroll-smooth select-none focus:outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {filteredGames.map((g) => {
           const isFinal = g.status === "final";
@@ -242,7 +226,7 @@ export function RocketsScheduleRail({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
-                      src={`https://a.espncdn.com/i/teamlogos/nba/500/${awayTeam.abbr.toLowerCase()}.png`}
+                      src={`/logos/nba/${awayTeam.abbr.toLowerCase()}.png`}
                       alt={awayTeam.name}
                       className="w-5 h-5 object-contain flex-shrink-0"
                       loading="lazy"
@@ -279,7 +263,7 @@ export function RocketsScheduleRail({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
-                      src={`https://a.espncdn.com/i/teamlogos/nba/500/${homeTeam.abbr.toLowerCase()}.png`}
+                      src={`/logos/nba/${homeTeam.abbr.toLowerCase()}.png`}
                       alt={homeTeam.name}
                       className="w-5 h-5 object-contain flex-shrink-0"
                       loading="lazy"
@@ -335,6 +319,111 @@ export function RocketsScheduleRail({
             </div>
           );
         })}
+      </div>
+
+      {/* 移动端：扁平通栏下一场焦点对阵 + 细线分隔竖向赛程列表 */}
+      <div className="lg:hidden -mx-4">
+        {nextGame && (
+          <div className="border-b border-line-soft bg-surface px-4 py-3.5">
+            <div className="mb-2.5 flex items-center justify-between text-[11px] text-ink-3">
+              <span>
+                <strong className="text-[#CE1141] dark:text-[#FB7185] font-bold">下一场</strong> ·{" "}
+                {nextGame.stage === "preseason" ? "季前赛" : "常规赛"}
+              </span>
+              <span className="truncate max-w-[170px]">{nextGame.arena.split("·")[0] || nextGame.arena}</span>
+            </div>
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+              <div className="flex flex-col items-center">
+                <img
+                  src={`/logos/nba/${(nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "utah" ? "utah" : (nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "nop" ? "no" : (nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase()}.png`}
+                  alt=""
+                  className="size-10 object-contain"
+                />
+                <span className="mt-1 text-[13px] font-extrabold text-ink">
+                  {nextGame.isHome ? nextGame.opponent.name : "休斯敦火箭"}
+                </span>
+                <span className="text-[10.5px] text-ink-4">客队</span>
+              </div>
+              <div className="flex flex-col items-center px-2">
+                <span className="text-[17px] font-black font-mono text-ink">{nextGame.time || "待定"}</span>
+                <span className="mt-0.5 text-[11px] text-ink-3">{nextGame.date.slice(5)}</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <img
+                  src={`/logos/nba/${(!nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "utah" ? "utah" : (!nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "nop" ? "no" : (!nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase()}.png`}
+                  alt=""
+                  className="size-10 object-contain"
+                />
+                <span className="mt-1 text-[13px] font-extrabold text-ink">
+                  {!nextGame.isHome ? nextGame.opponent.name : "休斯敦火箭"}
+                </span>
+                <span className="text-[10.5px] text-ink-4">主队</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="divide-y divide-line-soft border-b border-line-soft">
+          {filteredGames.map((g) => {
+            const isFinal = g.status === "final";
+            const isLive = g.status === "live";
+            const isWin = g.result?.outcome === "W";
+            const oppAbbr = g.opponent.abbr.toLowerCase();
+            const oppLogo = `/logos/nba/${oppAbbr === "uta" ? "utah" : oppAbbr === "nop" ? "no" : oppAbbr}.png`;
+            const isNext = nextGame?.id === g.id;
+
+            return (
+              <div
+                key={`m-${g.id}`}
+                onClick={() => (isFinal || isLive) && onSelectGame(g.id)}
+                className={`flex items-center justify-between gap-2.5 px-3.5 py-3 transition-colors ${
+                  isFinal || isLive ? "cursor-pointer active:bg-bg-sunk/60" : ""
+                } ${isNext ? "bg-bg-sunk/60" : ""}`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="w-10 shrink-0 text-[11px] font-mono leading-tight text-ink-3">
+                    <div>{g.date.slice(5)}</div>
+                    <div className="text-ink-4 mt-0.5">{isFinal ? "已完赛" : isLive ? "直播中" : g.time}</div>
+                  </div>
+                  <img src={oppLogo} alt={g.opponent.name} className="size-7 object-contain shrink-0" loading="lazy" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[13.5px] font-bold text-ink truncate">
+                      {g.isHome ? "vs " : "@ "}{g.opponent.name}
+                    </div>
+                    <div className="text-[11px] text-ink-4 truncate mt-0.5">
+                      {g.isHome ? "主场" : "客场"} · {g.arena.split("·")[0] || g.arena}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="shrink-0 text-right font-mono">
+                  {isFinal && g.result ? (
+                    <>
+                      <div className={`text-[13.5px] font-extrabold whitespace-nowrap ${isWin ? "text-ink" : "text-ink-3"}`}>
+                        {isWin ? "胜" : "负"} {g.result.rocketsScore}-{g.result.opponentScore}
+                      </div>
+                      <div className="text-[11px] font-sans font-semibold text-ink-3 mt-0.5">战报 ›</div>
+                    </>
+                  ) : isLive && g.result ? (
+                    <>
+                      <div className="text-[13.5px] font-extrabold text-[#CE1141] dark:text-[#FB7185] whitespace-nowrap">
+                        {g.result.rocketsScore}-{g.result.opponentScore}
+                      </div>
+                      <div className="text-[11px] font-sans font-semibold text-[#CE1141] dark:text-[#FB7185] mt-0.5">实时 ›</div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-[12.5px] font-sans font-semibold text-ink-2 whitespace-nowrap">待开赛</div>
+                      <div className="text-[10.5px] font-sans text-ink-4 mt-0.5 whitespace-nowrap">
+                        {g.stage === "preseason" ? "季前赛" : "常规赛"}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

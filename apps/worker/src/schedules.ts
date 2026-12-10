@@ -26,6 +26,7 @@ import { sourceHealthWeekly } from "@aihot/backend/operations/reports";
 import { markStalePendingReceipts } from "@aihot/backend/providers/receipts";
 import { markStaleDeliveries } from "@aihot/backend/notify/deliver";
 import { triggerRocketsSync } from "@aihot/backend/publication/rockets";
+import { prewarmRecentVideos } from "@aihot/backend/media/prewarm";
 
 interface Scheduled {
   name: string;
@@ -40,10 +41,14 @@ export const SCHEDULES: Scheduled[] = [
   { name: "content.sweep", cron: "*/5 * * * *", run: sweepUnprocessed },
   // Full-text translations of newly selected items (model calls; off with MODEL_CALLS_ENABLED=false).
   { name: "content.translate", cron: "*/5 * * * *", run: () => translatePending() },
-  { name: "hot.rank", cron: "*/5 * * * *", run: () => computeHotRanking() },
-  { name: "hot.snapshot", cron: "2 * * * *", run: () => snapshotHeat() },
-  { name: "stories.status", cron: "7 * * * *", run: refreshStoryStatuses },
-  { name: "stories.links", cron: "12 * * * *", run: linkRelatedStories },
+  ...(FEATURES.hotBoard
+    ? [
+        { name: "hot.rank", cron: "*/5 * * * *", run: () => computeHotRanking() },
+        { name: "hot.snapshot", cron: "2 * * * *", run: () => snapshotHeat() },
+        { name: "stories.status", cron: "7 * * * *", run: refreshStoryStatuses },
+        { name: "stories.links", cron: "12 * * * *", run: linkRelatedStories },
+      ]
+    : []),
   { name: "reports.daily", cron: "0 8 * * *", missed: "once", run: () => composeDaily(beijingDate(Date.now())) },
   { name: "reports.weekly", cron: "0 10 * * 1", missed: "once", run: () => composeWeekly(isoWeekLabel(addDays(beijingDate(Date.now()), -7))) },
   {
@@ -76,6 +81,8 @@ export const SCHEDULES: Scheduled[] = [
   { name: "reports.source-health", cron: "0 9 * * 1", missed: "once", run: () => sourceHealthWeekly() },
   // NBA / 火箭官方数据定时抓取同步：每天抓取 3 次、更新 3 次 (06:00, 14:00, 22:00 Asia/Shanghai)
   { name: "nba.rockets.sync", cron: "0 6,14,22 * * *", missed: "once" as const, run: () => triggerRocketsSync() },
+  // 保持前台近期视频在 Cloudflare 边缘节点的长效预热（每 30 分钟检查一次，每次预热最新 15 条视频）
+  { name: "media.video.prewarm", cron: "*/30 * * * *", run: () => prewarmRecentVideos(15) },
   // Four upstream checks a day; a new run is published only when the evidence changed. With collection
   // off only the computation runs, over the snapshots already stored.
   ...(FEATURES.leaderboard

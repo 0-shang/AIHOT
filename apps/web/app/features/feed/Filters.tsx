@@ -1,6 +1,6 @@
 // Feed filters: the channel and category row, and search.
 import { useEffect, useRef, useState } from "react";
-import { Form, Link, useNavigation, useSearchParams } from "react-router";
+import { Form, Link, PrefetchPageLinks, useNavigation, useSearchParams } from "react-router";
 import { type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
 import { IconClose, IconSearch } from "../../components/icons";
 import { PillTabs, UnderlineTabs } from "../../components/ui/Tabs";
@@ -43,19 +43,43 @@ export function CategoryTabs({
   className?: string;
 }) {
   const [params] = useSearchParams();
-  // Tab 顺序：动态 → 热点 → 队记 → 专栏 → 流言（去掉全部，播客与视频移至一级导航）
+  // Tab 顺序：动态 → 专栏 → 队记 → 选秀
   const items = [
     { key: "news", label: "动态", to: hrefWith(base, params, { category: "news", channel: null, reporter: null }), prefetch: "intent" as const },
-    { key: "hot", label: "热点", to: "/hot", prefetch: "intent" as const },
-    { key: "beat_tweets", label: "队记", to: hrefWith(base, params, { category: "beat_tweets", channel: null }), prefetch: "intent" as const },
     { key: "analysis", label: "专栏", to: hrefWith(base, params, { category: "analysis", channel: null, reporter: null }), prefetch: "intent" as const },
-    { key: "trades", label: "流言", to: hrefWith(base, params, { category: "trades", channel: null, reporter: null }), prefetch: "intent" as const },
+    { key: "beat_tweets", label: "队记", to: hrefWith(base, params, { category: "beat_tweets", channel: null }), prefetch: "intent" as const },
+    { key: "draft", label: "选秀", to: hrefWith(base, params, { category: "draft", channel: null, reporter: null }), prefetch: "intent" as const },
   ];
-  const active = activeKey ?? (category === "beat_tweets" ? "beat_tweets" : category === "analysis" ? "analysis" : category === "trades" ? "trades" : "news");
+  const active = activeKey ?? (category === "beat_tweets" ? "beat_tweets" : category === "analysis" ? "analysis" : category === "draft" ? "draft" : "news");
+
+  // 首屏加载完成 1.2s 后，按顺序静默预热其余栏目 Tab，切换标签直接命中本地缓存秒开且不抢首屏带宽
+  const [warmCount, setWarmCount] = useState(0);
+  const inactiveTargets = items.filter((t) => t.key !== active && t.to).map((t) => t.to!);
+  useEffect(() => {
+    if (warmCount >= inactiveTargets.length) return;
+    const delay = warmCount === 0 ? 1200 : 350;
+    const timer = setTimeout(() => setWarmCount((c) => c + 1), delay);
+    return () => clearTimeout(timer);
+  }, [warmCount, inactiveTargets.length]);
+
+  const warmLinks = inactiveTargets.slice(0, warmCount).map((page) => (
+    <PrefetchPageLinks key={page} page={page} />
+  ));
+
   if (variant === "underline") {
-    return <UnderlineTabs items={items} active={active} layoutId={layoutId} label="筛选" className={className} />;
+    return (
+      <>
+        <UnderlineTabs items={items} active={active} layoutId={layoutId} label="筛选" className={className} />
+        {warmLinks}
+      </>
+    );
   }
-  return <PillTabs items={items} active={active} layoutId={layoutId} label="筛选" size={size} className={className} />;
+  return (
+    <>
+      <PillTabs items={items} active={active} layoutId={layoutId} label="筛选" size={size} className={className} />
+      {warmLinks}
+    </>
+  );
 }
 
 

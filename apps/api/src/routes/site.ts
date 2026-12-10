@@ -21,7 +21,7 @@ import { registerFeedback } from "./feedback.ts";
 import { loadHot, loadStoryDetail, resolveStory } from "@aihot/backend/publication/stories";
 import { listReports, loadReport, reportNavigation, loadReportNavigation, loadReportMonth, type ReportKind } from "@aihot/backend/publication/reports";
 import { loadSiteCodexResetPage, loadSiteCodexResetDay } from "@aihot/backend/publication/monitor";
-import { loadRocketsSchedule, loadRocketsGameBreakdown, loadRocketsPlayers, loadRocketsPlayerDetail, loadRocketsStandings, triggerRocketsSync } from "@aihot/backend/publication/rockets";
+import { loadRocketsSchedule, loadRocketsGameBreakdown, loadRocketsPlayers, loadRocketsPlayerDetail, loadRocketsStandings, loadRocketsDraftSim, loadRocketsProspectDetail, triggerRocketsSync } from "@aihot/backend/publication/rockets";
 import { codexResetVersion } from "@aihot/backend/monitor/read";
 import { resolveSportSpyderEpisode } from "@aihot/backend/content/extract";
 import { cached } from "@aihot/backend/lib/cache";
@@ -102,6 +102,11 @@ export function registerSite(app: FastifyInstance) {
     return sendJsonWithEtag(req, reply, body, { etagPrefix: "tl", cacheControl: cc, etagOf: { ...data, hot } });
   }));
 
+  const poolMemCache = new Map<string, { data: Awaited<ReturnType<typeof loadPool>>; at: number; refreshing?: boolean }>();
+  const POOL_FRESH_MS = 20_000;
+  const POOL_STALE_MS = 120_000;
+  const POOL_MAX_KEYS = 32;
+
   app.get("/api/site/pool", siteHandler(async (req, reply) => {
     const q = looseQuery(req);
     const filters = await parseFilters(q);
@@ -109,10 +114,47 @@ export function registerSite(app: FastifyInstance) {
     const search = q.q?.trim() ? q.q.trim().slice(0, 200) : null;
     const reporter = q.reporter?.trim() ? q.reporter.trim().slice(0, 80) : null;
     const source = q.source?.trim() ? q.source.trim().slice(0, 80) : null;
-    const tab = q.tab === "relevance" ? "relevance" : "time";
-    const data = await loadPool({ ...filters, reporter, source, q: search, tab, page });
+    const tab: "relevance" | "time" = q.tab === "relevance" ? "relevance" : "time";
+    const params = { ...filters, reporter, source, q: search, tab, page };
+
+    const cacheable = !search && page <= 3;
+    const key = cacheable
+      ? `${filters.channel}|${filters.category ?? ""}|${filters.tag ?? ""}|${filters.topic ?? ""}|${reporter ?? ""}|${source ?? ""}|${tab}|${page}`
+      : "";
+
+    let data: Awaited<ReturnType<typeof loadPool>>;
+    const hit = cacheable ? poolMemCache.get(key) : undefined;
+    const age = hit ? Date.now() - hit.at : Infinity;
+
+    if (hit && age < POOL_STALE_MS) {
+      data = hit.data;
+      if (age >= POOL_FRESH_MS && !hit.refreshing) {
+        hit.refreshing = true;
+        void loadPool(params)
+          .then((fresh) => {
+            poolMemCache.set(key, { data: fresh, at: Date.now() });
+          })
+          .catch(() => {
+            hit.refreshing = false;
+          });
+      }
+    } else {
+      data = await loadPool(params);
+      if (cacheable) {
+        if (poolMemCache.size >= POOL_MAX_KEYS && !poolMemCache.has(key)) {
+          const oldest = poolMemCache.keys().next().value;
+          if (oldest !== undefined) poolMemCache.delete(oldest);
+        }
+        poolMemCache.set(key, { data, at: Date.now() });
+      }
+    }
+
     const { generatedAt: _, ...content } = data;
-    return sendJsonWithEtag(req, reply, data, { etagPrefix: "pool", cacheControl: "public, max-age=60, s-maxage=60", etagOf: content });
+    return sendJsonWithEtag(req, reply, data, {
+      etagPrefix: "pool",
+      cacheControl: cacheable ? "public, max-age=30, s-maxage=60" : "public, max-age=0, must-revalidate",
+      etagOf: content,
+    });
   }));
 
   app.get("/api/site/items/:id", siteHandler(async (req, reply) => {
@@ -373,6 +415,56 @@ export function registerSite(app: FastifyInstance) {
   app.get("/api/site/rockets/standings", siteHandler(async (req, reply) => {
     const data = await loadRocketsStandings();
     return sendJsonWithEtag(req, reply, data, { etagPrefix: "rockets-standings", cacheControl: "public, max-age=120, s-maxage=300" });
+  }));
+
+const logoPngCache = new Map<string, { buf: Buffer; at: number }>();
+
+  app.get("/api/site/rockets/team-logo/:abbr", siteHandler(async (req, reply) => {
+    const { abbr } = req.params as { abbr: string };
+    const clean = abbr.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!clean || clean.length > 6) {
+      return sendProblem(req, reply, { status: 400, code: "bad_request", detail: "invalid abbr" });
+    }
+    const slug =
+      clean === "uta" || clean === "utah" ? "utah" :
+      clean === "nop" || clean === "no" ? "no" :
+      clean === "sas" || clean === "sa" ? "sa" :
+      clean === "gsw" || clean === "gs" ? "gs" :
+      clean === "nyk" || clean === "ny" ? "ny" :
+      clean === "was" || clean === "wsh" ? "wsh" :
+      clean;
+
+    const hit = logoPngCache.get(slug);
+    let buf: Buffer;
+    if (hit && Date.now() - hit.at < 24 * 60 * 60 * 1000) {
+      buf = hit.buf;
+    } else {
+      const resp = await fetch(`https://a.espncdn.com/i/teamlogos/nba/500/${slug}.png`, {
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!resp.ok) {
+        return sendProblem(req, reply, { status: 404, code: "not_found", detail: "logo not found" });
+      }
+      buf = Buffer.from(await resp.arrayBuffer());
+      logoPngCache.set(slug, { buf, at: Date.now() });
+    }
+
+    reply.header("Content-Type", "image/png");
+    reply.header("Cache-Control", "public, max-age=86400, s-maxage=86400");
+    reply.header("Access-Control-Allow-Origin", "*");
+    return reply.send(buf);
+  }));
+
+  app.get("/api/site/rockets/draft-sim", siteHandler(async (req, reply) => {
+    const data = await loadRocketsDraftSim();
+    return sendJsonWithEtag(req, reply, data, { etagPrefix: "rockets-draft-sim", cacheControl: "public, max-age=300, s-maxage=900" });
+  }));
+
+  app.get("/api/site/rockets/draft-player/:slug", siteHandler(async (req, reply) => {
+    const { slug } = req.params as { slug: string };
+    const data = await loadRocketsProspectDetail(slug);
+    if (!data) return sendProblem(req, reply, { status: 404, code: "not_found", detail: "prospect not found" });
+    return sendJsonWithEtag(req, reply, data, { etagPrefix: "rockets-draft-player", cacheControl: "public, max-age=600, s-maxage=1800" });
   }));
 
   app.post("/api/site/rockets/sync", siteHandler(async (req, reply) => {

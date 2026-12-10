@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { IconArrowUp } from "../icons";
+import { markForceRefresh } from "../../lib/client-cache";
 
 function BasketballIcon({ className }: { className?: string }) {
   return (
@@ -19,19 +20,145 @@ function BasketballIcon({ className }: { className?: string }) {
   );
 }
 
-/** Basketball rolling loading indicator when switching tabs/routes */
+/** Basketball rolling loading indicator when switching tabs/routes or refreshing */
 export function NavigationProgress({ active }: { active: boolean }) {
+  const [visible, setVisible] = useState(false);
+  const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const onAppRefresh = () => {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      setVisible(true);
+      hideTimerRef.current = setTimeout(() => setVisible(false), 700);
+    };
+    window.addEventListener("app-refresh", onAppRefresh);
+    return () => window.removeEventListener("app-refresh", onAppRefresh);
+  }, []);
+
+  useEffect(() => {
+    if (active) {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      // Only show if loading takes longer than 150ms (avoids flashing on instant cache hits)
+      showTimerRef.current = setTimeout(() => {
+        setVisible(true);
+      }, 150);
+    } else {
+      if (showTimerRef.current) clearTimeout(showTimerRef.current);
+      if (visible) {
+        hideTimerRef.current = setTimeout(() => {
+          setVisible(false);
+        }, 250);
+      }
+    }
+    return () => {
+      if (showTimerRef.current) clearTimeout(showTimerRef.current);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
+  }, [active, visible]);
+
   return (
     <div
-      aria-hidden={!active}
-      className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[80] flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3.5 py-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.3)] backdrop-blur-md transition-all duration-200 ${
-        active ? "translate-y-0 opacity-100 scale-100" : "-translate-y-2 opacity-0 scale-95"
+      aria-hidden={!visible}
+      className={`pointer-events-none fixed top-[max(20px,calc(env(safe-area-inset-top)+14px))] left-1/2 -translate-x-1/2 z-[999] flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3.5 py-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.3)] backdrop-blur-md transition-all duration-200 ${
+        visible ? "translate-y-0 opacity-100 scale-100" : "-translate-y-3 opacity-0 scale-95 pointer-events-none"
       }`}
     >
       <div className="size-5 shrink-0 animate-spin" style={{ animationDuration: "0.75s" }}>
         <BasketballIcon className="size-full" />
       </div>
       <span className="text-[12px] font-medium text-ink-2 select-none tracking-wide">加载中...</span>
+    </div>
+  );
+}
+
+/** Mobile-only pull-to-refresh gesture at the top of the viewport. */
+export function PullToRefresh({ onRefresh }: { onRefresh: () => void }) {
+  const [pullY, setPullY] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
+  const startYRef = useRef<number | null>(null);
+  const pullingRef = useRef(false);
+  const threshold = 56;
+
+  useEffect(() => {
+    const onTouchStart = (e: TouchEvent) => {
+      if (window.innerWidth >= 1024 || window.scrollY > 2 || refreshing) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, video, [data-no-ptr], [role='dialog'], .fixed.inset-0")) return;
+      startYRef.current = e.touches[0]?.clientY ?? null;
+      pullingRef.current = false;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (startYRef.current === null || refreshing) return;
+      if (window.scrollY > 2) {
+        startYRef.current = null;
+        setPullY(0);
+        return;
+      }
+      const dy = (e.touches[0]?.clientY ?? 0) - startYRef.current;
+      if (dy > 8) {
+        pullingRef.current = true;
+        // Rubber-band damping
+        const damped = Math.min(82, Math.pow(dy - 8, 0.82));
+        setPullY(damped);
+      } else if (pullingRef.current && dy <= 0) {
+        setPullY(0);
+      }
+    };
+
+    const onTouchEnd = () => {
+      if (startYRef.current === null) return;
+      startYRef.current = null;
+      if (!pullingRef.current) return;
+      pullingRef.current = false;
+      setPullY((current) => {
+        if (current >= threshold) {
+          setRefreshing(true);
+          markForceRefresh();
+          onRefresh();
+          setTimeout(() => {
+            setRefreshing(false);
+            setPullY(0);
+          }, 650);
+          return 48;
+        }
+        return 0;
+      });
+    };
+
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [onRefresh, refreshing]);
+
+  if (pullY <= 0 && !refreshing) return null;
+  const ready = pullY >= threshold;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[998] flex justify-center lg:hidden"
+      style={{ transform: `translateY(${Math.max(10, pullY - 8)}px)`, transition: pullingRef.current ? "none" : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+    >
+      <div className="flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3.5 py-1.5 shadow-md backdrop-blur-md">
+        <div
+          className={`size-4 shrink-0 ${refreshing ? "animate-spin" : ""}`}
+          style={!refreshing ? { transform: `rotate(${pullY * 4}deg)` } : { animationDuration: "0.7s" }}
+        >
+          <BasketballIcon className="size-full" />
+        </div>
+        <span className="text-[11.5px] font-semibold text-ink-2">
+          {refreshing ? "正在刷新..." : ready ? "松手立即刷新" : "下拉刷新"}
+        </span>
+      </div>
     </div>
   );
 }

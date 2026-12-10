@@ -271,9 +271,9 @@ export function pageFetchable(url: string, sourceKind: string): boolean {
   if (sourceKind === "x_search" || sourceKind === "mp_account" || sourceKind.includes("podcast")) return false;
   try {
     const u = new URL(url);
-    if (/(^|\.)(spreaker\.com|megaphone\.fm|omny\.fm|podbean\.com|transistor\.fm|buzzsprout\.com|spotify\.com|apple\.com)$/i.test(u.hostname)) return false;
+    if (/(^|\.)(spreaker\.com|megaphone\.fm|omny\.fm|podbean\.com|transistor\.fm|buzzsprout\.com|spotify\.com|apple\.com|youtube\.com|youtu\.be)$/i.test(u.hostname)) return false;
     if (/\.(mp3|m4a|wav|aac|ogg)(\?|$)/i.test(u.pathname)) return false;
-    return /^https?:$/.test(u.protocol) && !/(^|\.)(x\.com|twitter\.com|mp\.weixin\.qq\.com)$/i.test(u.hostname);
+    return /^https?:$/.test(u.protocol) && !/(^|\.)(x\.com|twitter\.com|mp\.weixin\.qq\.com|youtube\.com|youtu\.be)$/i.test(u.hostname);
   } catch {
     return false;
   }

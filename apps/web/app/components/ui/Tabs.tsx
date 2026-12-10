@@ -1,7 +1,22 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { Link } from "react-router";
+import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { Link, useRevalidator } from "react-router";
 import { IntentLink } from "./IntentLink";
 import { useEntrance } from "../../lib/hydration";
+import { markForceRefresh } from "../../lib/client-cache";
+
+function handleActiveTabRefresh(
+  e: MouseEvent,
+  on: boolean,
+  revalidator: ReturnType<typeof useRevalidator>,
+) {
+  if (!on) return;
+  e.preventDefault();
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  markForceRefresh();
+  window.dispatchEvent(new CustomEvent("app-refresh"));
+  revalidator.revalidate();
+}
 
 /** Where each switch's thumb sat when it last left, relative to its track. */
 const thumbs = new Map<string, { left: number; width: number; at: number }>();
@@ -73,6 +88,7 @@ export function PillTabs({
   fill?: boolean;
   className?: string;
 }) {
+  const revalidator = useRevalidator();
   const links = items.some((t) => t.to);
   const Track = links ? "nav" : "div";
   return (
@@ -98,7 +114,15 @@ export function PillTabs({
           const cls = `relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-full outline-offset-1 transition-all duration-150 active:scale-[0.98] ${SIZES[size]} ${on ? "text-[#CE1141] dark:text-[#ff3864] font-extrabold" : "text-ink-3 hover:text-ink font-semibold"}`;
           const TabLink = t.prefetch === "intent" ? IntentLink : Link;
           return t.to ? (
-            <TabLink key={t.key} to={t.to} replace={t.replace} preventScrollReset aria-current={on ? "page" : undefined} className={cls}>
+            <TabLink
+              key={t.key}
+              to={t.to}
+              replace={t.replace}
+              preventScrollReset
+              aria-current={on ? "page" : undefined}
+              onClick={(e) => handleActiveTabRefresh(e, on, revalidator)}
+              className={cls}
+            >
               {inner}
             </TabLink>
           ) : (
@@ -129,8 +153,10 @@ export function UnderlineTabs({
   label?: string;
   className?: string;
 }) {
+  const revalidator = useRevalidator();
   const links = items.some((t) => t.to);
   const Track = links ? "nav" : "div";
+
   return (
     <div className={`scrollbar-none max-w-full overflow-x-auto ${className}`}>
       <Track
@@ -141,14 +167,16 @@ export function UnderlineTabs({
           const on = t.key === active;
           const TabLink = t.prefetch === "intent" ? IntentLink : Link;
           const content = (
-            <span className="relative flex flex-col items-center py-1.5 transition-colors">
-              <span className={`text-[14px] tracking-tight transition-colors ${
-                on ? "font-bold text-ink" : "font-medium text-ink-3 hover:text-ink"
-              }`}>
+            <span className="relative flex flex-col items-center pt-2 pb-2.5 transition-colors">
+              <span
+                className={`text-[14px] leading-none tracking-tight transition-colors ${
+                  on ? "font-extrabold text-ink" : "font-medium text-ink-3 hover:text-ink"
+                }`}
+              >
                 {t.label}
               </span>
               {on && (
-                <span className="absolute -bottom-1 h-[2.5px] w-full rounded-full bg-[#CE1141]" />
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] w-5 rounded-full bg-[#CE1141]" />
               )}
             </span>
           );
@@ -161,7 +189,8 @@ export function UnderlineTabs({
               prefetch={t.prefetch}
               preventScrollReset
               aria-current={on ? "page" : undefined}
-              className="shrink-0 outline-none"
+              onClick={(e) => handleActiveTabRefresh(e, on, revalidator)}
+              className="shrink-0 outline-none active:scale-95 transition-transform"
             >
               {content}
             </TabLink>

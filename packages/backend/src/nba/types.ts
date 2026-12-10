@@ -134,4 +134,62 @@ export interface StandingsData {
   isOffseason: boolean;
   rocketsRank?: number;
   entries: TeamStandingItem[];
+  eastEntries?: TeamStandingItem[];
+}
+
+export interface DraftOrderPick {
+  pick: number;
+  seed: number;
+  origAbbr: string;
+  destAbbr: string;
+  origNameCn: string;
+  destNameCn: string;
+  record: string;
+  winPct: string;
+  gb: string;
+  streak: string;
+  l10: string;
+  odds1: string;
+  isRocketsRelated: boolean;
+}
+
+export interface MockProspectItem {
+  rank: number;
+  slug: string;
+  name: string;
+  position: string;
+  school: string;
+  height: string;
+  weight: string;
+  year: string;
+  age: string;
+  pts: string;
+  reb: string;
+  ast: string;
+  blk: string;
+  stl: string;
+}
+
+export interface DraftSimData {
+  season: string;
+  updatedAt: string;
+  lotteryCount: number;
+  picks: DraftOrderPick[];
+  prospects: MockProspectItem[];
+}
+
+export interface ProspectDetailData {
+  slug: string;
+  name: string;
+  position: string;
+  school: string;
+  year: string;
+  height: string;
+  weight: string;
+  age: string;
+  bigBoardRank: number | null;
+  mockPick: number | null;
+  mockTeamAbbr: string | null;
+  perGame: Record<string, string>;
+  advanced: Record<string, string>;
 }

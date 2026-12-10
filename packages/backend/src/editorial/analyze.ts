@@ -205,10 +205,12 @@ function checkPrefilterRule(a: AnalyzeInputArticle): { label: "PASS" | "BLOCK"; 
   const checkTarget = `${a.url} ${a.author ?? ""} ${a.title}`.toLowerCase();
   const isSiOrRoundtable = checkTarget.includes("si.com") || checkTarget.includes("roundtable") || checkTarget.includes("sports illustrated");
 
-  // 2. 全网聚合信源（休斯敦火箭全网权威情报 / Google News 等）只保留 Sports Illustrated 和 roundtable，其余前置拦截（节省Token）
+  // 2. 全网聚合信源（休斯敦火箭全网权威情报 / Google News 等）：
+  // 动态栏目只保留 Sports Illustrated 和 roundtable，但具备深度专栏特征的长文分析悉数放行
   const isGlobalAggregator = /全网|google\s*news|sportspyder/i.test(a.source.name);
-  if (isGlobalAggregator && !isSiOrRoundtable) {
-    return { label: "BLOCK", reason: "全网聚合信源非 Sports Illustrated / roundtable 媒体，前置规则拦截（节省Token）" };
+  const isAnalysisCandidate = clean.length >= 350 || /(tactical|film breakdown|scouting|deep dive|breakdown|salary cap|战术|深度|剖析|拆解|复盘|专栏|分析)/i.test(`${a.title} ${clean.slice(0, 300)}`);
+  if (isGlobalAggregator && !isSiOrRoundtable && !isAnalysisCandidate) {
+    return { label: "BLOCK", reason: "全网聚合信源非 Sports Illustrated / roundtable 媒体且非专栏长文，前置规则拦截（节省Token）" };
   }
 
   // 2.1 负向噪音拦截：针对非一手权威源中的赛前流水账前瞻与博彩盘口预测

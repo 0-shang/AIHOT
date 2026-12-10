@@ -193,9 +193,9 @@ export default function InstallGuidePage() {
                   ClutchWire for Android
                 </h2>
                 <div className="mt-1.5 flex items-center gap-3 text-[12.5px] text-ink-3">
-                  <span>版本 v1.2.0</span>
+                  <span>版本 v2.1.3</span>
                   <span>·</span>
-                  <span>约 12MB</span>
+                  <span>约 15MB</span>
                   <span>·</span>
                   <span>Android 7.0+</span>
                 </div>
@@ -203,12 +203,12 @@ export default function InstallGuidePage() {
 
               <div className="shrink-0">
                 <a
-                  href="/download/clutchwire.apk?v=14"
-                  download="ClutchWire.apk"
+                  href="/download/clutchwire_2.1.3.apk"
+                  download="ClutchWire_v2.1.3.apk"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3 text-[14px] font-semibold text-bg shadow-sm transition-all hover:opacity-90 active:scale-[0.98]"
                 >
                   <IconDownload size={16} />
-                  <span>下载安装包 (12MB)</span>
+                  <span>下载安装包 (15MB)</span>
                 </a>
               </div>
             </div>

@@ -43,12 +43,54 @@ export function noiseFiltered(c: Candidate, source: SourceRow): boolean {
     }
   }
 
+  // 0. 2027 选秀 / NCAA 热门新秀信源：
+  // - x-draft-*（选秀专家推特流）：不做前 20 新秀白名单筛选，全部入库
+  // - rss-draft-*：严格过滤，仅放行 2027 届前 20 热门新秀相关内容
+  if (source.id.startsWith("x-draft-")) {
+    return false;
+  }
+  if (source.id.startsWith("rss-draft-")) {
+    const hayDraft = `${c.title}\n${c.excerpt ?? ""}`;
+    const top20Prospects2027 =
+      /(tyran\s+stokes|quentin\s+coleman|caleb\s+holt|jordan\s+smith|stefan\s+joksimovi|bruce\s+branch|ivan\s+kharchenkov|amari\s+allen|alijah\s+arenas|colben\s+landrew|motiejus\s+krivas|patrick\s+ngongba|thomas\s+haugh|luigi\s+suigo|jason\s+crowe|braylon\s+mullins|hugo\s+yimga|cameron\s+williams|tounde\s+yessoufou|davis\s+fogle)/i;
+    return !top20Prospects2027.test(hayDraft);
+  }
+
   // 综合 NBA 源（如 NBA Analysis Network）：必须包含火箭队主体或核心人员，否则属于其他球队内容，直接丢弃
   if (source.id.includes("nbaanalysis") || source.id.includes("general")) {
     const hayAnalysis = `${c.title}\n${c.excerpt ?? ""}`;
     const rocketsKeywords = /\b(rockets|houston rockets|clutch city|toyota center|udoka|ime udoka|sengun|alperen sengun|alpi|jalen green|amen thompson|reed sheppard|sheppard|vanvleet|freddie|durant|kevin durant|jabari smith|tari eason|cam whitmore|whitmore|steven adams|adams|rafael stone|stone)\b|火箭|休斯敦火箭|休斯顿火箭|乌度卡|申京|格林|阿门|谢泼德|范弗里特|杜兰特|小贾巴里|史密斯|伊森|惠特莫尔|亚当斯|斯通|丰田中心/i;
     if (!rocketsKeywords.test(hayAnalysis)) {
       return true; // 丢弃：非火箭内容
+    }
+  }
+
+  // 1. 休斯敦火箭队官方 YouTube 频道：第一方官方资产，无论发布什么视频，100% 全量抓取，不做任何拦截
+  if (source.id === "yt-houston-rockets") {
+    return false;
+  }
+
+  // 2. 其他 YouTube 视频：严格限定为赛前/赛后采访原声、10分钟浓缩比赛集锦与核心球员高光，过滤无关闲聊
+  if (source.id.startsWith("yt-")) {
+    const hayYt = `${c.title}\n${c.excerpt ?? ""}`;
+    // 排除非火箭同城体育与城市民生新闻
+    if (/(astros|texans|dynamo|white sox|mlb|nfl|baseball|weatherization|stand down|pet of the week|dog|sheriff|hpd|governor|abbott|marijuana|school finder|drinking club)/i.test(hayYt)) {
+      return true;
+    }
+
+    const mentionsRocketsStrict = /\b(rockets|houston rockets|clutch city|toyota center|udoka|ime udoka|sengun|alperen sengun|alpi|amen thompson|reed sheppard|vanvleet|freddie|kevin durant|jabari smith|tari eason|cam whitmore|steven adams|dillon brooks|rafael stone|rgv vipers)\b|火箭|休斯敦火箭|休斯顿火箭|乌度卡|申京|阿门|谢泼德|范弗里特|杜兰特|小贾巴里|史密斯|伊森|惠特莫尔|亚当斯|狄龙|斯通|丰田中心|毒蛇队/i.test(hayYt);
+    if (!mentionsRocketsStrict) {
+      return true; // 丢弃：完全不包含火箭主体
+    }
+
+    // 核心类型精准过滤：
+    // 1. 赛后/赛前采访原声（主力来自 Rocket Fuel Podcast / Locked On Rockets，或官方发布会）
+    const isInterview = /(postgame|pregame|interview|press conference|availability|shootaround|talks|scrum|soundbite|赛后|赛前|采访|发布会|原声|更衣室|发言)/i.test(hayYt) ||
+      source.id === "yt-rocket-fuel-podcast" || source.id === "yt-locked-on-rockets";
+    const isHighlightClip = /(highlight|condensed|full game|10-minute|10 minute|recap|dunk|block|plays|mixtape|集锦|高光|绝杀|暴扣)/i.test(hayYt);
+
+    if (!isInterview || isHighlightClip) {
+      return true; // 仅保留球队采访，不再抓取比赛集锦
     }
   }
 

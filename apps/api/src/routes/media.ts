@@ -4,7 +4,7 @@ import http from "node:http";
 import https from "node:https";
 import { produceImage } from "@aihot/backend/media/images";
 import { verifyProxyRequest, verifyVideoProxyRequest } from "@aihot/backend/media/imgproxy";
-import { downloadAndCacheVideo, isVideoCached, prefetchVideo, serveLocalVideoFile, videoFilePath } from "@aihot/backend/media/videocache";
+import { handleVideoProxy, isVideoCached, prefetchVideo, serveLocalVideoFile, videoFilePath } from "@aihot/backend/media/videocache";
 import { looseQuery } from "../http/respond.ts";
 
 function streamUpstream(
@@ -63,81 +63,30 @@ export function registerMedia(app: FastifyInstance) {
     }
   });
 
+  const videoProxyHandler = async (req: any, reply: any) => {
+    const q = looseQuery(req);
+    const verdict = verifyVideoProxyRequest({ u: q.u, exp: q.exp, sig: q.sig });
+    if (!verdict.ok) {
+      return reply.code(403).header("Cache-Control", "no-store").type("text/plain; charset=utf-8").send("Forbidden");
+    }
+
+    // Trigger background pre-warm on Cloudflare Edge CDN if not already warmed
+    prefetchVideo(verdict.url);
+
+    // Stream and cache with In-Flight Coalescing (Single Flight to Twitter, instant 206 for iOS Safari)
+    await handleVideoProxy(verdict.url, req, reply);
+  };
+
   app.route({
     method: ["GET", "HEAD"],
     url: "/api/video-proxy",
-    handler: async (req, reply) => {
-      const q = looseQuery(req);
-      const verdict = verifyVideoProxyRequest({ u: q.u, exp: q.exp, sig: q.sig });
-      if (!verdict.ok) {
-        return reply.code(403).header("Cache-Control", "no-store").type("text/plain; charset=utf-8").send("Forbidden");
-      }
+    handler: videoProxyHandler,
+  });
 
-      // If already cached on local disk, serve immediately with ultra-low latency & 206 Range support
-      if (await isVideoCached(verdict.url)) {
-        await serveLocalVideoFile(videoFilePath(verdict.url), req, reply);
-        return;
-      }
-
-      // Trigger background download to local disk so subsequent requests/seeks are instant
-      prefetchVideo(verdict.url);
-
-      const upstreamHeaders: Record<string, string> = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept": "*/*",
-      };
-      if (req.headers.range) {
-        upstreamHeaders["Range"] = req.headers.range;
-      }
-      if (req.headers["if-range"]) {
-        upstreamHeaders["If-Range"] = req.headers["if-range"] as string;
-      }
-
-      reply.hijack();
-
-      const activeReq = streamUpstream(
-        verdict.url,
-        req.method,
-        upstreamHeaders,
-        (upstreamRes) => {
-          const statusCode = upstreamRes.statusCode ?? 200;
-          const resHeaders: Record<string, string | string[]> = {
-            "Content-Type": upstreamRes.headers["content-type"] || "video/mp4",
-            "Accept-Ranges": "bytes",
-            "Cache-Control": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400",
-            "X-Content-Type-Options": "nosniff",
-          };
-          if (upstreamRes.headers["content-length"]) {
-            resHeaders["Content-Length"] = upstreamRes.headers["content-length"];
-          }
-          if (upstreamRes.headers["content-range"]) {
-            resHeaders["Content-Range"] = upstreamRes.headers["content-range"];
-          }
-          if (upstreamRes.headers["etag"]) {
-            resHeaders["ETag"] = upstreamRes.headers["etag"];
-          }
-          if (upstreamRes.headers["last-modified"]) {
-            resHeaders["Last-Modified"] = upstreamRes.headers["last-modified"];
-          }
-
-          reply.raw.writeHead(statusCode, resHeaders);
-          upstreamRes.pipe(reply.raw);
-        },
-        (err) => {
-          req.log.warn({ err: String(err), host: new URL(verdict.url).hostname }, "video-proxy upstream error");
-          if (!reply.raw.headersSent) {
-            reply.raw.writeHead(502, { "Content-Type": "text/plain; charset=utf-8" });
-            reply.raw.end("Upstream video unavailable");
-          } else {
-            reply.raw.destroy();
-          }
-        }
-      );
-
-      req.raw.on("close", () => {
-        activeReq.destroy();
-      });
-    },
+  app.route({
+    method: ["GET", "HEAD"],
+    url: "/api/video-proxy.mp4",
+    handler: videoProxyHandler,
   });
 }
 

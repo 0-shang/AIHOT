@@ -6,6 +6,7 @@ import type { loader as rootLoader } from "../root";
 import { useChangelogDot } from "../components/shell/Sidebar";
 import { pageMeta } from "../lib/seo";
 import { ThemeSwitch } from "../components/shell/ThemeSwitch";
+import { MyAccountCard } from "../features/community/AuthModal";
 import { IconApps, IconBookmark, IconChart, IconChevronRight, IconCoffee, IconFlame, IconGrid, IconHeart, IconHistory, IconMessage, IconMoon, IconPlug } from "../components/icons";
 
 /** Shared caches may keep this page for five minutes. */
@@ -14,7 +15,7 @@ export function headers() {
 }
 
 export function meta() {
-  return pageMeta({ title: "更多", path: "/more", noindex: true });
+  return pageMeta({ title: "我的", path: "/more", noindex: true });
 }
 
 type Row = { to: string; label: string; icon: ReactNode };
@@ -39,8 +40,8 @@ const GROUPS: Array<{ title: string; rows: Row[] }> = [
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="card overflow-hidden">
-      <div className="px-4 pb-1 pt-3 text-[11.5px] text-ink-4">{title}</div>
+    <section className="-mx-4 border-b border-line-soft lg:mx-0 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:overflow-hidden">
+      <div className="px-4 pb-1.5 pt-3.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-4">{title}</div>
       <ul className="divide-y divide-line-soft">{children}</ul>
     </section>
   );
@@ -50,9 +51,17 @@ export default function MorePage() {
   const root = useRouteLoaderData<typeof rootLoader>("root");
   const changelogDot = useChangelogDot(root?.changelogVersion ?? null);
   return (
-    <div className="mx-auto max-w-[var(--page-max-reading)] pb-8">
-      <h1 className="pb-4 pt-5 text-[22px] font-bold text-ink lg:pt-1">更多</h1>
-      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 2xl:grid-cols-3">
+    <div className="pb-8 lg:mx-auto lg:max-w-[var(--page-max-reading)]">
+      {/* 移动端统一吸顶顶栏（与动态/播客/数据完全对齐） */}
+      <div className="lg:hidden sticky top-0 z-30 -mx-4 mb-1 flex items-center justify-between border-b border-line-soft bg-bg/95 px-4 py-3 backdrop-blur-md">
+        <span className="text-[18px] font-black tracking-tight text-ink">我的</span>
+        <span className="text-[11.5px] font-medium text-ink-4">{SITE.name}</span>
+      </div>
+      <h1 className="hidden lg:block pb-4 pt-1 text-[22px] font-bold text-ink">我的</h1>
+      <div className="my-3">
+        <MyAccountCard />
+      </div>
+      <div className="space-y-1 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 2xl:grid-cols-3">
         {GROUPS.map((g) => (
           <Group key={g.title} title={g.title}>
             {g.rows.map((r) => (

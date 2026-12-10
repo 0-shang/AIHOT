@@ -5,10 +5,12 @@ import type { Route } from "./+types/all";
 import type { PoolResponse } from "@aihot/contracts/site";
 import { isCategoryKey, isChannelKey } from "@aihot/contracts/taxonomy";
 import { loadOr404, queryString } from "../lib/api.server";
+import { withClientCache } from "../lib/client-cache";
 import { listPath, pageMeta } from "../lib/seo";
 import { CategoryTabs, SearchField } from "../features/feed/Filters";
 import { PillTabs } from "../components/ui/Tabs";
 import { DayList, Pagination } from "../features/feed/DayList";
+import { AuthModal, useCurrentUser } from "../features/community/AuthModal";
 import { EmptyState } from "../components/ui/Page";
 import { RingMark } from "../components/Logo";
 import { IconSearch } from "../components/icons";
@@ -50,9 +52,13 @@ export async function loader({ request }: Route.LoaderArgs) {
   const page = Math.min(Math.max(Number.parseInt(url.searchParams.get("page") ?? "1", 10) || 1, 1), 50);
   const data = await loadOr404<PoolResponse>(
     `/api/site/pool${queryString({ channel: channel === "all" ? null : channel, category, tag, q, tab, reporter, page: page > 1 ? page : null })}`,
-    { signal: request.signal, busyRedirect: "/all/search-busy" },
+    { signal: request.signal, busyRedirect: q ? "/all/search-busy" : undefined },
   );
   return { data, currentReporter: reporter };
+}
+
+export async function clientLoader({ request, serverLoader }: Route.ClientLoaderArgs) {
+  return withClientCache(request.url, serverLoader);
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -68,7 +74,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export function headers() {
-  return { "Cache-Control": "public, max-age=0, s-maxage=15, stale-while-revalidate=10" };
+  return { "Cache-Control": "public, max-age=60, s-maxage=180, stale-while-revalidate=600" };
 }
 
 function pageHref(params: URLSearchParams, page: number) {
@@ -87,6 +93,12 @@ export default function AllPage() {
   const [params] = useSearchParams();
   const navigation = useNavigation();
   const f = data.filters;
+  const { user, loaded: userLoaded } = useCurrentUser();
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const isBeatGate = f.category === "beat_tweets" && (!userLoaded || !user);
+  const isReporterLocked = isBeatGate && !!currentReporter;
+  const visibleItems = isBeatGate && !isReporterLocked ? data.items.slice(0, 3) : data.items;
   const busy = navigation.state === "loading" && navigation.location?.pathname === "/all";
   const keep = { channel: f.channel === "all" ? null : f.channel, category: f.category, reporter: params.get("reporter") || null };
   const activeReporter = params.get("reporter") ?? "all";
@@ -150,7 +162,7 @@ export default function AllPage() {
       </div>
 
       {/* Phones: Option 1 Editorial Sticky Header */}
-      <div className="lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-2.5 bg-surface/95 backdrop-blur-md border-b border-line-soft shadow-xs transition-colors">
+      <div className="lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-0 bg-bg/95 backdrop-blur-md border-b border-line-soft transition-colors">
         {/* Row 1: Brand Wordmark + Search Icon Button */}
         <div className="flex items-center justify-between h-8">
           <Link to="/" className="flex items-baseline gap-1 shrink-0 text-ink no-underline">
@@ -239,12 +251,92 @@ export default function AllPage() {
               {f.q ? "换个说法，或者去掉筛选再试。" : "这个筛选下暂时没有内容。"}
             </EmptyState>
           </div>
+        ) : isReporterLocked ? (
+          <div className="relative">
+            <div className="blur-sm select-none pointer-events-none opacity-65">
+              <DayList items={data.items.slice(0, 5)} todayCount={f.q ? null : data.todayCount} showTags />
+            </div>
+            <div className="absolute inset-x-0 top-12 flex justify-center px-4 z-10">
+              <div className="w-full max-w-md rounded-2xl border border-line bg-surface/95 backdrop-blur-md p-5 text-center shadow-lg">
+                <div className="text-[15.5px] font-black text-ink">
+                  解锁全部火箭队随队记者实时动态
+                </div>
+                <p className="mt-1 text-[12.5px] text-ink-3">
+                  登录或注册账号即可免费查看全部队记一手速递
+                </p>
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode("login");
+                      setAuthOpen(true);
+                    }}
+                    className="h-10 rounded-xl bg-ink text-surface text-[13.5px] font-bold hover:opacity-90 active:scale-[0.98] transition-all"
+                  >
+                    立即登录
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode("register");
+                      setAuthOpen(true);
+                    }}
+                    className="h-10 rounded-xl border border-line bg-bg-sunk text-ink text-[13.5px] font-bold hover:bg-bg-sunk/70 active:scale-[0.98] transition-all"
+                  >
+                    注册新账号
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         ) : (
-          <DayList items={data.items} todayCount={f.q ? null : data.todayCount} showTags />
+          <>
+            <DayList items={visibleItems} todayCount={f.q ? null : data.todayCount} showTags />
+            {isBeatGate && data.items.length > 3 && (
+              <div className="relative -mt-10 pt-14 pb-6 px-4">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent to-bg" />
+                <div className="relative mx-auto max-w-md rounded-2xl border border-line bg-surface p-5 text-center shadow-sm">
+                  <div className="text-[15.5px] font-black text-ink">
+                    解锁全部火箭队随队记者实时动态
+                  </div>
+                  <p className="mt-1 text-[12.5px] text-ink-3">
+                    登录或注册账号即可免费查看全部队记一手速递
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthMode("login");
+                        setAuthOpen(true);
+                      }}
+                      className="h-10 rounded-xl bg-ink text-surface text-[13.5px] font-bold hover:opacity-90 active:scale-[0.98] transition-all"
+                    >
+                      立即登录
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthMode("register");
+                        setAuthOpen(true);
+                      }}
+                      className="h-10 rounded-xl border border-line bg-bg-sunk text-ink text-[13.5px] font-bold hover:bg-bg-sunk/70 active:scale-[0.98] transition-all"
+                    >
+                      注册新账号
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
-      <Pagination page={data.page} pageCount={data.pageCount} href={(p) => pageHref(params, p)} />
-      {data.page >= 50 && <p className="mt-4 text-center text-[12px] text-ink-4">最多提供 50 页，更早的内容请使用搜索或主题页。</p>}
+      {!isBeatGate && (
+        <>
+          <Pagination page={data.page} pageCount={data.pageCount} href={(p) => pageHref(params, p)} />
+          {data.page >= 50 && <p className="mt-4 text-center text-[12px] text-ink-4">最多提供 50 页，更早的内容请使用搜索或主题页。</p>}
+        </>
+      )}
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} initialMode={authMode} />
     </div>
   );
 }

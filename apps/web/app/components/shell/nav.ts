@@ -23,7 +23,7 @@ export const SIDEBAR: Array<{ title: string; items: NavItem[] }> = [
       { to: "/all", label: "动态", icon: IconList },
       { to: "/podcasts", label: "播客", icon: IconPodcast },
       { to: "/videos", label: "视频", icon: IconVideo },
-      { to: "/schedule", label: "赛程战绩", icon: IconCalendar },
+      { to: "/schedule", label: "数据", icon: IconCalendar },
       { to: "/starred", label: "收藏", icon: IconBookmark },
     ],
   },
@@ -53,8 +53,8 @@ export const TABBAR: NavItem[] = [
   { to: "/all", label: "动态", icon: IconList },
   { to: "/podcasts", label: "播客", icon: IconPodcast },
   { to: "/videos", label: "视频", icon: IconVideo },
-  { to: "/schedule", label: "赛程", icon: IconCalendar },
-  { to: "/more", label: "更多", icon: IconApps, changelog: false },
+  { to: "/schedule", label: "数据", icon: IconCalendar },
+  { to: "/more", label: "我的", icon: IconApps, changelog: false },
 ];
 
 /** Pages reached from the mobile "更多" tab keep that tab highlighted. */

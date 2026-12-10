@@ -106,7 +106,7 @@ async function tree(card: OgCard): Promise<Node> {
  * truecolour PNG at about half the bytes (117 → 62 KB for a typical article card). Share crawlers
  * keep getting PNG.
  */
-export const OG_PNG = { compressionLevel: 9, palette: true, quality: 100, dither: 1, effort: 10 } as const;
+export const OG_PNG = { compressionLevel: 6, palette: false, quality: 90, effort: 1 } as const;
 
 export function ogEtag(card: OgCard): string {
   return createHash("sha256").update(OG_TEMPLATE_VERSION).update(SITE.name).update(SITE_HOST).update(JSON.stringify(card)).digest("hex").slice(0, 24);

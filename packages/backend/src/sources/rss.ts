@@ -270,13 +270,23 @@ export async function fetchRss(source: SourceRow, opts: { force?: boolean } = {}
       const thumbnails = arr(mediaGroup?.["media:thumbnail"] || mediaGroup?.thumbnail);
       const thumbUrls = thumbnails.map((t: any) => (typeof t === "object" ? t?.["@url"] : null)).filter(Boolean);
       const ytVideoId = text(e["yt:videoId"]);
-      if (thumbUrls.length === 0 && ytVideoId) {
-        thumbUrls.push(`https://i.ytimg.com/vi/${ytVideoId}/hqdefault.jpg`);
+      const posterUrl = thumbUrls[0] || (ytVideoId ? `https://i.ytimg.com/vi/${ytVideoId}/hqdefault.jpg` : null);
+      if (thumbUrls.length === 0 && ytVideoId && posterUrl) {
+        thumbUrls.push(posterUrl);
       }
-      const media: Array<{ kind: "image"; url: string }> = [
-        ...thumbUrls.map((u) => ({ kind: "image" as const, url: String(u) })),
-        ...(content ? imagesFrom(content, link) : []),
-      ];
+      const media: Array<{ kind: "image" | "video"; url: string; poster?: string | null; videoUrl?: string | null }> = [];
+      if (ytVideoId) {
+        media.push({
+          kind: "video",
+          url: entryUrl,
+          poster: posterUrl,
+          videoUrl: entryUrl,
+        });
+      }
+      media.push(...thumbUrls.map((u) => ({ kind: "image" as const, url: String(u) })));
+      if (content) {
+        media.push(...imagesFrom(content, link));
+      }
 
       out.push({
         url: entryUrl,

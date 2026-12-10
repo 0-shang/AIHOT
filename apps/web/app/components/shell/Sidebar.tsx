@@ -5,6 +5,7 @@ import { Wordmark } from "../Logo";
 import { useChangelogSeen } from "../../lib/local-state";
 import { SIDEBAR, tabIsActive, type NavItem } from "./nav";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { UserAccountBar } from "../../features/community/AuthModal";
 
 /** True while the changelog has an entry newer than the one this reader last opened. */
 export function useChangelogDot(latestVersion: string | null): boolean {
@@ -23,7 +24,7 @@ function SideLink({ item, dot }: { item: NavItem; dot: boolean }) {
   return (
     <Link
       to={item.to}
-      prefetch="viewport"
+      prefetch="intent"
       aria-current={isActive ? "page" : undefined}
       className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-[14px] transition-all duration-150 ${
         isActive
@@ -61,6 +62,7 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
       </nav>
 
       <div className="mt-auto space-y-2 px-1 pt-3">
+        <UserAccountBar />
         <ThemeSwitch className="mx-1" />
         {SITE.icp && (
           <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" className="block px-2 text-[10px] text-ink-4 hover:text-ink-3">

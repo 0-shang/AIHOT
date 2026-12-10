@@ -1,0 +1,1 @@
+import{m as e}from"./entry.client-DYaOG7_f.js";import{in as t}from"./shared-B8k1QC81.js";import{t as n}from"./all-DgyeIK1i.js";function r(){return[{title:t(`搜索繁忙`)},{name:`robots`,content:`noindex, follow`}]}var i=e(n);export{i as default,r as meta};

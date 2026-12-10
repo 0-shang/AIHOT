@@ -5,11 +5,12 @@ import { IconExternal } from "../icons";
 export interface YouTubeEmbedProps {
   info: YouTubeInfo;
   poster?: string | null;
+  directUrl?: string | null;
   className?: string;
   autoPlay?: boolean;
 }
 
-export function YouTubeEmbed({ info, poster, className = "", autoPlay = false }: YouTubeEmbedProps) {
+export function YouTubeEmbed({ info, poster, directUrl, className = "", autoPlay = false }: YouTubeEmbedProps) {
   const [playing, setPlaying] = useState(autoPlay);
   const [mode, setMode] = useState<"video" | "playlist">(info.videoId ? "video" : "playlist");
 
@@ -41,7 +42,7 @@ export function YouTubeEmbed({ info, poster, className = "", autoPlay = false }:
             </svg>
           </span>
           <span className="text-white/95">
-            {info.channelName ? `${info.channelName} · 在线播放` : "YouTube 视频在线播放"}
+            {info.channelName ? `${info.channelName} · 在线播放` : "高清视频在线播放"}
           </span>
         </div>
 
@@ -76,28 +77,42 @@ export function YouTubeEmbed({ info, poster, className = "", autoPlay = false }:
             </div>
           )}
 
-          <a
-            href={info.originalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[12px] text-white/60 transition-colors hover:text-white"
-          >
-            在 YouTube 打开 <IconExternal size={12} />
-          </a>
+          {!directUrl && (
+            <a
+              href={info.originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[12px] text-white/60 transition-colors hover:text-white"
+            >
+              打开原视频 <IconExternal size={12} />
+            </a>
+          )}
         </div>
       </div>
 
       {/* Main Video Area */}
       <div className="relative aspect-video w-full bg-black">
         {playing ? (
-          <iframe
-            key={currentEmbedUrl}
-            src={currentEmbedUrl}
-            title="YouTube video player"
-            className="size-full border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
+          directUrl ? (
+            <video
+              src={directUrl}
+              poster={coverImage ?? undefined}
+              controls
+              autoPlay
+              playsInline
+              preload="auto"
+              className="size-full"
+            />
+          ) : (
+            <iframe
+              key={currentEmbedUrl}
+              src={currentEmbedUrl}
+              title="YouTube video player"
+              className="size-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          )
         ) : (
           <div
             onClick={() => setPlaying(true)}

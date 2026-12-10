@@ -100,11 +100,43 @@ async function loadItemDetailInternal(id: string, now: Date): Promise<DetailResu
     return { kind: "found", detail, row };
   }
 
-  const related = await sql<StoryRef[]>`
+  let group: ItemDetail["group"] = null;
+  const relatedPromise = sql<StoryRef[]>`
     SELECT DISTINCT st.public_id::text AS "publicId", st.title
     FROM fact_articles fa JOIN facts f ON f.id = fa.fact_id JOIN stories st ON st.id = f.story_id
     WHERE fa.article_id = ${id} AND fa.role <> 'mention' AND st.merged_into IS NULL
     LIMIT 6`;
+
+  const groupPromise = row.fact_id
+    ? Promise.all([
+        sql<{ public_id: string; reports: number; sources: number }[]>`
+          SELECT f.public_id, count(p.article_id) AS reports, count(DISTINCT p.source_id) AS sources
+          FROM facts f JOIN publications p ON p.fact_id = f.id
+          WHERE f.id = ${row.fact_id} AND p.visibility = 'public' AND p.eligible AND (NOT p.selected OR p.visible_after <= ${now})
+          GROUP BY f.public_id`,
+        sql<{ n: number }[]>`
+          SELECT count(DISTINCT other.id) AS n FROM facts f
+          JOIN facts other ON other.story_id = f.story_id AND other.id <> f.id
+          JOIN publications p ON p.fact_id = other.id
+          WHERE f.id = ${row.fact_id} AND f.story_id IS NOT NULL AND ${selectedCondition(now)}`,
+      ])
+    : null;
+
+  const [related, groupRes] = await Promise.all([relatedPromise, groupPromise]);
+  if (groupRes) {
+    const [gRows, devRows] = groupRes;
+    const g = gRows[0];
+    const dev = devRows[0];
+    if (g) {
+      group = {
+        factId: g.public_id,
+        story: summary.story,
+        reportCount: Number(g.reports),
+        additionalSourceCount: Math.max(0, Number(g.sources) - 1),
+        developmentCount: Number(dev?.n ?? 0),
+      };
+    }
+  }
 
   let body: ItemDetail["body"] = null;
   let outline: OutlineEntry[] = [];
@@ -128,29 +160,6 @@ async function loadItemDetailInternal(id: string, now: Date): Promise<DetailResu
       zhKind: isZh ? "original" : zh ? "translation" : null,
       complete: isZh ? true : row.tr_complete ?? false,
     };
-  }
-
-  let group: ItemDetail["group"] = null;
-  if (row.fact_id) {
-    const [g] = await sql<{ public_id: string; reports: number; sources: number }[]>`
-      SELECT f.public_id, count(p.article_id) AS reports, count(DISTINCT p.source_id) AS sources
-      FROM facts f JOIN publications p ON p.fact_id = f.id
-      WHERE f.id = ${row.fact_id} AND p.visibility = 'public' AND p.eligible AND (NOT p.selected OR p.visible_after <= ${now})
-      GROUP BY f.public_id`;
-    const [dev] = await sql<{ n: number }[]>`
-      SELECT count(DISTINCT other.id) AS n FROM facts f
-      JOIN facts other ON other.story_id = f.story_id AND other.id <> f.id
-      JOIN publications p ON p.fact_id = other.id
-      WHERE f.id = ${row.fact_id} AND f.story_id IS NOT NULL AND ${selectedCondition(now)}`;
-    if (g) {
-      group = {
-        factId: g.public_id,
-        story: summary.story,
-        reportCount: Number(g.reports),
-        additionalSourceCount: Math.max(0, Number(g.sources) - 1),
-        developmentCount: Number(dev?.n ?? 0),
-      };
-    }
   }
 
   const detail: ItemDetail = {

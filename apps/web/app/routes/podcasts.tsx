@@ -3,6 +3,7 @@ import { Link, useLoaderData, useNavigation, useSearchParams } from "react-route
 import type { Route } from "./+types/podcasts";
 import type { PoolResponse } from "@aihot/contracts/site";
 import { loadOr404, queryString } from "../lib/api.server";
+import { withClientCache } from "../lib/client-cache";
 import { pageMeta } from "../lib/seo";
 import { DayList, Pagination } from "../features/feed/DayList";
 import { EmptyState } from "../components/ui/Page";
@@ -47,6 +48,10 @@ export async function loader({ request }: Route.LoaderArgs) {
   return { data, currentShow: show ?? "all" };
 }
 
+export async function clientLoader({ request, serverLoader }: Route.ClientLoaderArgs) {
+  return withClientCache(request.url, serverLoader);
+}
+
 export function meta() {
   return pageMeta({
     title: "火箭播客专区 · 每日电台与赛后复盘",
@@ -56,7 +61,7 @@ export function meta() {
 }
 
 export function headers() {
-  return { "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120" };
+  return { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" };
 }
 
 function pageHref(params: URLSearchParams, page: number) {
@@ -91,11 +96,11 @@ export default function PodcastsPage() {
 
   return (
     <div className="pb-10">
-      {/* Header Banner */}
-      <div className="py-4 lg:py-6 border-b border-line-soft">
+      {/* Desktop Header Banner */}
+      <div className="hidden lg:block py-6 border-b border-line-soft">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-[22px] font-black text-ink lg:text-3xl lg:tracking-tight">
+            <h1 className="text-3xl font-black text-ink tracking-tight">
               休斯敦火箭播客
             </h1>
             <p className="mt-1 text-[13.5px] text-ink-3">
@@ -108,7 +113,7 @@ export default function PodcastsPage() {
         </div>
 
         {/* Shows filter tabs (Desktop) */}
-        <div className="mt-5 hidden lg:flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        <div className="mt-5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
           {PODCAST_SHOWS.map((s) => {
             const active = currentShow === s.key;
             return (
@@ -128,13 +133,19 @@ export default function PodcastsPage() {
         </div>
       </div>
 
-      {/* Shows filter tabs (Mobile Sticky Bar) */}
-      <div className="lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-2.5 bg-surface/95 backdrop-blur-md border-b border-line-soft shadow-xs transition-colors">
-        <UnderlineTabs items={podcastTabItems} active={currentShow} layoutId="podcasts-mobile" className="w-full" />
+      {/* Mobile Sticky App Header + Shows Filter */}
+      <div className="lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-0 bg-bg/95 backdrop-blur-md border-b border-line-soft transition-colors">
+        <div className="flex items-center justify-between h-8">
+          <span className="font-black text-[18px] tracking-tight text-ink">播客</span>
+          <span className="text-[11.5px] font-medium text-ink-4">每日原声电台 · {data.total} 期</span>
+        </div>
+        <div className="mt-1.5">
+          <UnderlineTabs items={podcastTabItems} active={currentShow} layoutId="podcasts-mobile" className="w-full" />
+        </div>
       </div>
 
       {/* Episodes Stream */}
-      <div className={`mt-6 transition-opacity duration-200 ${busy ? "opacity-50" : ""}`}>
+      <div className={`mt-1 lg:mt-6 transition-opacity duration-200 ${busy ? "opacity-50" : ""}`}>
         {data.items.length === 0 ? (
           <div className="card mt-4 p-8 text-center">
             <EmptyState title="暂时没有单集">

@@ -193,7 +193,7 @@ self.addEventListener('fetch', () => {});
 
   // Icons and splash from the industry pack (industry/brand/).
   for (const icon of ["favicon.ico", "icon.png", "icon-192.png", "apple-icon.png", "logo.svg", "splash.png"]) {
-    app.get(`/${icon}`, (req, reply) => sendFile(req, reply, path.join(BRAND, icon), { cacheControl: "no-cache, must-revalidate" }));
+    app.get(`/${icon}`, (req, reply) => sendFile(req, reply, path.join(BRAND, icon), { cacheControl: "public, max-age=604800, s-maxage=604800" }));
   }
 
   if (FEATURES.leaderboard) {

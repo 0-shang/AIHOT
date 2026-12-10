@@ -23,11 +23,20 @@ export function ThemeSwitch({ className = "" }: { className?: string }) {
     const apply = () => {
       setThemePreference(nextPref);
       const res = resolvedTheme(nextPref);
+
       document.documentElement.setAttribute("data-theme", res);
       const c = res === "dark" ? "#0c1015" : "#f8fafc";
       document.documentElement.style.backgroundColor = c;
       const m = document.getElementById("theme-color-meta");
       if (m) m.setAttribute("content", c);
+
+      try {
+        const nativeBridge = (window as unknown as { ClutchWireNative?: { onThemeChanged?: (t: string) => void } }).ClutchWireNative;
+        if (nativeBridge && typeof nativeBridge.onThemeChanged === "function") {
+          nativeBridge.onThemeChanged(res);
+        }
+      } catch {}
+
       try {
         const bridge = (window as unknown as { AndroidBridge?: { onThemeChange?: (t: string) => void } }).AndroidBridge;
         if (bridge && typeof bridge.onThemeChange === "function") {
@@ -35,9 +44,15 @@ export function ThemeSwitch({ className = "" }: { className?: string }) {
         }
       } catch {}
     };
+
     const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(apply);
-    else apply();
+    if (typeof doc.startViewTransition === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      try {
+        doc.startViewTransition(apply);
+        return;
+      } catch {}
+    }
+    apply();
   };
 
   return (

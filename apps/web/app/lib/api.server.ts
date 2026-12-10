@@ -44,7 +44,8 @@ export async function apiGet<T>(path: string, init?: { signal?: AbortSignal; hea
         return hit.data as T;
       }
       // Stale-While-Revalidate: trigger background revalidation if not already in flight
-      if (now - hit.cachedAt < MAX_STALE_MS) {
+      const maxStale = MAX_STALE_MS;
+      if (now - hit.cachedAt < maxStale) {
         if (!apiPending.has(path)) {
           fetchFresh<T>(path, init).catch(() => {});
         }

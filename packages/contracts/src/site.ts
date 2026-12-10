@@ -52,6 +52,12 @@ export interface PodcastView {
   author?: string | null;
 }
 
+export interface VideoView {
+  videoUrl?: string | null;
+  poster?: string | null;
+  directUrl?: string | null;
+}
+
 export interface ItemSummary {
   id: string;
   revision: number;
@@ -72,9 +78,10 @@ export interface ItemSummary {
   story: StoryRef | null;
   x: XPostView | null;
   podcast?: PodcastView | null;
+  video?: VideoView | null;
 }
 
-export interface FeedItemSummary extends Pick<ItemSummary, "id" | "title" | "summary" | "reason" | "publishedAt" | "timelineAt" | "category" | "tags" | "score" | "selected" | "channel" | "links" | "podcast"> {
+export interface FeedItemSummary extends Pick<ItemSummary, "id" | "title" | "summary" | "reason" | "publishedAt" | "timelineAt" | "category" | "tags" | "score" | "selected" | "channel" | "links" | "podcast" | "video"> {
   url?: string;
   source: Pick<SourceRef, "name">;
   x: (Pick<XPostView, "authorName" | "handle" | "avatarUrl" | "avatarSrcSet" | "media"> & {

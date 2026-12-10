@@ -17,6 +17,7 @@ import { RocketsStandingsSection } from "./RocketsStandingsSection.tsx";
 import { RocketsRosterSection } from "./RocketsRosterSection.tsx";
 import { RocketsGameDetail } from "./RocketsGameDetail.tsx";
 import { RocketsPlayerModal } from "./RocketsPlayerModal.tsx";
+import { DraftSimSection } from "./DraftSimSection.tsx";
 
 // 模块级单例缓存，实现客户端 Tab 切换 0 延迟秒开
 let cachedSchedule: GameItem[] = [];
@@ -63,6 +64,12 @@ export function ScheduleCalendar({
   const [isLoadingGame, setIsLoadingGame] = useState(false);
 
   const [activePlayer, setActivePlayer] = useState<PlayerStatsData | null>(null);
+  const initialTabParam = searchParams.get("tab");
+  const [mobileTab, setMobileTab] = useState<"games" | "standings" | "roster" | "draft">(
+    initialTabParam === "standings" || initialTabParam === "roster" || initialTabParam === "draft"
+      ? initialTabParam
+      : "games",
+  );
 
   // 加载数据（有缓存时静默在后台验证更新，不阻塞界面渲染）
   async function loadAllData(silent = false) {
@@ -97,6 +104,11 @@ export function ScheduleCalendar({
   useEffect(() => {
     // 若已有数据，进行无感知的后台静默校验；无数据时才前台载入
     loadAllData(hasExistingData);
+    const onRefresh = () => {
+      void loadAllData(true);
+    };
+    window.addEventListener("app-refresh", onRefresh);
+    return () => window.removeEventListener("app-refresh", onRefresh);
   }, []);
 
   // 实时比赛自动轮询同步 (当存在正在进行的比赛时每 25 秒自动拉取最新比分与进展)
@@ -241,7 +253,53 @@ export function ScheduleCalendar({
   }
 
   return (
-    <div className="w-full space-y-6 sm:space-y-7">
+    <div className="w-full space-y-3 lg:space-y-7">
+      {/* 移动端统一吸顶顶栏 + 四栏切换 (赛程 / 战绩榜 / 球员数据 / 选秀模拟) */}
+      <div className="lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-0 bg-bg/95 backdrop-blur-md border-b border-line-soft">
+        <div className="flex items-center justify-between h-8">
+          <span className="font-black text-[18px] tracking-tight text-ink">数据</span>
+          <span className="text-[11.5px] font-medium text-ink-4">2026-27 常规赛</span>
+        </div>
+        <nav aria-label="数据视图" className="mt-1.5 flex items-center gap-6 overflow-x-auto scrollbar-none">
+          {(
+            [
+              { key: "games", label: "赛程" },
+              { key: "standings", label: "战绩榜" },
+              { key: "roster", label: "球员数据" },
+              { key: "draft", label: "选秀模拟" },
+            ] as const
+          ).map((t) => {
+            const on = mobileTab === t.key;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => {
+                  if (on) {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    void loadAllData(true);
+                  } else {
+                    setMobileTab(t.key);
+                  }
+                }}
+                className="relative flex flex-col items-center pt-2 pb-2.5 shrink-0 outline-none"
+              >
+                <span
+                  className={`text-[14px] leading-none tracking-tight transition-colors ${
+                    on ? "font-extrabold text-ink" : "font-medium text-ink-3 hover:text-ink"
+                  }`}
+                >
+                  {t.label}
+                </span>
+                {on && (
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] w-5 rounded-full bg-[#CE1141]" />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
       {/* 实时同步提示条 */}
       {syncNotice && (
         <div className="mb-4 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between">
@@ -256,32 +314,59 @@ export function ScheduleCalendar({
         </div>
       )}
 
-      {/* 1. 顶部 Header 看板 */}
-      <RocketsHeroBanner
-        standings={standings}
-        totalGames={schedule.length}
-        totalPlayers={players.length}
-      />
+      {/* 1. 顶部 Header 看板（仅桌面端展示，移动端已由吸顶顶栏统一呈现） */}
+      <div className="hidden lg:block">
+        <RocketsHeroBanner
+          standings={standings}
+          totalGames={schedule.length}
+          totalPlayers={players.length}
+        />
+      </div>
 
-      {/* 2. 横拉显示赛程 (全季 83 场，支持月份快速筛选与左右滑动) */}
-      <RocketsScheduleRail
-        games={schedule}
-        onSelectGame={handleOpenGame}
-        selectedGameId={activeGameId}
-      />
+      {/* 2. 赛程 */}
+      <div className={mobileTab === "games" ? "block" : "hidden lg:block"}>
+        <RocketsScheduleRail
+          games={schedule}
+          onSelectGame={handleOpenGame}
+          selectedGameId={activeGameId}
+        />
+      </div>
 
-      {/* 3. 季前赛阶段官方排位说明（主流体育站处理规范） */}
-      <RocketsStandingsSection
-        standings={standings}
-        onRefresh={handleSyncRefresh}
-        isSyncing={isSyncing}
-      />
+      {/* 3. 东西部战绩榜 */}
+      <div className={mobileTab === "standings" ? "block" : "hidden lg:block"}>
+        <div className="lg:hidden">
+          <RocketsStandingsSection
+            standings={standings}
+            onRefresh={handleSyncRefresh}
+            isSyncing={isSyncing}
+            alwaysExpanded
+          />
+        </div>
+        <div className="hidden lg:block">
+          <RocketsStandingsSection
+            standings={standings}
+            onRefresh={handleSyncRefresh}
+            isSyncing={isSyncing}
+          />
+        </div>
+      </div>
 
-      {/* 4. 最新官方球员名册列表表格 (手机端粘性固定球员名) */}
-      <RocketsRosterSection
-        players={players}
-        onSelectPlayer={handleOpenPlayer}
-      />
+      {/* 4. 球队球员数据 */}
+      <div className={mobileTab === "roster" ? "block" : "hidden lg:block"}>
+        <RocketsRosterSection
+          players={players}
+          onSelectPlayer={handleOpenPlayer}
+        />
+      </div>
+
+      {/* 5. 2027 NBA 选秀模拟（Tankathon 实时数据） */}
+      <div className={mobileTab === "draft" ? "block" : "hidden lg:block"}>
+        <div className="hidden lg:flex items-center gap-2 mb-3">
+          <span className="w-1.5 h-4 bg-[#CE1141] rounded-full inline-block" />
+          <h2 className="text-base font-bold text-ink tracking-tight">2027 NBA 选秀模拟 (Tankathon)</h2>
+        </div>
+        <DraftSimSection />
+      </div>
 
       {/* 比赛球员技术统计弹窗 (Boxscore Modal) */}
       {(activeGameId || isLoadingGame) && (

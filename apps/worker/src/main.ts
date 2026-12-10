@@ -18,7 +18,7 @@ await ensureContentTargets();
 const boss = await getBoss();
 await registerContentJobs(boss);
 if (process.env.COLLECT_ENABLED !== "false") await registerSourceJobs(boss);
-await registerEventJobs(boss);
+if (FEATURES.hotBoard) await registerEventJobs(boss);
 await registerNotifyJobs(boss);
 await registerPublicationJobs(boss);
 await registerSchedules(boss);
@@ -30,6 +30,10 @@ if (FEATURES.leaderboard) {
 // Trigger immediate initial sync of NBA Rockets data on worker startup
 import("@aihot/backend/publication/rockets").then(({ triggerRocketsSync }) => {
   triggerRocketsSync().catch((err) => console.error("Initial rockets sync error:", err));
+});
+// Pre-warm recent videos on Cloudflare Edge Cache on worker startup
+import("@aihot/backend/media/prewarm").then(({ prewarmRecentVideos }) => {
+  prewarmRecentVideos(15).catch((err) => console.error("Initial video prewarm error:", err));
 });
 const heartbeat = startHeartbeat("worker");
 console.log(JSON.stringify({ level: "info", msg: "worker started", pid: process.pid }));

@@ -115,6 +115,12 @@ export function MediaGallery({ media, postUrl }: { media: MediaView[]; postUrl: 
                       autoPlay
                       playsInline
                       preload="auto"
+                      onPlay={(e) => {
+                        const v = e.currentTarget;
+                        v.onfullscreenerror = () => {
+                          setModalVideo({ url: m.videoUrl!, poster: m.poster ?? m.url });
+                        };
+                      }}
                       className="block max-h-[520px] max-w-full w-auto h-auto object-contain rounded-tile"
                     />
                   </div>
@@ -125,7 +131,13 @@ export function MediaGallery({ media, postUrl }: { media: MediaView[]; postUrl: 
                 <button
                   key={m.url}
                   type="button"
-                  onClick={() => setPlayingVideoUrl(m.videoUrl!)}
+                  onClick={() => {
+                    if (m.videoUrl?.includes("youtube.com") || m.videoUrl?.includes("youtu.be")) {
+                      setModalVideo({ url: m.videoUrl!, poster: m.poster ?? m.url });
+                    } else {
+                      setPlayingVideoUrl(m.videoUrl!);
+                    }
+                  }}
                   aria-label="在当前页面播放视频"
                   className={`${currentTile} cursor-pointer text-left focus:outline-none`}
                 >

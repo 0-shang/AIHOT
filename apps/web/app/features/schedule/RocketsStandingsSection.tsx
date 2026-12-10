@@ -5,148 +5,160 @@ interface Props {
   standings: StandingsData | null;
   onRefresh?: () => void;
   isSyncing?: boolean;
+  alwaysExpanded?: boolean;
 }
 
-export function RocketsStandingsSection({ standings }: Props) {
+function teamLogoSrc(team: TeamStandingItem) {
+  const abbr = (team.abbr || "").toUpperCase();
+  if (abbr === "UTA" || abbr === "UTAH" || team.name?.includes("爵士")) {
+    return "/logos/nba/utah.png";
+  }
+  if (abbr === "NOP" || abbr === "NO" || team.name?.includes("鹈鹕")) {
+    return "/logos/nba/no.png";
+  }
+  if (abbr === "SAS" || abbr === "SA" || team.name?.includes("马刺")) {
+    return "/logos/nba/sa.png";
+  }
+  if (abbr === "GSW" || abbr === "GS") {
+    return "/logos/nba/gs.png";
+  }
+  if (abbr === "NYK" || abbr === "NY") {
+    return "/logos/nba/ny.png";
+  }
+  return `/logos/nba/${abbr.toLowerCase()}.png`;
+}
+
+export function RocketsStandingsSection({ standings, alwaysExpanded = false }: Props) {
   const [showHistoryStandings, setShowHistoryStandings] = useState(false);
+  const [conf, setConf] = useState<"west" | "east">("west");
+  const expanded = alwaysExpanded || showHistoryStandings;
+
+  const list = conf === "west" ? (standings?.entries || []) : (standings?.eastEntries || []);
 
   return (
-    <section className="bg-white dark:bg-[#121418] border border-slate-200 dark:border-white/10 rounded-2xl p-4 sm:p-5 text-xs transition-colors shadow-xs">
-      {/* 官方战绩排名标题栏：每日自动抓取更新3次 */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-[#CE1141]/10 text-[#CE1141] border border-[#CE1141]/20 flex items-center justify-center font-black text-[11px] flex-shrink-0 tracking-tight">
-            NBA
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">NBA 西部战绩榜</span>
+    <section className="bg-transparent lg:bg-surface border-b lg:border border-line-soft lg:border-line -mx-4 lg:mx-0 lg:rounded-2xl text-xs transition-colors">
+      {/* 顶部控制栏：西部 / 东部切换 + 图例 */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 lg:px-5 lg:py-4 border-b border-line-soft">
+        <div className="flex items-center gap-3">
+          <div className="inline-grid grid-cols-2 rounded-lg bg-bg-sunk p-0.5">
+            <button
+              type="button"
+              onClick={() => setConf("west")}
+              className={`px-3 py-1 rounded-md text-[12px] font-semibold transition-all ${
+                conf === "west" ? "bg-surface text-ink font-bold shadow-xs" : "text-ink-3 hover:text-ink"
+              }`}
+            >
+              西部战绩
+            </button>
+            <button
+              type="button"
+              onClick={() => setConf("east")}
+              className={`px-3 py-1 rounded-md text-[12px] font-semibold transition-all ${
+                conf === "east" ? "bg-surface text-ink font-bold shadow-xs" : "text-ink-3 hover:text-ink"
+              }`}
+            >
+              东部战绩
+            </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto flex-shrink-0">
-          <button
-            type="button"
-            onClick={() => setShowHistoryStandings(!showHistoryStandings)}
-            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10 transition-colors font-medium text-xs flex items-center gap-1.5 shadow-2xs"
-          >
-            <span>{showHistoryStandings ? "收起球队排名" : "查看球队排名"}</span>
-            <span className="text-[10px]">{showHistoryStandings ? "▲" : "▼"}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 折叠参考：西部官方最终排名（科学布局，消除空旷留白，充实多维关键战绩数据） */}
-      {showHistoryStandings && standings && standings.entries && (
-        <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-white/5">
-          <div className="flex items-center justify-end gap-3 mb-2 px-0.5 text-[10px] text-slate-400 dark:text-zinc-500 font-medium">
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              1-6 季后赛直通
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 text-[10.5px] text-ink-4">
+            <span className="inline-flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-ink-2" />
+              1-6 季后赛
             </span>
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span className="inline-flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-ink-4" />
               7-10 附加赛
             </span>
           </div>
 
-          <div className="border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-2xs">
+          {!alwaysExpanded && (
+            <button
+              type="button"
+              onClick={() => setShowHistoryStandings(!showHistoryStandings)}
+              className="text-xs font-semibold text-ink-3 hover:text-ink flex items-center gap-1"
+            >
+              <span>{expanded ? "收起" : "展开"}</span>
+              <span className="text-[10px]">{expanded ? "▴" : "▾"}</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* 战绩表 */}
+      {expanded && (
+        <div className="overflow-x-auto">
+          {list.length === 0 ? (
+            <div className="py-10 text-center text-ink-4 text-xs">暂无战绩数据</div>
+          ) : (
             <table className="w-full text-left text-xs table-fixed">
               <thead>
-                <tr className="bg-slate-50 dark:bg-white/[0.02] text-slate-600 dark:text-zinc-400 border-b border-slate-200 dark:border-white/5 text-[11px] font-semibold select-none">
-                  <th className="py-2.5 px-1 text-center w-[7%] sm:w-8">#</th>
-                  <th className="py-2.5 px-1.5 w-[57%] sm:w-[28%] md:w-[22%]">球队</th>
-                  <th className="py-2.5 px-0.5 text-center w-[12%] sm:w-[8%] md:w-[6%] text-slate-900 dark:text-white font-bold">胜</th>
-                  <th className="py-2.5 px-0.5 text-center w-[12%] sm:w-[8%] md:w-[6%]">负</th>
-                  <th className="py-2.5 px-0.5 text-center w-[12%] sm:w-[10%] md:w-[8%]">胜差</th>
-                  <th className="py-2.5 px-1.5 text-center hidden sm:table-cell w-[11%] md:w-[8%]">胜率</th>
-                  <th className="py-2.5 px-1 text-center hidden md:table-cell w-[7%]">连胜/负</th>
+                <tr className="text-ink-4 border-b border-line-soft text-[11px] font-semibold select-none">
+                  <th className="py-2.5 px-1 text-center w-9">#</th>
+                  <th className="py-2.5 px-2 w-[48%] sm:w-[28%] md:w-[22%]">球队</th>
+                  <th className="py-2.5 px-1.5 text-center w-[13%] sm:w-[8%]">胜</th>
+                  <th className="py-2.5 px-1.5 text-center w-[13%] sm:w-[8%]">负</th>
+                  <th className="py-2.5 px-1.5 text-center w-[14%] sm:w-[8%]">胜差</th>
+                  <th className="py-2.5 px-1.5 text-center hidden sm:table-cell w-[10%]">胜率</th>
+                  <th className="py-2.5 px-1.5 text-center hidden md:table-cell w-[9%]">连胜/负</th>
                   <th className="py-2.5 px-1.5 text-center hidden md:table-cell w-[9%]">近10场</th>
                   <th className="py-2.5 px-1.5 text-center hidden lg:table-cell w-[9%]">主场</th>
                   <th className="py-2.5 px-1.5 text-center hidden lg:table-cell w-[9%]">客场</th>
-                  <th className="py-2.5 px-1 text-center hidden xl:table-cell w-[7%]">场均得</th>
-                  <th className="py-2.5 px-1 text-center hidden xl:table-cell w-[7%]">场均失</th>
-                  <th className="py-2.5 px-1 text-center hidden xl:table-cell w-[7%]">净胜分</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/5 font-mono">
-                {standings.entries.map((team: TeamStandingItem) => {
-                  const isRockets = team.isRockets;
-                  const isPlayoffDirect = team.rank <= 6;
-                  const isPlayIn = team.rank >= 7 && team.rank <= 10;
-                  const isUtah =
-                    team.name?.toLowerCase().includes("jazz") ||
-                    team.name === "Utah Jazz" ||
-                    team.abbr?.toUpperCase() === "UTAH" ||
-                    team.abbr?.toUpperCase() === "UTA";
-                  const displayName = isUtah ? "犹他爵士" : team.name;
-                  // ESPN CDN 使用 utah.png 和 no.png 作为对应队标
-                  const teamLogoUrl = isUtah
-                    ? "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
-                    : team.abbr?.toLowerCase() === "nop"
-                    ? "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-                    : `https://a.espncdn.com/i/teamlogos/nba/500/${team.abbr.toLowerCase()}.png`;
+              <tbody className="divide-y divide-line-soft font-mono">
+                {list.map((team) => {
+                  const isRockets = team.isRockets || team.abbr === "HOU";
+                  const barColor =
+                    team.rank <= 6
+                      ? "bg-ink-3/60"
+                      : team.rank <= 10
+                        ? "bg-ink-4/40"
+                        : "bg-transparent";
+                  const isCut = team.rank === 6 || team.rank === 10;
 
                   return (
                     <tr
-                      key={team.abbr || team.id}
-                      className={
-                        isRockets
-                          ? "bg-red-50/60 dark:bg-[#CE1141]/10 font-bold border-l-2 border-l-[#CE1141]"
-                          : isPlayoffDirect
-                          ? "hover:bg-slate-50 dark:hover:bg-white/[0.02] border-l-2 border-l-emerald-500/40"
-                          : isPlayIn
-                          ? "hover:bg-slate-50 dark:hover:bg-white/[0.02] border-l-2 border-l-amber-500/40"
-                          : "text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-white/[0.02] border-l-2 border-l-transparent"
-                      }
+                      key={`${conf}-${team.id}-${team.abbr}`}
+                      className={`transition-colors ${
+                        isRockets ? "bg-bg-sunk/70" : "hover:bg-bg-sunk/50"
+                      } ${isCut ? "border-b-2 border-dashed border-line-strong" : ""}`}
                     >
-                      {/* 排名序号 */}
-                      <td className="py-2 px-0.5 text-center text-slate-500 dark:text-zinc-400 text-[11px] font-bold">
+                      <td className="relative py-2.5 px-1 text-center font-bold text-ink-3">
+                        <span className={`absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r ${barColor}`} />
                         {team.rank}
                       </td>
-
-                      {/* 队名与官方队标（超宽显示空间，绝不折叠截断） */}
-                      <td className="py-2 px-1.5 font-sans min-w-0">
-                        <div className="flex items-center gap-1.5 min-w-0">
+                      <td className="py-2.5 px-2 font-sans">
+                        <div className="flex items-center gap-2 min-w-0">
                           <img
-                            src={teamLogoUrl}
-                            alt={displayName}
-                            className="w-4 h-4 sm:w-4.5 sm:h-4.5 object-contain flex-shrink-0"
+                            src={teamLogoSrc(team)}
+                            alt={team.name}
+                            className="size-5 object-contain shrink-0"
                             loading="lazy"
-                            onError={(e) => {
-                              (e.target as HTMLElement).style.display = "none";
-                            }}
                           />
-                          <span className={`text-xs whitespace-nowrap overflow-hidden text-ellipsis ${isRockets ? "text-[#CE1141] font-bold" : "text-slate-800 dark:text-zinc-200"}`}>
-                            {displayName}
+                          <span className={`truncate text-[12.5px] ${isRockets ? "font-black text-ink" : "font-bold text-ink"}`}>
+                            {team.name}
                           </span>
                         </div>
                       </td>
-
-                      <td className="py-2 px-1 text-center text-slate-900 dark:text-zinc-100 font-bold">{team.wins}</td>
-                      <td className="py-2 px-1 text-center text-slate-500 dark:text-zinc-400">{team.losses}</td>
-                      <td className="py-2 px-1 text-center text-slate-600 dark:text-zinc-300">{team.gamesBehind}</td>
-                      <td className="py-2 px-1.5 text-center text-slate-700 dark:text-zinc-300 hidden sm:table-cell">{team.winPct}</td>
-                      <td className="py-2 px-1 text-center text-slate-600 dark:text-zinc-400 hidden md:table-cell text-[11px]">
-                        {team.streak || "-"}
+                      <td className={`py-2.5 px-1.5 text-center font-bold ${isRockets ? "text-ink font-black" : "text-ink"}`}>
+                        {team.wins}
                       </td>
-                      <td className="py-2 px-1.5 text-center text-slate-700 dark:text-zinc-300 hidden md:table-cell">{team.lastTen}</td>
-                      <td className="py-2 px-1.5 text-center text-slate-500 dark:text-zinc-400 hidden lg:table-cell">{team.homeRecord}</td>
-                      <td className="py-2 px-1.5 text-center text-slate-500 dark:text-zinc-400 hidden lg:table-cell">{team.awayRecord}</td>
-                      <td className="py-2 px-1 text-center text-slate-600 dark:text-zinc-400 hidden xl:table-cell">
-                        {team.pointsFor ? team.pointsFor.toFixed(1) : "-"}
-                      </td>
-                      <td className="py-2 px-1 text-center text-slate-600 dark:text-zinc-400 hidden xl:table-cell">
-                        {team.pointsAgainst ? team.pointsAgainst.toFixed(1) : "-"}
-                      </td>
-                      <td className="py-2 px-1 text-center font-semibold text-slate-700 dark:text-zinc-300 hidden xl:table-cell">
-                        {team.diff || "-"}
-                      </td>
+                      <td className="py-2.5 px-1.5 text-center text-ink-2">{team.losses}</td>
+                      <td className="py-2.5 px-1.5 text-center text-ink-3">{team.gamesBehind}</td>
+                      <td className="py-2.5 px-1.5 text-center hidden sm:table-cell text-ink-3">{team.winPct}</td>
+                      <td className="py-2.5 px-1.5 text-center hidden md:table-cell text-ink-3">{team.streak}</td>
+                      <td className="py-2.5 px-1.5 text-center hidden md:table-cell text-ink-3">{team.lastTen}</td>
+                      <td className="py-2.5 px-1.5 text-center hidden lg:table-cell text-ink-3">{team.homeRecord}</td>
+                      <td className="py-2.5 px-1.5 text-center hidden lg:table-cell text-ink-3">{team.awayRecord}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
-          </div>
+          )}
         </div>
       )}
     </section>

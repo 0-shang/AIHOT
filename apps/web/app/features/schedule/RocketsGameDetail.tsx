@@ -56,7 +56,7 @@ export function RocketsGameDetail({ breakdown, isLoading, onClose }: Props) {
             {/* 火箭队 */}
             <div className="flex flex-col items-center flex-1 text-center">
               <img
-                src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+                src="/logos/nba/hou.png"
                 alt="休斯敦火箭"
                 className="w-12 h-12 sm:w-14 sm:h-14 object-contain mb-1 drop-shadow-xs"
                 loading="eager"
@@ -92,7 +92,7 @@ export function RocketsGameDetail({ breakdown, isLoading, onClose }: Props) {
             {/* 对手球队 */}
             <div className="flex flex-col items-center flex-1 text-center">
               <img
-                src={`https://a.espncdn.com/i/teamlogos/nba/500/${game.opponent.abbr.toLowerCase()}.png`}
+                src={`/logos/nba/${game.opponent.abbr.toLowerCase()}.png`}
                 alt={game.opponent.name}
                 className="w-12 h-12 sm:w-14 sm:h-14 object-contain mb-1 drop-shadow-xs"
                 loading="eager"

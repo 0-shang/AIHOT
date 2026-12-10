@@ -4,6 +4,7 @@ import { sql, type Db } from "../db.ts";
 import { newArticleId, sha256 } from "../lib/ids.ts";
 import { identityKeyForUrl } from "../lib/url.ts";
 import { collapseWhitespace } from "../lib/text.ts";
+import { prewarmCloudflareVideo } from "../media/prewarm.ts";
 
 export interface MediaItem {
   kind: "image" | "video";
@@ -149,6 +150,8 @@ async function upsertIn(db: Db, m: MaterialInput): Promise<MaterialResult> {
       ${m.xPost ? db.json(m.xPost as never) : null}, ${m.raw === undefined ? null : db.json(m.raw as never)})
     ON CONFLICT (identity_key) DO NOTHING RETURNING id`;
   if (inserted) {
+    const rawVideo = m.media?.find((x) => x.kind === "video")?.videoUrl ?? m.xPost?.media?.find((x) => x.kind === "video")?.videoUrl;
+    if (rawVideo) prewarmCloudflareVideo(rawVideo);
     await db`INSERT INTO article_revisions (article_id, revision, content_hash, title, body_text)
              VALUES (${newId}, 1, ${hash}, ${title}, ${m.bodyText ?? null})`;
     await db`INSERT INTO article_discoveries (article_id, source_id, via, discovered_at)
@@ -202,5 +205,7 @@ async function upsertIn(db: Db, m: MaterialInput): Promise<MaterialResult> {
     RETURNING revision`;
   await db`INSERT INTO article_revisions (article_id, revision, content_hash, title, body_text)
            VALUES (${existing!.id}, ${row!.revision}, ${next}, ${title}, ${bodyText})`;
+  const rawVideo = m.media?.find((x) => x.kind === "video")?.videoUrl ?? m.xPost?.media?.find((x) => x.kind === "video")?.videoUrl;
+  if (rawVideo) prewarmCloudflareVideo(rawVideo);
   return { articleId: existing!.id, created: false, revised: true, backfill: existing!.backfill };
 }

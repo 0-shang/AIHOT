@@ -15,6 +15,7 @@ import { listBudgets, listTargets, replaceContactQr, setTargetEnabled, updateBud
 import { createSource, fetchNow, listSources, previewSource, sourceDetail, updateSource } from "@aihot/backend/admin/sources";
 import { sql } from "@aihot/backend/db";
 import { loadContact } from "@aihot/backend/site/contact";
+import { loadGrowthMetrics } from "@aihot/backend/users/community";
 import { sendProblem } from "../http/respond.ts";
 import { adminHandler } from "./admin-auth.ts";
 
@@ -146,6 +147,9 @@ export function registerAdmin(app: FastifyInstance) {
     return c;
   }));
 
+  // Growth & Advertiser Metrics
+  app.get("/api/admin/growth", adminHandler(async () => loadGrowthMetrics()));
+
   // Audit trail
   app.get("/api/admin/audit", adminHandler(async (req) => {
     const f = q(req);
@@ -154,5 +158,20 @@ export function registerAdmin(app: FastifyInstance) {
       WHERE (${f.subject ?? null}::text IS NULL OR subject = ${f.subject ?? null}) AND (${f.action ?? null}::text IS NULL OR action LIKE ${`${f.action ?? ""}%`})
       ORDER BY created_at DESC LIMIT 100 OFFSET ${(page(req) - 1) * 100}`;
     return { page: page(req), rows };
+  }));
+
+  // Registered users list
+  app.get("/api/admin/users", adminHandler(async () => {
+    const [stats] = await sql<{ total_users: number }[]>`SELECT count(*)::int AS total_users FROM users`;
+    const rows = await sql<{ id: number; username: string; created_at: string }[]>`
+      SELECT id, username, created_at
+      FROM users
+      ORDER BY created_at DESC
+      LIMIT 100
+    `;
+    return {
+      totalUsers: stats?.total_users ?? 0,
+      rows,
+    };
   }));
 }

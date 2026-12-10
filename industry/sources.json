@@ -2,6 +2,79 @@
   "$comment": "休斯敦火箭示范信源：首次启动时导入（scripts/seed.ts），覆盖本地媒体、20+视频专栏与全量随队记者推特流。",
   "sources": [
     {
+      "id": "yt-rocket-fuel-podcast",
+      "name": "Rocket Fuel Podcast (休斯敦火箭播客/原声视频)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCG23mqkEPxxBb--kpmG5UIQ",
+        "_aihot": {
+          "initialBackfillLimit": 15
+        }
+      },
+      "tier": "T2",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 20,
+      "tags": [
+        "比赛复盘",
+        "战术分析",
+        "将帅原声",
+        "视频专栏"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-houston-rockets",
+      "name": "休斯敦火箭官方频道 (Houston Rockets)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVD7l69MVGFq_wzQvbk9HbQ",
+        "_aihot": {
+          "initialBackfillLimit": 25
+        }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 15,
+      "tags": [
+        "官方发布",
+        "球队动态",
+        "赛后采访",
+        "精彩视频"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "yt-locked-on-rockets",
+      "name": "Locked On Rockets (赛后采访/复盘视频)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnizQkhQWv7GwQ1PY2EJGLw",
+        "_aihot": {
+          "initialBackfillLimit": 20
+        }
+      },
+      "tier": "T2",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 20,
+      "tags": [
+        "赛后采访",
+        "比赛复盘",
+        "战术分析",
+        "视频专栏"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
       "id": "rss-houstonchronicle-rockets",
       "name": "休斯敦纪事报 (Houston Chronicle 火箭专栏)",
       "kind": "rss",
@@ -22,7 +95,8 @@
         "训练营原声"
       ],
       "site_fulltext": true,
-      "syndicate_fulltext": false
+      "syndicate_fulltext": false,
+      "enabled": false
     },
     {
       "id": "rss-thedreamshake",
@@ -116,7 +190,8 @@
         "赛况复盘"
       ],
       "site_fulltext": true,
-      "syndicate_fulltext": false
+      "syndicate_fulltext": false,
+      "enabled": false
     },
     {
       "id": "rss-clutchpoints-rockets",
@@ -128,7 +203,7 @@
           "initialBackfillLimit": 10
         }
       },
-      "tier": "T2",
+      "tier": "T1_5",
       "first_party": false,
       "owner_entity_id": "rockets",
       "participation_mode": "editorial",
@@ -136,6 +211,99 @@
       "tags": [
         "赛后复盘",
         "交易流言"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rss-yahoo-nba",
+      "name": "Yahoo Sports NBA (全联盟战局与权威流言)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://sports.yahoo.com/nba/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 12
+        }
+      },
+      "tier": "T2",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 25,
+      "tags": [
+        "转会流言",
+        "球队动态",
+        "赛况复盘"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-uproxx-dimemag",
+      "name": "UPROXX Dime Magazine (硬核篮球文化与高阶复盘)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://uproxx.com/dimemag/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 10
+        }
+      },
+      "tier": "T2",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "战术拆解",
+        "篮球文化",
+        "深度专栏"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cbssports-nba",
+      "name": "CBS Sports NBA (前瞻赛报与伤病前沿)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.cbssports.com/rss/headlines/nba/",
+        "_aihot": {
+          "initialBackfillLimit": 12
+        }
+      },
+      "tier": "T1_5",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 20,
+      "tags": [
+        "比赛速递",
+        "前瞻预测",
+        "球队动态"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-theathletic-nba",
+      "name": "The Athletic NBA (深度战术与名记长文专栏)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://theathletic.com/nba/?rss=1",
+        "_aihot": {
+          "initialBackfillLimit": 12
+        }
+      },
+      "tier": "T1",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 15,
+      "tags": [
+        "深度专栏",
+        "权威分析",
+        "名记特稿"
       ],
       "site_fulltext": true,
       "syndicate_fulltext": false
@@ -160,7 +328,8 @@
         "球员前瞻"
       ],
       "site_fulltext": true,
-      "syndicate_fulltext": false
+      "syndicate_fulltext": false,
+      "enabled": false
     },
     {
       "id": "rss-fox26-rockets",
@@ -182,7 +351,8 @@
         "现场速递"
       ],
       "site_fulltext": true,
-      "syndicate_fulltext": false
+      "syndicate_fulltext": false,
+      "enabled": false
     },
     {
       "id": "rss-sportstalk790",
@@ -371,7 +541,8 @@
         "随队深度"
       ],
       "site_fulltext": true,
-      "syndicate_fulltext": false
+      "syndicate_fulltext": false,
+      "enabled": false
     },
     {
       "id": "rss-bleacherreport-rockets",
@@ -394,7 +565,8 @@
         "战术分析"
       ],
       "site_fulltext": true,
-      "syndicate_fulltext": false
+      "syndicate_fulltext": false,
+      "enabled": false
     },
     {
       "id": "rss-clutchfans-news",
@@ -417,7 +589,8 @@
         "战术分析"
       ],
       "site_fulltext": true,
-      "syndicate_fulltext": false
+      "syndicate_fulltext": false,
+      "enabled": false
     },
     {
       "id": "x-kelly-iko",
@@ -1291,6 +1464,196 @@
         "全网精选",
         "深度专栏",
         "休斯敦火箭"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-draft-noceilings",
+      "name": "No Ceilings NBA (选秀球探专栏)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.noceilingsnba.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 25
+        }
+      },
+      "tier": "T1",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-draft-nbadraftnet",
+      "name": "NBADraft.net (选秀榜单与球探)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.nbadraft.net/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 25
+        }
+      },
+      "tier": "T2",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-draft-espn-ncb",
+      "name": "ESPN NCAA (2027 热门新秀)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.espn.com/espn/rss/ncb/news",
+        "_aihot": {
+          "initialBackfillLimit": 25
+        }
+      },
+      "tier": "T1",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-draft-cbs-ncb",
+      "name": "CBS Sports NCAA (2027 热门新秀)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.cbssports.com/rss/headlines/college-basketball/",
+        "_aihot": {
+          "initialBackfillLimit": 25
+        }
+      },
+      "tier": "T2",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-draft-google-top20",
+      "name": "2027 选秀热门新秀全网追踪",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://news.google.com/rss/search?q=(%22Tyran+Stokes%22+OR+%22Quentin+Coleman%22+OR+%22Caleb+Holt%22+OR+%22Jordan+Smith+Jr%22+OR+%22Bruce+Branch%22+OR+%22Alijah+Arenas%22+OR+%22Amari+Allen%22+OR+%22Ivan+Kharchenkov%22+OR+%22Motiejus+Krivas%22+OR+%22Thomas+Haugh%22+OR+%22Braylon+Mullins%22+OR+%22Tounde+Yessoufou%22)+basketball&hl=en-US&gl=US&ceid=US:en",
+        "_aihot": {
+          "initialBackfillLimit": 30
+        }
+      },
+      "tier": "T2",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "x-draft-givony",
+      "name": "Jonathan Givony (@DraftExpress ESPN选秀专家)",
+      "kind": "x_search",
+      "config": {
+        "query": "from:DraftExpress -filter:replies",
+        "searchType": "Latest"
+      },
+      "tier": "T1",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "x-draft-vecenie",
+      "name": "Sam Vecenie (@Sam_Vecenie The Athletic选秀专家)",
+      "kind": "x_search",
+      "config": {
+        "query": "from:Sam_Vecenie -filter:replies",
+        "searchType": "Latest"
+      },
+      "tier": "T1",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "x-draft-woo",
+      "name": "Jeremy Woo (@JeremyWoo ESPN选秀专家)",
+      "kind": "x_search",
+      "config": {
+        "query": "from:JeremyWoo -filter:replies",
+        "searchType": "Latest"
+      },
+      "tier": "T1",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "选秀观察",
+        "选秀权"
+      ],
+      "site_fulltext": true,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "x-draft-noceilings",
+      "name": "No Ceilings (@NoCeilingsNBA 选秀球探号)",
+      "kind": "x_search",
+      "config": {
+        "query": "from:NoCeilingsNBA -filter:replies",
+        "searchType": "Latest"
+      },
+      "tier": "T1_5",
+      "first_party": false,
+      "owner_entity_id": "rockets",
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "选秀观察",
+        "选秀权"
       ],
       "site_fulltext": true,
       "syndicate_fulltext": false

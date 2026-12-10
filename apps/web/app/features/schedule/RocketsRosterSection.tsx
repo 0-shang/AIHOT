@@ -23,7 +23,6 @@ type SortField =
 
 export function RocketsRosterSection({ players, onSelectPlayer }: Props) {
   const [filterPos, setFilterPos] = useState<string>("ALL");
-  const [seasonView, setSeasonView] = useState<"2026-27" | "2025-26">("2026-27");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortField, setSortField] = useState<SortField>("pts");
   const [sortAsc, setSortAsc] = useState<boolean>(false);
@@ -38,32 +37,29 @@ export function RocketsRosterSection({ players, onSelectPlayer }: Props) {
   };
 
   const getPlayerSeasonStat = (p: PlayerStatsData) => {
-    if (seasonView === "2026-27") {
-      return (
-        p.seasons?.["2026-27"] || {
-          season: "2026-27",
-          gp: 0,
-          gs: 0,
-          mpg: 0,
-          pts: 0,
-          reb: 0,
-          ast: 0,
-          stl: 0,
-          blk: 0,
-          tov: 0,
-          fgPct: 0,
-          threePtPct: 0,
-          ftPct: 0,
-          fg: "0-0",
-          threePt: "0-0",
-          ft: "0-0",
-          oReb: 0,
-          dReb: 0,
-          pf: 0,
-        }
-      );
-    }
-    return p.seasons?.["2025-26"] || p.stats;
+    return (
+      p.seasons?.["2026-27"] || {
+        season: "2026-27",
+        gp: 0,
+        gs: 0,
+        mpg: 0,
+        pts: 0,
+        reb: 0,
+        ast: 0,
+        stl: 0,
+        blk: 0,
+        tov: 0,
+        fgPct: 0,
+        threePtPct: 0,
+        ftPct: 0,
+        fg: "0-0",
+        threePt: "0-0",
+        ft: "0-0",
+        oReb: 0,
+        dReb: 0,
+        pf: 0,
+      }
+    );
   };
 
   const filteredPlayers = useMemo(() => {
@@ -147,7 +143,7 @@ export function RocketsRosterSection({ players, onSelectPlayer }: Props) {
 
         return sortAsc ? valA - valB : valB - valA;
       });
-  }, [players, filterPos, searchQuery, sortField, sortAsc, seasonView]);
+  }, [players, filterPos, searchQuery, sortField, sortAsc]);
 
   const renderSortArrow = (field: SortField) => {
     if (sortField !== field) return <span className="text-slate-400 dark:text-zinc-600 ml-0.5 text-[10px]">↕</span>;
@@ -156,54 +152,34 @@ export function RocketsRosterSection({ players, onSelectPlayer }: Props) {
 
   return (
     <section>
-      {/* 头部控制栏：标题、赛季切换、位置筛选、搜索 */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 px-0.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="w-1.5 h-4 bg-[#CE1141] rounded-full inline-block"></span>
-          <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight">
-            {seasonView} 赛季火箭官方球员名单与技术统计
-          </h2>
-          {seasonView === "2026-27" ? (
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium text-[10.5px] border border-emerald-500/20">
-              新赛季揭幕战已完赛 · 场均表现实时同步
-            </span>
-          ) : (
-            <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-zinc-400 font-medium text-[10.5px]">
-              上赛季完整战绩对照
-            </span>
-          )}
+      {/* 头部控制栏：仅保留 2026-27 赛季数据、位置筛选与搜索 */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 px-0.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-1 h-4 bg-[#CE1141] rounded-full inline-block"></span>
+            <h2 className="text-[14.5px] sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+              2026-27 球队数据
+            </h2>
+          </div>
+          <span className="text-[11.5px] text-slate-400 dark:text-zinc-500 sm:hidden">
+            点击球员查看生涯
+          </span>
         </div>
 
-        {/* 筛选与搜索控件 */}
-        <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap sm:flex-nowrap">
-          {/* 赛季快速切换 */}
-          <div className="flex items-center bg-slate-100 dark:bg-white/5 p-0.5 rounded-lg border border-slate-200 dark:border-white/10 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => setSeasonView("2026-27")}
-              className={`px-2.5 py-1 rounded-md transition-all ${
-                seasonView === "2026-27"
-                  ? "bg-[#CE1141] text-white shadow-xs"
-                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              2026-27 (新赛季)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSeasonView("2025-26")}
-              className={`px-2.5 py-1 rounded-md transition-all ${
-                seasonView === "2025-26"
-                  ? "bg-[#CE1141] text-white shadow-xs"
-                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              2025-26 (上赛季)
-            </button>
+        {/* 筛选与搜索控件：移动端上下两行，杜绝右侧溢出 */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-40 order-1 sm:order-2">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="搜索球员/号码"
+              className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl sm:rounded-full pl-3 pr-2.5 py-1.5 sm:py-1 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#CE1141]"
+            />
           </div>
 
           {/* 位置筛选 */}
-          <div className="flex items-center bg-slate-100 dark:bg-white/5 p-0.5 rounded-lg border border-slate-200 dark:border-white/10 text-xs">
+          <div className="grid grid-cols-4 sm:flex sm:items-center gap-1.5 text-xs order-2 sm:order-1">
             {[
               { id: "ALL", label: "全部" },
               { id: "G", label: "后卫" },
@@ -214,26 +190,15 @@ export function RocketsRosterSection({ players, onSelectPlayer }: Props) {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilterPos(tab.id)}
-                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                className={`px-2.5 py-1 rounded-lg sm:rounded-full font-semibold transition-colors border text-center ${
                   filterPos === tab.id
-                    ? "bg-slate-800 dark:bg-white/20 text-white font-bold"
-                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white"
+                    : "bg-white dark:bg-white/5 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 {tab.label}
               </button>
             ))}
-          </div>
-
-          <div className="relative">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="搜索球员或号码..."
-              className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg pl-7 pr-2.5 py-1 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#CE1141] w-36 sm:w-44"
-            />
-            <span className="absolute left-2 top-1.5 text-slate-400 dark:text-zinc-500 text-xs">🔍</span>
           </div>
         </div>
       </div>
@@ -443,97 +408,56 @@ export function RocketsRosterSection({ players, onSelectPlayer }: Props) {
         </table>
       </div>
 
-      {/* ===== 2. 手机端卡片流：一体化流线长条展示 (ZERO horizontal scrollbar) ===== */}
-      <div className="block md:hidden space-y-2">
+      {/* ===== 2. 手机端紧凑排行列表：球员 + 得分 / 篮板 / 助攻 ===== */}
+      <div className="block md:hidden -mx-4 border-b border-line-soft px-4">
+        <div className="grid grid-cols-[1fr_46px_46px_46px] py-2 text-[11px] font-medium text-ink-4 border-b border-line-soft text-right">
+          <span className="text-left">球员</span>
+          <span>得分</span>
+          <span>篮板</span>
+          <span>助攻</span>
+        </div>
         {filteredPlayers.length === 0 ? (
-          <div className="py-8 text-center text-slate-400 dark:text-zinc-500 text-xs">
+          <div className="py-8 text-center text-ink-4 text-xs">
             未找到匹配球员
           </div>
         ) : (
-          filteredPlayers.map((p) => {
-            const s = getPlayerSeasonStat(p);
-            const isHighScorer = s.pts >= 18;
-
-            return (
-              <div
-                key={p.id}
-                onClick={() => onSelectPlayer(p)}
-                className="bg-white dark:bg-[#121418] border border-slate-200 dark:border-white/10 rounded-xl p-2.5 text-xs shadow-xs active:scale-[0.99] transition-transform"
-              >
-                {/* 顶行：头像 + 姓名 + 位置 + 年龄 + 场次 + 箭头 */}
-                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-100 dark:border-white/5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className="relative flex-shrink-0">
-                      <img
-                        src={p.headshotUrl}
-                        alt={p.nameCn}
-                        className="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 object-cover object-top border border-slate-200 dark:border-white/10"
-                        loading="lazy"
-                      />
-                      <span className="absolute -bottom-1 -right-1 px-1 py-0.2 rounded bg-slate-800 text-white font-mono text-[8px] font-bold">
-                        #{p.number}
-                      </span>
-                    </div>
+          <div className="divide-y divide-line-soft">
+            {filteredPlayers.map((p) => {
+              const s = getPlayerSeasonStat(p);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => onSelectPlayer(p)}
+                  className="w-full grid grid-cols-[1fr_46px_46px_46px] items-center py-2.5 text-right tabular-nums active:bg-bg-sunk/60 transition-colors"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0 text-left pr-2">
+                    <img
+                      src={p.headshotUrl}
+                      alt={p.nameCn}
+                      className="size-9 rounded-full bg-bg-sunk object-cover object-top border border-line-soft shrink-0"
+                      loading="lazy"
+                    />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-900 dark:text-white text-xs truncate">
-                          {p.nameCn}
-                        </span>
-                        <span className="text-[10px] px-1 py-0.2 rounded bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-zinc-400 font-sans">
-                          {p.position}
-                        </span>
-                        <span className="text-[11px] text-slate-400 dark:text-zinc-500 font-sans">
-                          {p.age}岁 · {s.gp > 0 ? `${s.gp}场` : "未出战"}
-                        </span>
+                      <div className="text-[13.5px] font-bold text-ink truncate">{p.nameCn}</div>
+                      <div className="text-[11px] text-ink-4 truncate">
+                        #{p.number} · {p.position} · {s.gp > 0 ? `${s.gp}场` : "未出战"}
                       </div>
                     </div>
                   </div>
-
-                  <span className="text-slate-400 dark:text-zinc-500 text-sm">›</span>
-                </div>
-
-                {/* 核心数据流线长条：网格化均分，严密适配各种手机屏幕宽度，三分命中率及全部数值永不溢出 */}
-                <div className="grid grid-cols-6 gap-0.5 rounded-lg bg-slate-50 dark:bg-white/[0.04] p-1.5 border border-slate-200/60 dark:border-white/5 text-center font-mono">
-                  <div className="flex flex-col items-center justify-center min-w-0">
-                    <span className="text-[10px] font-sans text-slate-400 dark:text-zinc-500">得分</span>
-                    <span className={`text-xs font-bold leading-tight ${isHighScorer ? "text-[#CE1141]" : "text-slate-900 dark:text-white"}`}>
-                      {s.gp > 0 && s.pts ? s.pts.toFixed(1) : "--"}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5">
-                    <span className="text-[10px] font-sans text-slate-400 dark:text-zinc-500">篮板</span>
-                    <span className="text-xs font-semibold leading-tight text-slate-800 dark:text-zinc-200">
-                      {s.gp > 0 && s.reb !== undefined ? s.reb.toFixed(1) : "--"}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5">
-                    <span className="text-[10px] font-sans text-slate-400 dark:text-zinc-500">助攻</span>
-                    <span className="text-xs font-semibold leading-tight text-slate-800 dark:text-zinc-200">
-                      {s.gp > 0 && s.ast !== undefined ? s.ast.toFixed(1) : "--"}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5">
-                    <span className="text-[10px] font-sans text-slate-400 dark:text-zinc-500">抢断</span>
-                    <span className="text-xs font-medium leading-tight text-slate-700 dark:text-zinc-300">
-                      {s.gp > 0 && s.stl !== undefined ? s.stl.toFixed(1) : "--"}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5">
-                    <span className="text-[10px] font-sans text-slate-400 dark:text-zinc-500">投篮</span>
-                    <span className="text-xs font-medium leading-tight text-slate-700 dark:text-zinc-300">
-                      {s.gp > 0 && s.fgPct ? `${s.fgPct.toFixed(0)}%` : "--"}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5">
-                    <span className="text-[10px] font-sans text-slate-400 dark:text-zinc-500">三分</span>
-                    <span className="text-xs font-medium leading-tight text-slate-700 dark:text-zinc-300">
-                      {s.gp > 0 && s.threePtPct ? `${s.threePtPct.toFixed(0)}%` : "--"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            );
-          })
+                  <span className="text-[13.5px] font-extrabold text-ink">
+                    {s.gp > 0 && s.pts ? s.pts.toFixed(1) : "--"}
+                  </span>
+                  <span className="text-[13px] font-semibold text-ink-2">
+                    {s.gp > 0 && s.reb !== undefined ? s.reb.toFixed(1) : "--"}
+                  </span>
+                  <span className="text-[13px] font-semibold text-ink-2">
+                    {s.gp > 0 && s.ast !== undefined ? s.ast.toFixed(1) : "--"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         )}
       </div>
     </section>

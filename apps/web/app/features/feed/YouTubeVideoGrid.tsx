@@ -9,6 +9,8 @@ const CHANNEL_BADGES: Record<string, { bg: string; color: string; label: string 
   "Rockets Film Room": { bg: "bg-sky-800", color: "text-white", label: "RFR" },
   "Bleav in Rockets": { bg: "bg-rose-900", color: "text-white", label: "BIR" },
   "Space City Home Network": { bg: "bg-neutral-900", color: "text-sky-400", label: "SCHN" },
+  "Rocket Fuel Podcast": { bg: "bg-amber-600", color: "text-white", label: "RFP" },
+  "Rocket Fuel Podcast (休斯敦火箭播客/原声视频)": { bg: "bg-amber-600", color: "text-white", label: "RFP" },
   "Houston Rockets": { bg: "bg-[#CE1141]", color: "text-white", label: "HOU" },
   "default": { bg: "bg-[#CE1141]", color: "text-white", label: "NBA" },
 };
@@ -254,15 +256,25 @@ export function YouTubeVideoGrid({ items }: { items: FeedItemSummary[] }) {
               </button>
             </div>
 
-            {/* 16:9 YouTube 播放器嵌入 */}
+            {/* 16:9 播放器嵌入 (支持 R2 原画直连与 YouTube 官方嵌入) */}
             <div className="relative aspect-[16/9] w-full bg-black">
-              <iframe
-                src={activeVideo.embedUrl}
-                title={activeVideo.item.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="size-full border-0"
-              />
+              {activeVideo.item.video?.directUrl ? (
+                <video
+                  src={activeVideo.item.video.directUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="size-full"
+                />
+              ) : (
+                <iframe
+                  src={activeVideo.embedUrl}
+                  title={activeVideo.item.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="size-full border-0"
+                />
+              )}
             </div>
 
             {/* 嵌入限制友好提示条 */}

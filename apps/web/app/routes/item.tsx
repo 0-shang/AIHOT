@@ -20,6 +20,7 @@ import { QuotedPost } from "../features/item/QuotedPost";
 import { YouTubeEmbed } from "../components/ui/YouTubeEmbed";
 import { detectYouTube } from "../lib/youtube";
 import { PodcastDetailPlayer } from "../features/podcast/PodcastPlayer";
+import { CommentSection } from "../features/community/CommentSection";
 import { IconArrowLeft, IconCopy, IconDownload, IconExternal, IconImage, IconMenu, IconShare } from "../components/icons";
 
 const PosterSheet = lazy(() => import("../features/item/PosterSheet"));
@@ -48,7 +49,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export function headers() {
-  return { "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=120" };
+  return { "Cache-Control": "public, max-age=120, s-maxage=600, stale-while-revalidate=300" };
 }
 
 /** A 2px accent line across the top that follows long bodies. */
@@ -117,9 +118,20 @@ export default function ItemPage() {
     setPosterRequested(true);
     setPosterOpen(true);
   };
+  const [shareOpen, setShareOpen] = useState(false);
   const share = async () => {
-    const r = await shareOrCopy(item);
-    if (r === "copied") setToast("链接已复制");
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: item.title,
+          url: `${siteUrl()}/items/${item.id}`,
+        });
+        return;
+      } catch (e: any) {
+        if (e?.name === "AbortError") return;
+      }
+    }
+    setShareOpen(true);
   };
 
   const [translatedData, setTranslatedData] = useState<{ title?: string; summary?: string | null; bodyHtml?: string } | null>(null);
@@ -229,23 +241,31 @@ export default function ItemPage() {
   const bodyLabel = !item.body ? null : lang === "zh" && item.body.zhKind === "translation" ? "正文 · 中文翻译" : lang === "original" && hasTranslation ? "正文 · 原文" : "正文";
   const isX = item.channel === "x" && !!item.x;
   const publishedIso = item.publishedAt ?? item.discoveredAt;
+  const ytInfo = detectYouTube(item);
+  const isVideo = item.category === "videos" || !!ytInfo;
+  const isPodcast = !isVideo && (item.category === "podcasts" || (!ytInfo && (!!item.podcast || (!!item.links?.original && item.links.original.includes("/episodes/")))));
   const summaryOnly = item.readingMode === "summary-only";
-  const isPodcast = item.category === "podcasts" || !!item.podcast || (!!item.links?.original && item.links.original.includes("/episodes/"));
   const showOutline = item.outline.length >= 3;
   const originalLabel = isX ? "在 X 查看原推" : "打开原文";
 
   const related = item.relatedStories.filter((s) => s.publicId !== item.story?.publicId);
-  const ytInfo = detectYouTube(item);
   const poster = item.x?.media?.[0]?.url ?? (item.x as any)?.quoted?.media?.[0]?.url ?? null;
 
-  const back = () => {
-    if (window.history.state?.idx > 0) navigate(-1);
-    else navigate(item.selected ? "/" : "/all");
+  const backTarget = isVideo ? "/videos" : isPodcast ? "/podcasts" : item.selected ? "/" : "/all";
+  const back = (e: React.MouseEvent) => {
+    if (typeof window !== "undefined" && window.history.length > 1 && window.history.state?.idx > 0) {
+      e.preventDefault();
+      navigate(-1);
+    }
   };
   const backButton = (
-    <button type="button" onClick={back} className="-ml-1.5 inline-flex h-8 items-center gap-1.5 rounded-full px-1.5 text-[14px] text-ink-2 transition-colors hover:text-ink lg:text-[13px] lg:text-ink-3">
+    <Link
+      to={backTarget}
+      onClick={back}
+      className="-ml-1.5 inline-flex h-8 items-center gap-1.5 rounded-full px-1.5 text-[14px] text-ink-2 transition-colors hover:text-ink lg:text-[13px] lg:text-ink-3"
+    >
       <IconArrowLeft size={16} /> 返回
-    </button>
+    </Link>
   );
   const moreMenu = (
     <Menu label="更多操作" trigger={<IconMenu size={17} />}>
@@ -288,12 +308,13 @@ export default function ItemPage() {
         {originalLabel} <IconExternal size={13} />
       </a>
       <StarButton item={item} size={32} />
-      {moreMenu}
+      <button type="button" aria-label="分享" onClick={share} className="inline-flex size-8 items-center justify-center rounded-full text-ink-3 hover:text-ink">
+        <IconShare size={17} />
+      </button>
     </div>
   );
-  const verdict = (item.selected || item.score !== null) && (
+  const verdict = item.score !== null && (
     <div className="flex items-center gap-2">
-      {item.selected && <SelectedBadge />}
       <ScoreLabel score={item.score} />
     </div>
   );
@@ -369,7 +390,6 @@ export default function ItemPage() {
         <button type="button" aria-label="分享" onClick={share} className="inline-flex size-8 items-center justify-center rounded-full text-ink-3 hover:text-ink">
           <IconShare size={17} />
         </button>
-        {moreMenu}
       </div>
 
       {/* The text on the page in one column; back and the facts in the left rail, actions and notes in the right. */}
@@ -398,11 +418,6 @@ export default function ItemPage() {
             <span>·</span>
             <time dateTime={publishedIso} className="mono">{fullDateTime(publishedIso)}</time>
             <span suppressHydrationWarning>· {relativeTime(publishedIso)}</span>
-            {item.selected && (
-              <span className="ml-1 lg:hidden">
-                <SelectedBadge />
-              </span>
-            )}
             {item.score !== null && (
               <span className="ml-1 lg:hidden">
                 <ScoreLabel score={item.score} />
@@ -470,7 +485,7 @@ export default function ItemPage() {
           {/* Embed YouTube player directly on page if detected */}
           {ytInfo && (
             <div className="mt-4">
-              <YouTubeEmbed info={ytInfo} poster={poster} />
+              <YouTubeEmbed info={ytInfo} poster={poster} directUrl={item.video?.directUrl} />
             </div>
           )}
 
@@ -513,6 +528,8 @@ export default function ItemPage() {
               </ul>
             </section>
           )}
+
+          <CommentSection targetType="item" targetId={item.id} />
         </article>
       </ArticleLayout>
 
@@ -520,6 +537,72 @@ export default function ItemPage() {
         <Suspense fallback={null}>
           <PosterSheet id={item.id} title={item.title} open={posterOpen} onClose={closePoster} />
         </Suspense>
+      )}
+      {shareOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4"
+          onClick={() => setShareOpen(false)}
+        >
+          <div
+            className="w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl bg-surface border border-line p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[15px] font-bold text-ink">分享到社交媒体</span>
+              <button
+                type="button"
+                onClick={() => setShareOpen(false)}
+                className="text-[13px] text-ink-3 hover:text-ink px-2 py-1"
+              >
+                关闭
+              </button>
+            </div>
+            <div className="grid grid-cols-3 gap-2.5">
+              <a
+                href={`https://service.weibo.com/share/share.php?url=${encodeURIComponent(`${siteUrl()}/items/${item.id}`)}&title=${encodeURIComponent(item.title)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShareOpen(false)}
+                className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line-soft bg-bg py-3 text-[12.5px] font-medium text-ink hover:border-ink-3 transition-colors"
+              >
+                <span>微博</span>
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`${siteUrl()}/items/${item.id}`)}&text=${encodeURIComponent(item.title)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShareOpen(false)}
+                className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line-soft bg-bg py-3 text-[12.5px] font-medium text-ink hover:border-ink-3 transition-colors"
+              >
+                <span>X / Twitter</span>
+              </a>
+              <a
+                href={`https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${encodeURIComponent(`${siteUrl()}/items/${item.id}`)}&title=${encodeURIComponent(item.title)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShareOpen(false)}
+                className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line-soft bg-bg py-3 text-[12.5px] font-medium text-ink hover:border-ink-3 transition-colors"
+              >
+                <span>QQ 空间</span>
+              </a>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(`${siteUrl()}/items/${item.id}`);
+                  setToast("链接已复制，可粘贴到微信分享");
+                } catch {
+                  // ignore
+                }
+                setShareOpen(false);
+              }}
+              className="mt-3 w-full rounded-xl border border-line-soft bg-bg py-2.5 text-[13px] font-medium text-ink-2 hover:text-ink transition-colors"
+            >
+              复制链接（去微信粘贴）
+            </button>
+          </div>
+        </div>
       )}
       {toast && (
         <div role="status" className="fixed bottom-[calc(80px+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-[13px] text-bg shadow-[var(--shadow-pop)] lg:bottom-8">

@@ -12,8 +12,10 @@
     "@aihot/contracts": "*",
     "@aihot/industry": "*",
     "@react-router/node": "8.4.0",
+    "@types/qrcode-generator": "^0.0.16",
     "isbot": "5.2.2",
     "motion": "13.4.4",
+    "qrcode-generator": "^2.0.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-router": "8.4.0"

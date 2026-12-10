@@ -16,6 +16,8 @@ export function VideoModal({ open, videoUrl, poster, onClose }: VideoModalProps)
   const closeButton = useRef<HTMLButtonElement>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const isDirectVideo = !!videoUrl && (videoUrl.includes(".mp4") || videoUrl.includes(".m3u8") || videoUrl.includes("r2.dev") || videoUrl.startsWith("blob:") || videoUrl.startsWith("data:"));
+  const ytId = !isDirectVideo && videoUrl ? (videoUrl.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/)?.[1] ?? null) : null;
 
   useEffect(() => {
     if (!open) {
@@ -103,7 +105,19 @@ export function VideoModal({ open, videoUrl, poster, onClose }: VideoModalProps)
             </div>
           )}
 
-          {videoUrl && (
+          {ytId ? (
+            <div className="relative aspect-video w-[calc(100vw-2rem)] max-w-4xl rounded-2xl overflow-hidden bg-black shadow-inner">
+              <iframe
+                key={ytId}
+                src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
+                title="YouTube Video Player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="size-full border-0"
+                onLoad={() => setLoading(false)}
+              />
+            </div>
+          ) : videoUrl ? (
             <video
               ref={videoRef}
               key={videoUrl}
@@ -114,13 +128,13 @@ export function VideoModal({ open, videoUrl, poster, onClose }: VideoModalProps)
               playsInline
               preload="auto"
               onLoadStart={() => { setLoading(true); setError(false); }}
-              onWaiting={() => setLoading(true)}
+              onLoadedData={() => setLoading(false)}
               onCanPlay={() => setLoading(false)}
               onPlaying={() => setLoading(false)}
               onError={() => { setLoading(false); setError(true); }}
               className="max-h-[calc(100dvh-5rem)] max-w-[calc(100vw-2rem)] md:max-w-4xl rounded-2xl object-contain shadow-inner"
             />
-          )}
+          ) : null}
         </div>
 
         {/* Close Button */}

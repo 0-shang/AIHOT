@@ -14,6 +14,7 @@ export const CATEGORIES = [
   { key: "podcasts", label: "播客", section: "播客音频", guide: "休斯敦火箭相关播客节目、音频专栏、访谈对谈（如 Locked On Rockets, Rockets LaunchPod, The Dream Shake 播客等）" },
   { key: "videos", label: "视频", section: "精彩视频", guide: "比赛集锦、赛后采访原声视频、战术录像剪辑、球队花絮等视频内容" },
   { key: "trades", label: "流言", section: "交易与流言", guide: "正式交易、自由球员签约、转会传闻与谈判动向、名记引援爆料、选秀大会与裁员下放；随队记者发布的涉及火箭队实质引援与交易动向的推文" },
+  { key: "draft", label: "选秀", section: "2027 选秀与新秀", guide: "2027 届 NBA 选秀前 20 热门新秀（如 Tyran Stokes、Quentin Coleman、Caleb Holt、Jordan Smith Jr. 等）的 NCAA 赛场表现、选秀专家球探报告、行情升降与火箭选秀权前景" },
 ] as const;
 
 /**
@@ -41,6 +42,7 @@ export const CATEGORY_TAGS = [
   "队记推文",
   "播客",
   "视频",
+  "选秀观察",
   "非火箭/联盟其他",
   "其他",
 ] as const;

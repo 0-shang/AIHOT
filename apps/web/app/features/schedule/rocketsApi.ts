@@ -127,6 +127,64 @@ export interface StandingsData {
   isOffseason: boolean;
   rocketsRank?: number;
   entries: TeamStandingItem[];
+  eastEntries?: TeamStandingItem[];
+}
+
+export interface DraftOrderPick {
+  pick: number;
+  seed: number;
+  origAbbr: string;
+  destAbbr: string;
+  origNameCn: string;
+  destNameCn: string;
+  record: string;
+  winPct: string;
+  gb: string;
+  streak: string;
+  l10: string;
+  odds1: string;
+  isRocketsRelated: boolean;
+}
+
+export interface MockProspectItem {
+  rank: number;
+  slug: string;
+  name: string;
+  position: string;
+  school: string;
+  height: string;
+  weight: string;
+  year: string;
+  age: string;
+  pts: string;
+  reb: string;
+  ast: string;
+  blk: string;
+  stl: string;
+}
+
+export interface DraftSimData {
+  season: string;
+  updatedAt: string;
+  lotteryCount: number;
+  picks: DraftOrderPick[];
+  prospects: MockProspectItem[];
+}
+
+export interface ProspectDetailData {
+  slug: string;
+  name: string;
+  position: string;
+  school: string;
+  year: string;
+  height: string;
+  weight: string;
+  age: string;
+  bigBoardRank: number | null;
+  mockPick: number | null;
+  mockTeamAbbr: string | null;
+  perGame: Record<string, string>;
+  advanced: Record<string, string>;
 }
 
 /** 从后端 API 拉取火箭全季赛程 */
@@ -205,4 +263,30 @@ export async function triggerRocketsSync(): Promise<{ success: boolean; schedule
     // ignore
   }
   return { success: false };
+}
+
+/** 从后端 API 拉取 Tankathon 2027 选秀顺位与模拟新秀 */
+export async function fetchDraftSim(): Promise<DraftSimData | null> {
+  try {
+    const res = await fetch("/api/site/rockets/draft-sim?v=2027-321");
+    if (res.ok) {
+      return (await res.json()) as DraftSimData;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+/** 从后端 API 拉取 Tankathon 单个新秀详情数据 */
+export async function fetchProspectDetail(slug: string): Promise<ProspectDetailData | null> {
+  try {
+    const res = await fetch(`/api/site/rockets/draft-player/${encodeURIComponent(slug)}`);
+    if (res.ok) {
+      return (await res.json()) as ProspectDetailData;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
 }

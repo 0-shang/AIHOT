@@ -191,6 +191,15 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
   // 综合信源（如综合战术网 nbaanalysis、雅虎等非纯火箭专区）或者被判定为“非火箭/联盟其他”标签的内容彻底过滤
   const isExplicitNonRockets = (analysis?.tags ?? []).some((t) => t.includes("非火箭") || t.includes("联盟其他")) ||
     (analysis?.subjects ?? []).some((s) => s.includes("非火箭"));
+  const isYtSource = source.id.startsWith("yt-");
+  const strictlyMentionsRockets = /(rockets|houston rockets|clutch city|toyota center|火箭|休斯敦火箭|休斯顿火箭|udoka|乌度卡|sengun|申京|alperen|amen thompson|阿门|tari eason|伊森|reed sheppard|谢泼德|vanvleet|范弗里特|jalen green|格林|cam whitmore|惠特莫尔|jabari smith|小贾巴里|steven adams|亚当斯|dillon brooks|狄龙|rafael stone|斯通|tilman fertitta|费尔蒂塔|clutchfans|space city|rgv vipers|毒蛇队)/i.test(titleAndSummary);
+  const isYtInterview = /(postgame|pregame|interview|press conference|availability|shootaround|talks|scrum|soundbite|赛后|赛前|采访|发布会|原声|更衣室|发言)/i.test(titleAndSummary);
+  const isYtCondensed = /(10-minute|10 minute|game highlights|full game highlights|condensed|全场集锦|比赛集锦|10分钟|每日回顾)/i.test(titleAndSummary);
+  const isYtPlayerHighlights = /(highlight|recap|dunk|block|plays|mixtape|集锦|高光|绝杀|暴扣)/i.test(titleAndSummary) &&
+    /(sengun|durant|green|amen|sheppard|smith|eason|adams|whitmore|brooks|申京|杜兰特|阿门|谢泼德|小贾巴里|史密斯|伊森|亚当斯|惠特莫尔|狄龙)/i.test(titleAndSummary);
+  const isOfficialRocketsYt = source.id === "yt-houston-rockets" || source.id === "yt-draft-prospects";
+  const isYtIrrelevant = isYtSource && !isOfficialRocketsYt && (!strictlyMentionsRockets || (!isYtInterview && !isYtCondensed && !isYtPlayerHighlights && !source.id.includes("spacecityhighlights")));
+
   const isGeneralSource = source.id.includes("nbaanalysis") || source.id.includes("general") || source.id.includes("bleacherreport");
   const isIrrelevantGeneralNews = isGeneralSource && !mentionsRockets;
   const isSportstalkNonRockets = source.id.includes("sportstalk790") &&
@@ -202,7 +211,13 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
     (zhTitle && /\b(yahoo|雅虎)\b/i.test(zhTitle)) ||
     /yahoo\.com|sports\.yahoo/i.test(titleAndSummary);
 
-  const isNonRocketsContent = isOtherHoustonTeam || isExplicitNonRockets || isIrrelevantGeneralNews || isSportstalkNonRockets || isYahooArticle;
+  const isDraftSource = source.id.startsWith("rss-draft-") || source.id.startsWith("x-draft-");
+  const isGoogleNewsDraft =
+    source.id === "rss-google-news-rockets" &&
+    /(2027\s*(?:年)?\s*(?:nba\s*)?(?:模拟)?选秀|2027\s*(?:nba\s*)?(?:mock\s*)?draft|tyran stokes|caleb holt|jordan smith|bruce branch|patrick ngongba|thomas haugh|braylon mullins|motiejus krivas|ivan kharchenkov|amari allen|quentin coleman|cameron williams|jason crowe|dylan mingo|koji peters|miikka muurinen|brandon mccoy|babatunde oladotun|alijah arenas|jayden quinones|jeremy fears)/i.test(titleAndSummary);
+  const isNonRocketsContent = isDraftSource
+    ? false
+    : (isOtherHoustonTeam || isExplicitNonRockets || isIrrelevantGeneralNews || isSportstalkNonRockets || isYahooArticle || isYtIrrelevant);
 
   const hasLongArticleBody = !article.x_post && typeof article.body_text === "string" && article.body_text.length >= 1800;
   const isDedicatedRocketsCommunity = source.id.includes("sleeper") || source.id.includes("clutchfans") || source.id.includes("rocketsnation");
@@ -215,12 +230,15 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
   const isCentralAggregator = source.id.includes("thedunkcentral") || source.id.includes("thehoopcentral") || source.id.includes("nbacentral");
   const isTacticalOrPreview = /(tactical|preview|film breakdown|scouting|deep dive|breakdown|salary cap|前瞻|战术|深度|剖析|拆解|高阶)/i.test(article.title || "");
 
+  const isXPost = channelOf(source.kind, !!article.x_post) === "x";
+
   const fallbackCat =
+    isDraftSource ? "draft" :
+    isXPost ? (isTradeRumor ? "trades" : "beat_tweets") :
+    (source.id.startsWith("yt-") || source.id.includes("video") || hasVideoMedia) ? "videos" :
     source.id.includes("podcast") ? "podcasts" :
-    (source.id.includes("video") || source.id.startsWith("yt-") || hasVideoMedia) ? "videos" :
     isTradeRumor ? "trades" :
     isCentralAggregator ? "news" :
-    (channelOf(source.kind, !!article.x_post) === "x" && !source.id.includes("houston-rockets")) ? "beat_tweets" :
     isTacticalOrPreview ? "analysis" :
     "news";
 
@@ -228,17 +246,34 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
   // 严格限制流言分类：必须真实包含交易传闻关键词且非排名或比赛资讯
   const validatedCat = (rawCat === "trades" && !isTradeRumor) ? "news" : rawCat;
   const resolvedCat = (validatedCat && isCategoryKey(validatedCat)) ? validatedCat : fallbackCat;
-  let category = pickString(f.category, resolvedCat);
-  // 严格限制视频分类：只有真正具备视频媒体（hasVideoMedia）或专职视频源（yt-）才允许归入 videos
-  if (category === "videos" && !hasVideoMedia && !source.id.startsWith("yt-") && !source.id.includes("video")) {
-    category = isTradeRumor ? "trades" : (channelOf(source.kind, !!article.x_post) === "x" ? "beat_tweets" : "news");
+  let category = source.id === "yt-draft-prospects" ? "videos" : (isDraftSource || isGoogleNewsDraft) ? "draft" : pickString(f.category, resolvedCat);
+  // 严格限制视频分类：推特来源（x）一律归入队记流（beat_tweets），严禁落入 videos；videos 专属于 YouTube 及专属视频源
+  if (!isDraftSource && isXPost) {
+    if (category === "videos") {
+      category = isTradeRumor ? "trades" : "beat_tweets";
+    }
+  } else if (category === "videos" && !hasVideoMedia && !source.id.startsWith("yt-") && !source.id.includes("video")) {
+    category = isTradeRumor ? "trades" : "news";
   }
 
   const title = pickString(f.title, zhTitle ?? collapseWhitespace(article.title));
   const fallbackSummary = article.excerpt ? collapseWhitespace(article.excerpt) : collapseWhitespace(article.title);
   const summary = pickString(f.summary, analysis?.summary_zh?.trim() || fallbackSummary);
   
-  const rawTags = Array.isArray(f.tags) ? (f.tags as string[]) : [...new Set([...(analysis?.tags ?? []), ...(source.tags ?? [])])];
+  const extraVideoTags: string[] = [];
+  if (category === "videos") {
+    if (isYtInterview || source.id === "yt-rocket-fuel-podcast" || source.id === "yt-locked-on-rockets") {
+      extraVideoTags.push("球队采访", "采访");
+    }
+    if (isYtCondensed || isYtPlayerHighlights || source.id.includes("spacecityhighlights") || source.id.includes("clutchcity")) {
+      extraVideoTags.push("全场集锦", "集锦");
+    }
+    if (isOfficialRocketsYt) {
+      extraVideoTags.push("官方");
+    }
+  }
+
+  const rawTags = Array.isArray(f.tags) ? (f.tags as string[]) : [...new Set([...(analysis?.tags ?? []), ...(source.tags ?? []), ...extraVideoTags])];
   const tags = rawTags.filter((t) => {
     if (t.includes("非火箭") || t.includes("联盟其他")) return false;
     if (category !== "trades" && (t === "交易流言" || t === "交易" || t === "签约")) return false;
@@ -255,7 +290,7 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
   const bodyMode = bodyModeOf(source, effectiveBodyStatus, hasQualityBody);
 
   const isWebArticle = channel !== "x" && !source.id.includes("podcast") && !source.id.includes("video") && !source.id.startsWith("yt-") && !hasVideoMedia;
-  const isTargetFeedCategory = !category || category === "news" || category === "analysis" || category === "trades";
+  const isTargetFeedCategory = !category || category === "news" || category === "analysis" || category === "trades" || category === "draft";
   const summaryIndicatesFailedCrawl = typeof summary === "string" && /(页面组件未能加载|具体分析细节无法获取|未能加载|无法获取正文|未能抓取到正文|正文未加载|正文内容缺失|原文未提供比分、球员数据或其他细节)/i.test(summary);
   const isFakeVideoHighlight = !hasVideoMedia && !source.id.startsWith("yt-") &&
     /(比赛集锦|集锦|全场集锦|个人集锦)/i.test(article.title || "") &&
@@ -263,11 +298,12 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
     /(已在.*上线|原文未提供|发布了其个人集锦|集锦已在)/i.test(titleAndSummary);
   const isInvalidCrawl = (isWebArticle && isTargetFeedCategory && (bodyMode !== "full" || !hasQualityBody || summaryIndicatesFailedCrawl)) || isFakeVideoHighlight;
 
-  // 全网聚合信源中仅允许 Sports Illustrated 与 roundtable，其余媒体下架
+  // 全网聚合信源中：动态（news）仅允许 Sports Illustrated 与 roundtable；
+  // 但对于专栏（analysis），不做媒体限制，只要符合专栏条件即可全量呈现！
   const isGlobalAggregator = source.id === "rss-web-rockets-global" || source.id === "rss-google-news-rockets" || /全网|google\s*news|sportspyder/i.test(source.name);
   const rawTarget = `${article.url} ${article.title ?? ""}`.toLowerCase();
   const isSiOrRoundtable = rawTarget.includes("si.com") || rawTarget.includes("roundtable") || rawTarget.includes("sports illustrated");
-  const isAllowedAggregatorMedia = !isGlobalAggregator || isSiOrRoundtable;
+  const isAllowedAggregatorMedia = !isGlobalAggregator || isSiOrRoundtable || category === "analysis" || category === "draft";
 
   // 外部全网聚合源中的低质模板赛事前瞻与博彩盘口预测一律下架（但豁免随队一手源及 SI/roundtable）
   const isT1Source = source.tier === "T1" && !source.name.includes("全网");
@@ -279,12 +315,18 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
     /(fieldlevelmedia|sportschatplace|pickswise|actionnetwork|dimers|covers\.com)/i.test(article.url || "")
   );
 
-  // Material from an isolated source reaches no public surface at all: not even a detail page.
-  // 无效抓取的图文报道、低质模板前瞻、无视频的伪集锦短讯、非火箭内容以及全网非指定媒体也彻底下架（withdrawn），禁止在全站展示
-  const visibility = isNonRocketsContent || isInvalidCrawl || isLowQualityPreview || !isAllowedAggregatorMedia || source.participation_mode === "isolated" ? "withdrawn" : (override?.visibility ?? "public");
+  // 未完成中文翻译的纯外文草稿（如被规则拦截未走模型的英文文章）一律下架，绝不对外展示纯英文草稿（视频频道豁免，允许直接展示视频）
+  const isUntranslatedForeignArticle = category !== "videos" && !isChineseTitle && !(analysis?.title_zh && /[一-鿿]/.test(analysis.title_zh)) && !override?.fields?.title;
 
-  const eligible = isNonRocketsContent || isInvalidCrawl || isLowQualityPreview || !isAllowedAggregatorMedia ? false : isPoolEligible({ participationMode: source.participation_mode, relevance, title, summary });
-  const selected = isInvalidCrawl || isNonRocketsContent || isLowQualityPreview || !isAllowedAggregatorMedia ? false : isSelectable(eligible, judgedSelected, source.tier);
+  // R2 原画秒播视频（由视频守护脚本转存）永久豁免自动下架或降权
+  const hasR2DirectVideo = category === "videos" && JSON.stringify(article.media ?? []).includes("directUrl");
+
+  // Material from an isolated source reaches no public surface at all: not even a detail page.
+  // 无效抓取的图文报道、低质模板前瞻、无视频的伪集锦短讯、非火箭内容、未翻译草稿以及全网非指定媒体也彻底下架（withdrawn），禁止在全站展示
+  const visibility = hasR2DirectVideo ? (override?.visibility ?? "public") : (isNonRocketsContent || isInvalidCrawl || isLowQualityPreview || !isAllowedAggregatorMedia || isUntranslatedForeignArticle || source.participation_mode === "isolated" ? "withdrawn" : (override?.visibility ?? "public"));
+
+  const eligible = hasR2DirectVideo ? true : (isNonRocketsContent || isInvalidCrawl || isLowQualityPreview || !isAllowedAggregatorMedia || isUntranslatedForeignArticle ? false : isPoolEligible({ participationMode: source.participation_mode, relevance, title, summary }));
+  const selected = hasR2DirectVideo ? true : (isInvalidCrawl || isNonRocketsContent || isLowQualityPreview || !isAllowedAggregatorMedia ? false : isSelectable(eligible, judgedSelected, source.tier));
   const reason = selected ? pickString(f.reason, analysis?.reason_zh ?? null) : null;
   const syndicate = mayRedistribute(source, bodyMode);
   const originalTitle = isChineseTitle && title === collapseWhitespace(article.title) ? null : collapseWhitespace(article.title);

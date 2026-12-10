@@ -6,4 +6,6 @@ export const FEATURES = {
   leaderboard: false,
   /** Codex 重置监控：盯 OpenAI Codex 负责人在 X 上的额度重置公告（/codex-reset）。做别的行业设为 false。 */
   codexResetMonitor: false,
+  /** 热点榜与事件归组（/hot）：关闭后移除前端热点入口并停止后台热度计算与事件聚类模型调用，节省 Token。 */
+  hotBoard: false,
 } as const;

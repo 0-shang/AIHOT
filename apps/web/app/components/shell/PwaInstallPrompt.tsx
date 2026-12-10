@@ -37,7 +37,14 @@ export function PwaInstallPrompt() {
 
     // 4. Register service worker if available
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        for (const r of regs) r.unregister().catch(() => {});
+      }).catch(() => {});
+      if ("caches" in window) {
+        caches.keys().then((keys) => {
+          for (const k of keys) caches.delete(k).catch(() => {});
+        }).catch(() => {});
+      }
     }
 
     // 5. Listen for Android beforeinstallprompt

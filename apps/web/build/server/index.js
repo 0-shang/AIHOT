@@ -1,7 +1,7 @@
 import { t as __exportAll } from "./assets/rolldown-runtime-D7D4PA-g.js";
 import { t as entry_server_node_exports } from "./assets/framework-DvgSLGWb.js";
-import { A as IconMoon, C as IconHistory, D as IconMenu, E as IconList, F as IconUsers, I as IconVideo, L as ABOUT, M as IconSearch, N as IconShare, O as IconMessage, P as IconSun, R as SITE, S as IconHeart, T as IconInfo, _ as IconCoffee, a as IconArrowRight, b as IconDownload, c as IconBolt, d as IconChart, f as IconCheck, g as IconClose, h as IconClock, i as IconArrowLeft, j as IconPodcast, k as IconMonitor, l as IconBookmark, m as IconChevronRight, n as Presence, o as IconArrowUp, p as IconChevronDown, r as IconApps, s as IconArrowUpRight, t as Collapse, u as IconCalendar, v as IconCopy, w as IconImage, x as IconExternal, y as IconDoc, z as withSubject } from "./assets/Presence-wnzD2g-3.js";
-import { Form, Link, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration, UNSAFE_withComponentProps, UNSAFE_withErrorBoundaryProps, data, isRouteErrorResponse, redirect, useFetcher, useLoaderData, useLocation, useNavigate, useNavigation, useRevalidator, useRouteError, useRouteLoaderData, useSearchParams } from "react-router";
+import { A as IconPodcast, C as IconHistory, D as IconMessage, E as IconList, F as IconVideo, I as ABOUT, L as SITE, M as IconShare, N as IconSun, O as IconMonitor, P as IconUsers, R as withSubject, S as IconHeart, T as IconInfo, _ as IconCoffee, a as IconArrowRight, b as IconDownload, c as IconBolt, d as IconChart, f as IconCheck, g as IconClose, h as IconClock, i as IconArrowLeft, j as IconSearch, k as IconMoon, l as IconBookmark, m as IconChevronRight, n as Presence, o as IconArrowUp, p as IconChevronDown, r as IconApps, s as IconArrowUpRight, t as Collapse, u as IconCalendar, v as IconCopy, w as IconImage, x as IconExternal, y as IconDoc } from "./assets/Presence-Rqow8Wig.js";
+import { Form, Link, Links, Meta, NavLink, Outlet, PrefetchPageLinks, Scripts, ScrollRestoration, UNSAFE_withComponentProps, UNSAFE_withErrorBoundaryProps, data, isRouteErrorResponse, redirect, useFetcher, useLoaderData, useLocation, useNavigate, useNavigation, useRevalidator, useRouteError, useRouteLoaderData, useSearchParams } from "react-router";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Fragment as Fragment$1, Suspense, forwardRef, lazy, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -411,7 +411,7 @@ function resolvedTheme(pref = getThemePreference()) {
 	}
 }
 /** Inline script run before paint so the first frame already has the reader's theme. */
-var THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('${KEYS.theme}');if(t==='"light"'||t==='"dark"')t=JSON.parse(t);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);var c=t==='dark'?'#0c1015':'#f8fafc';document.documentElement.style.backgroundColor=c;var m=document.getElementById('theme-color-meta');if(m)m.setAttribute('content',c);try{if(window.AndroidBridge&&typeof window.AndroidBridge.onThemeChange==='function'){window.AndroidBridge.onThemeChange(t);}}catch(e){}try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){var p=localStorage.getItem('${KEYS.theme}');if(!p||p==='null'){var res=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',res);var nc=res==='dark'?'#0c1015':'#f8fafc';document.documentElement.style.backgroundColor=nc;var nm=document.getElementById('theme-color-meta');if(nm)nm.setAttribute('content',nc);try{if(window.AndroidBridge&&typeof window.AndroidBridge.onThemeChange==='function'){window.AndroidBridge.onThemeChange(res);}}catch(e){}}})}catch(e){}}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+var THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('${KEYS.theme}');if(t==='"light"'||t==='"dark"')t=JSON.parse(t);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);var c=t==='dark'?'#0c1015':'#f8fafc';document.documentElement.style.backgroundColor=c;var m=document.getElementById('theme-color-meta');if(m)m.setAttribute('content',c);try{if(window.ClutchWireNative&&typeof window.ClutchWireNative.onThemeChanged==='function'){window.ClutchWireNative.onThemeChanged(t);}}catch(e){}try{if(window.AndroidBridge&&typeof window.AndroidBridge.onThemeChange==='function'){window.AndroidBridge.onThemeChange(t);}}catch(e){}try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){var p=localStorage.getItem('${KEYS.theme}');if(!p||p==='null'){var res=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',res);var nc=res==='dark'?'#0c1015':'#f8fafc';document.documentElement.style.backgroundColor=nc;var nm=document.getElementById('theme-color-meta');if(nm)nm.setAttribute('content',nc);try{if(window.ClutchWireNative&&typeof window.ClutchWireNative.onThemeChanged==='function'){window.ClutchWireNative.onThemeChanged(res);}}catch(e){}try{if(window.AndroidBridge&&typeof window.AndroidBridge.onThemeChange==='function'){window.AndroidBridge.onThemeChange(res);}}catch(e){}}})}catch(e){}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
 function getChangelogSeen() {
 	const v = readRaw(KEYS.changelogSeen);
 	return v && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) ? v : null;
@@ -517,7 +517,9 @@ var FEATURES = {
 	/** 模型榜：汇总公开评测，按公开方法 v15 计算共识排名（/leaderboard）。做别的行业设为 false。 */
 	leaderboard: false,
 	/** Codex 重置监控：盯 OpenAI Codex 负责人在 X 上的额度重置公告（/codex-reset）。做别的行业设为 false。 */
-	codexResetMonitor: false
+	codexResetMonitor: false,
+	/** 热点榜与事件归组（/hot）：关闭后移除前端热点入口并停止后台热度计算与事件聚类模型调用，节省 Token。 */
+	hotBoard: false
 };
 //#endregion
 //#region app/components/shell/nav.ts
@@ -542,7 +544,7 @@ var SIDEBAR = [
 			},
 			{
 				to: "/schedule",
-				label: "赛程战绩",
+				label: "数据",
 				icon: IconCalendar
 			},
 			{
@@ -603,12 +605,12 @@ var TABBAR = [
 	},
 	{
 		to: "/schedule",
-		label: "赛程",
+		label: "数据",
 		icon: IconCalendar
 	},
 	{
 		to: "/more",
-		label: "更多",
+		label: "我的",
 		icon: IconApps,
 		changelog: false
 	}
@@ -665,13 +667,20 @@ function ThemeSwitch({ className = "" }) {
 			const m = document.getElementById("theme-color-meta");
 			if (m) m.setAttribute("content", c);
 			try {
+				const nativeBridge = window.ClutchWireNative;
+				if (nativeBridge && typeof nativeBridge.onThemeChanged === "function") nativeBridge.onThemeChanged(res);
+			} catch {}
+			try {
 				const bridge = window.AndroidBridge;
 				if (bridge && typeof bridge.onThemeChange === "function") bridge.onThemeChange(res);
 			} catch {}
 		};
 		const doc = document;
-		if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(apply);
-		else apply();
+		if (typeof doc.startViewTransition === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) try {
+			doc.startViewTransition(apply);
+			return;
+		} catch {}
+		apply();
 	};
 	return /* @__PURE__ */ jsxs("div", {
 		role: "radiogroup",
@@ -696,6 +705,348 @@ function ThemeSwitch({ className = "" }) {
 	});
 }
 //#endregion
+//#region app/features/community/userApi.ts
+var AUTH_EVENT = "cw-user-auth-changed";
+function notifyAuthChanged() {
+	if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(AUTH_EVENT));
+}
+async function jsonReq(url, init) {
+	const res = await fetch(url, {
+		credentials: "include",
+		headers: {
+			"Content-Type": "application/json",
+			...init?.headers ?? {}
+		},
+		...init
+	});
+	const data = await res.json().catch(() => ({}));
+	if (!res.ok) throw new Error(data?.detail || data?.message || "请求失败，请稍后再试");
+	return data;
+}
+async function fetchCurrentUser() {
+	try {
+		const res = await fetch("/api/user/me", { credentials: "include" });
+		if (!res.ok) return null;
+		return (await res.json()).user ?? null;
+	} catch {
+		return null;
+	}
+}
+async function registerAccount(input) {
+	const data = await jsonReq("/api/user/register", {
+		method: "POST",
+		body: JSON.stringify(input)
+	});
+	notifyAuthChanged();
+	return data.user;
+}
+async function loginAccount(input) {
+	const data = await jsonReq("/api/user/login", {
+		method: "POST",
+		body: JSON.stringify(input)
+	});
+	notifyAuthChanged();
+	return data.user;
+}
+async function logoutAccount() {
+	await jsonReq("/api/user/logout", {
+		method: "POST",
+		body: "{}"
+	});
+	notifyAuthChanged();
+}
+async function fetchComments(targetType, targetId) {
+	return (await jsonReq(`/api/community/comments?targetType=${encodeURIComponent(targetType)}&targetId=${encodeURIComponent(targetId)}`)).items;
+}
+async function postComment(input) {
+	return (await jsonReq("/api/community/comments", {
+		method: "POST",
+		body: JSON.stringify(input)
+	})).comment;
+}
+async function toggleCommentLike(commentId) {
+	return jsonReq(`/api/community/comments/${commentId}/like`, {
+		method: "POST",
+		body: "{}"
+	});
+}
+async function deleteComment(commentId) {
+	await jsonReq(`/api/community/comments/${commentId}`, { method: "DELETE" });
+}
+async function fetchDraftSaves() {
+	return (await jsonReq("/api/community/draft-saves")).items;
+}
+//#endregion
+//#region app/features/community/AuthModal.tsx
+var cachedUser = void 0;
+function useCurrentUser() {
+	const [user, setUser] = useState(cachedUser ?? null);
+	const [loaded, setLoaded] = useState(cachedUser !== void 0);
+	useEffect(() => {
+		let mounted = true;
+		const refresh = () => {
+			fetchCurrentUser().then((u) => {
+				cachedUser = u;
+				if (mounted) {
+					setUser(u);
+					setLoaded(true);
+				}
+			});
+		};
+		refresh();
+		window.addEventListener(AUTH_EVENT, refresh);
+		return () => {
+			mounted = false;
+			window.removeEventListener(AUTH_EVENT, refresh);
+		};
+	}, []);
+	return {
+		user,
+		loaded
+	};
+}
+function AuthModal({ open, onClose, onSuccess, initialMode = "login" }) {
+	const [mode, setMode] = useState(initialMode);
+	const [username, setUsername] = useState("");
+	const [displayName, setDisplayName] = useState("");
+	const [password, setPassword] = useState("");
+	const [error, setError] = useState(null);
+	const [busy, setBusy] = useState(false);
+	useEffect(() => {
+		if (open) {
+			setError(null);
+			setMode(initialMode);
+		}
+	}, [open, initialMode]);
+	if (!open) return null;
+	const submit = async (e) => {
+		e.preventDefault();
+		setError(null);
+		setBusy(true);
+		try {
+			const user = mode === "login" ? await loginAccount({
+				username,
+				password
+			}) : await registerAccount({
+				username,
+				password,
+				displayName: displayName || void 0
+			});
+			onSuccess?.(user);
+			onClose();
+		} catch (err) {
+			setError(err instanceof Error ? err.message : "操作失败");
+		} finally {
+			setBusy(false);
+		}
+	};
+	return /* @__PURE__ */ jsx("div", {
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs sm:p-4",
+		onClick: onClose,
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "bg-surface border-t sm:border border-line rounded-t-2xl sm:rounded-2xl max-w-sm w-full p-5 shadow-2xl",
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center justify-between mb-4",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "inline-flex bg-bg-sunk p-1 rounded-lg border border-line",
+					children: [/* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => {
+							setMode("login");
+							setError(null);
+						},
+						className: `px-3 py-1 rounded-md text-[13px] font-bold transition-all ${mode === "login" ? "bg-surface text-ink shadow-xs" : "text-ink-3"}`,
+						children: "登录"
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => {
+							setMode("register");
+							setError(null);
+						},
+						className: `px-3 py-1 rounded-md text-[13px] font-bold transition-all ${mode === "register" ? "bg-surface text-ink shadow-xs" : "text-ink-3"}`,
+						children: "注册账号"
+					})]
+				}), /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: onClose,
+					className: "size-7 rounded-full bg-bg-sunk text-ink-3 flex items-center justify-center text-xs hover:text-ink",
+					children: "✕"
+				})]
+			}), /* @__PURE__ */ jsxs("form", {
+				onSubmit: submit,
+				className: "space-y-3",
+				children: [
+					/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+						className: "block text-[12px] font-semibold text-ink-2 mb-1",
+						children: "用户名"
+					}), /* @__PURE__ */ jsx("input", {
+						type: "text",
+						required: true,
+						minLength: 2,
+						maxLength: 24,
+						value: username,
+						onChange: (e) => setUsername(e.target.value),
+						placeholder: "2-24位中英文、数字或下划线",
+						className: "w-full h-10 px-3 rounded-lg border border-line bg-bg text-[13.5px] text-ink outline-none focus:border-ink"
+					})] }),
+					mode === "register" && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+						className: "block text-[12px] font-semibold text-ink-2 mb-1",
+						children: "球迷昵称（选填）"
+					}), /* @__PURE__ */ jsx("input", {
+						type: "text",
+						maxLength: 24,
+						value: displayName,
+						onChange: (e) => setDisplayName(e.target.value),
+						placeholder: "默认同用户名，用于评论区展示",
+						className: "w-full h-10 px-3 rounded-lg border border-line bg-bg text-[13.5px] text-ink outline-none focus:border-ink"
+					})] }),
+					/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+						className: "block text-[12px] font-semibold text-ink-2 mb-1",
+						children: "密码"
+					}), /* @__PURE__ */ jsx("input", {
+						type: "password",
+						required: true,
+						minLength: 6,
+						maxLength: 72,
+						value: password,
+						onChange: (e) => setPassword(e.target.value),
+						placeholder: "至少 6 位",
+						className: "w-full h-10 px-3 rounded-lg border border-line bg-bg text-[13.5px] text-ink outline-none focus:border-ink"
+					})] }),
+					error && /* @__PURE__ */ jsx("div", {
+						className: "rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 px-3 py-2 text-[12px] text-accent",
+						children: error
+					}),
+					/* @__PURE__ */ jsx("button", {
+						type: "submit",
+						disabled: busy,
+						className: "w-full h-10 rounded-lg bg-ink text-surface text-[13.5px] font-bold hover:opacity-90 disabled:opacity-50 transition-all",
+						children: busy ? "提交中..." : mode === "login" ? "立即登录" : "注册并登录"
+					})
+				]
+			})]
+		})
+	});
+}
+function UserAccountBar({ compact = false }) {
+	const { user, loaded } = useCurrentUser();
+	const [authOpen, setAuthOpen] = useState(false);
+	if (!loaded) return null;
+	return /* @__PURE__ */ jsxs(Fragment, { children: [user ? /* @__PURE__ */ jsxs("div", {
+		className: `flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-2.5 py-2 ${compact ? "" : "mx-1"}`,
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: "flex items-center gap-2 min-w-0",
+			children: [/* @__PURE__ */ jsx("span", {
+				className: "size-7 rounded-full flex items-center justify-center text-[11px] font-black text-white shrink-0",
+				style: { backgroundColor: user.avatarColor },
+				children: user.displayName.slice(0, 1).toUpperCase()
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "min-w-0",
+				children: [/* @__PURE__ */ jsx("div", {
+					className: "text-[12.5px] font-bold text-ink truncate",
+					children: user.displayName
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "text-[10.5px] text-ink-4 truncate",
+					children: ["@", user.username]
+				})]
+			})]
+		}), /* @__PURE__ */ jsx("button", {
+			type: "button",
+			onClick: () => logoutAccount().catch(() => {}),
+			className: "text-[11px] font-semibold text-ink-3 hover:text-ink shrink-0 px-1.5 py-1",
+			children: "退出"
+		})]
+	}) : /* @__PURE__ */ jsx("button", {
+		type: "button",
+		onClick: () => setAuthOpen(true),
+		className: `flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-[12.5px] font-bold text-ink hover:bg-bg-sunk transition-colors ${compact ? "w-full" : "mx-1 w-[calc(100%-8px)]"}`,
+		children: /* @__PURE__ */ jsx("span", { children: "登录 / 注册账号" })
+	}), /* @__PURE__ */ jsx(AuthModal, {
+		open: authOpen,
+		onClose: () => setAuthOpen(false)
+	})] });
+}
+function MyAccountCard() {
+	const { user } = useCurrentUser();
+	const [authOpen, setAuthOpen] = useState(false);
+	const [authMode, setAuthMode] = useState("login");
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
+		className: "rounded-2xl border border-line bg-surface p-4 shadow-xs",
+		children: user ? /* @__PURE__ */ jsxs("div", {
+			className: "flex items-center justify-between gap-3",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-3.5 min-w-0",
+				children: [/* @__PURE__ */ jsx("span", {
+					className: "size-13 rounded-full flex items-center justify-center text-[19px] font-black text-white shrink-0",
+					style: { backgroundColor: user.avatarColor },
+					children: user.displayName.slice(0, 1).toUpperCase()
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "text-[16.5px] font-black text-ink truncate",
+						children: user.displayName
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "text-[12px] text-ink-3 truncate mt-0.5",
+						children: ["@", user.username]
+					})]
+				})]
+			}), /* @__PURE__ */ jsx("button", {
+				type: "button",
+				onClick: () => logoutAccount().catch(() => {}),
+				className: "rounded-lg border border-line bg-bg-sunk/60 px-3 py-1.5 text-[12px] font-semibold text-ink-2 hover:text-ink shrink-0",
+				children: "退出"
+			})]
+		}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+			className: "flex items-center gap-3.5",
+			children: [/* @__PURE__ */ jsx("div", {
+				className: "size-13 rounded-full border border-dashed border-line-strong bg-bg-sunk flex items-center justify-center text-ink-3 shrink-0",
+				children: /* @__PURE__ */ jsxs("svg", {
+					className: "size-6",
+					viewBox: "0 0 24 24",
+					fill: "none",
+					stroke: "currentColor",
+					strokeWidth: "1.8",
+					children: [/* @__PURE__ */ jsx("path", { d: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" }), /* @__PURE__ */ jsx("circle", {
+						cx: "12",
+						cy: "7",
+						r: "4"
+					})]
+				})
+			}), /* @__PURE__ */ jsx("div", {
+				className: "min-w-0",
+				children: /* @__PURE__ */ jsx("div", {
+					className: "text-[16px] font-black text-ink",
+					children: "欢迎来到 ClutchWire"
+				})
+			})]
+		}), /* @__PURE__ */ jsxs("div", {
+			className: "mt-3.5 grid grid-cols-2 gap-2.5",
+			children: [/* @__PURE__ */ jsx("button", {
+				type: "button",
+				onClick: () => {
+					setAuthMode("login");
+					setAuthOpen(true);
+				},
+				className: "h-10 rounded-xl bg-ink text-surface text-[13.5px] font-bold hover:opacity-90 active:scale-[0.98] transition-all",
+				children: "立即登录"
+			}), /* @__PURE__ */ jsx("button", {
+				type: "button",
+				onClick: () => {
+					setAuthMode("register");
+					setAuthOpen(true);
+				},
+				className: "h-10 rounded-xl border border-line bg-bg-sunk text-ink text-[13.5px] font-bold hover:bg-bg-sunk/70 active:scale-[0.98] transition-all",
+				children: "注册新账号"
+			})]
+		})] })
+	}), /* @__PURE__ */ jsx(AuthModal, {
+		open: authOpen,
+		onClose: () => setAuthOpen(false),
+		initialMode: authMode
+	})] });
+}
+//#endregion
 //#region app/components/shell/Sidebar.tsx
 /** True while the changelog has an entry newer than the one this reader last opened. */
 function useChangelogDot(latestVersion) {
@@ -711,7 +1062,7 @@ function SideLink({ item, dot }) {
 	const Icon = item.icon;
 	return /* @__PURE__ */ jsxs(Link, {
 		to: item.to,
-		prefetch: "viewport",
+		prefetch: "intent",
 		"aria-current": isActive ? "page" : void 0,
 		className: `flex h-10 items-center gap-2.5 rounded-xl px-3 text-[14px] transition-all duration-150 ${isActive ? "bg-bg-sunk text-ink font-bold dark:bg-slate-800" : "font-medium text-ink-3 hover:bg-bg-sunk hover:text-ink"}`,
 		children: [
@@ -757,22 +1108,79 @@ function Sidebar({ changelogVersion }) {
 			}),
 			/* @__PURE__ */ jsxs("div", {
 				className: "mt-auto space-y-2 px-1 pt-3",
-				children: [/* @__PURE__ */ jsx(ThemeSwitch, { className: "mx-1" }), SITE.icp && /* @__PURE__ */ jsx("a", {
-					href: "https://beian.miit.gov.cn/",
-					target: "_blank",
-					rel: "noopener noreferrer",
-					className: "block px-2 text-[10px] text-ink-4 hover:text-ink-3",
-					children: SITE.icp
-				})]
+				children: [
+					/* @__PURE__ */ jsx(UserAccountBar, {}),
+					/* @__PURE__ */ jsx(ThemeSwitch, { className: "mx-1" }),
+					SITE.icp && /* @__PURE__ */ jsx("a", {
+						href: "https://beian.miit.gov.cn/",
+						target: "_blank",
+						rel: "noopener noreferrer",
+						className: "block px-2 text-[10px] text-ink-4 hover:text-ink-3",
+						children: SITE.icp
+					})
+				]
 			})
 		]
 	});
+}
+//#endregion
+//#region app/lib/client-cache.ts
+var routeCache = /* @__PURE__ */ new Map();
+var MAX_ENTRIES = 40;
+var forceRefresh = false;
+/** Call before `revalidator.revalidate()` so pull/tap-to-refresh always fetches fresh data. */
+function markForceRefresh() {
+	forceRefresh = true;
+}
+function cacheKey(urlStr) {
+	try {
+		const u = new URL(urlStr);
+		return `${u.pathname}${u.search}`;
+	} catch {
+		return urlStr;
+	}
+}
+/**
+* Stale-while-revalidate client route cache for instant tab switching.
+* Returns cached data immediately on repeat visits while refreshing in the background if > 25s old.
+*/
+async function withClientCache(requestUrl, serverLoader, ttlMs = 3e5) {
+	const key = cacheKey(requestUrl);
+	if (forceRefresh) {
+		forceRefresh = false;
+		routeCache.delete(key);
+	} else {
+		const hit = routeCache.get(key);
+		if (hit) {
+			const age = Date.now() - hit.at;
+			if (age < ttlMs) {
+				if (age > 6e4) serverLoader().then((fresh) => {
+					routeCache.set(key, {
+						data: fresh,
+						at: Date.now()
+					});
+				}).catch(() => {});
+				return hit.data;
+			}
+		}
+	}
+	const data = await serverLoader();
+	if (routeCache.size >= MAX_ENTRIES) {
+		const oldest = routeCache.keys().next().value;
+		if (oldest !== void 0) routeCache.delete(oldest);
+	}
+	routeCache.set(key, {
+		data,
+		at: Date.now()
+	});
+	return data;
 }
 //#endregion
 //#region app/components/shell/MobileTabBar.tsx
 /** Bottom tab bar of the mobile shell (up to 960px), as on the original site. */
 function MobileTabBar({ changelogVersion }) {
 	const { pathname } = useLocation();
+	const revalidator = useRevalidator();
 	const dot = useChangelogDot(changelogVersion);
 	return /* @__PURE__ */ jsx("nav", {
 		"aria-label": "底部导航",
@@ -784,9 +1192,22 @@ function MobileTabBar({ changelogVersion }) {
 				const Icon = t.icon;
 				return /* @__PURE__ */ jsxs(Link, {
 					to: t.to,
-					prefetch: "viewport",
+					prefetch: "intent",
 					"aria-current": active ? "page" : void 0,
-					className: `relative flex flex-col items-center justify-center gap-[2px] text-[11px] transition-colors ${active ? "font-bold text-[#CE1141]" : "text-ink-3 hover:text-ink active:text-ink"}`,
+					onClick: (e) => {
+						if (active) {
+							e.preventDefault();
+							const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+							window.scrollTo({
+								top: 0,
+								behavior: reduce ? "auto" : "smooth"
+							});
+							markForceRefresh();
+							window.dispatchEvent(new CustomEvent("app-refresh"));
+							revalidator.revalidate();
+						}
+					},
+					className: `relative flex flex-col items-center justify-center gap-[2px] text-[11px] transition-colors active:scale-95 ${active ? "font-bold text-[#CE1141]" : "text-ink-3 hover:text-ink active:text-ink"}`,
 					children: [
 						/* @__PURE__ */ jsx(Icon, { size: 20 }),
 						/* @__PURE__ */ jsx("span", {
@@ -866,11 +1287,40 @@ function BasketballIcon({ className }) {
 		]
 	});
 }
-/** Basketball rolling loading indicator when switching tabs/routes */
+/** Basketball rolling loading indicator when switching tabs/routes or refreshing */
 function NavigationProgress({ active }) {
+	const [visible, setVisible] = useState(false);
+	const showTimerRef = useRef(null);
+	const hideTimerRef = useRef(null);
+	useEffect(() => {
+		const onAppRefresh = () => {
+			if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+			setVisible(true);
+			hideTimerRef.current = setTimeout(() => setVisible(false), 700);
+		};
+		window.addEventListener("app-refresh", onAppRefresh);
+		return () => window.removeEventListener("app-refresh", onAppRefresh);
+	}, []);
+	useEffect(() => {
+		if (active) {
+			if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+			showTimerRef.current = setTimeout(() => {
+				setVisible(true);
+			}, 150);
+		} else {
+			if (showTimerRef.current) clearTimeout(showTimerRef.current);
+			if (visible) hideTimerRef.current = setTimeout(() => {
+				setVisible(false);
+			}, 250);
+		}
+		return () => {
+			if (showTimerRef.current) clearTimeout(showTimerRef.current);
+			if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+		};
+	}, [active, visible]);
 	return /* @__PURE__ */ jsxs("div", {
-		"aria-hidden": !active,
-		className: `pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[80] flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3.5 py-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.3)] backdrop-blur-md transition-all duration-200 ${active ? "translate-y-0 opacity-100 scale-100" : "-translate-y-2 opacity-0 scale-95"}`,
+		"aria-hidden": !visible,
+		className: `pointer-events-none fixed top-[max(20px,calc(env(safe-area-inset-top)+14px))] left-1/2 -translate-x-1/2 z-[999] flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3.5 py-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.3)] backdrop-blur-md transition-all duration-200 ${visible ? "translate-y-0 opacity-100 scale-100" : "-translate-y-3 opacity-0 scale-95 pointer-events-none"}`,
 		children: [/* @__PURE__ */ jsx("div", {
 			className: "size-5 shrink-0 animate-spin",
 			style: { animationDuration: "0.75s" },
@@ -879,6 +1329,86 @@ function NavigationProgress({ active }) {
 			className: "text-[12px] font-medium text-ink-2 select-none tracking-wide",
 			children: "加载中..."
 		})]
+	});
+}
+/** Mobile-only pull-to-refresh gesture at the top of the viewport. */
+function PullToRefresh({ onRefresh }) {
+	const [pullY, setPullY] = useState(0);
+	const [refreshing, setRefreshing] = useState(false);
+	const startYRef = useRef(null);
+	const pullingRef = useRef(false);
+	const threshold = 56;
+	useEffect(() => {
+		const onTouchStart = (e) => {
+			if (window.innerWidth >= 1024 || window.scrollY > 2 || refreshing) return;
+			if (e.target?.closest("input, textarea, select, video, [data-no-ptr], [role='dialog'], .fixed.inset-0")) return;
+			startYRef.current = e.touches[0]?.clientY ?? null;
+			pullingRef.current = false;
+		};
+		const onTouchMove = (e) => {
+			if (startYRef.current === null || refreshing) return;
+			if (window.scrollY > 2) {
+				startYRef.current = null;
+				setPullY(0);
+				return;
+			}
+			const dy = (e.touches[0]?.clientY ?? 0) - startYRef.current;
+			if (dy > 8) {
+				pullingRef.current = true;
+				const damped = Math.min(82, Math.pow(dy - 8, .82));
+				setPullY(damped);
+			} else if (pullingRef.current && dy <= 0) setPullY(0);
+		};
+		const onTouchEnd = () => {
+			if (startYRef.current === null) return;
+			startYRef.current = null;
+			if (!pullingRef.current) return;
+			pullingRef.current = false;
+			setPullY((current) => {
+				if (current >= threshold) {
+					setRefreshing(true);
+					markForceRefresh();
+					onRefresh();
+					setTimeout(() => {
+						setRefreshing(false);
+						setPullY(0);
+					}, 650);
+					return 48;
+				}
+				return 0;
+			});
+		};
+		window.addEventListener("touchstart", onTouchStart, { passive: true });
+		window.addEventListener("touchmove", onTouchMove, { passive: true });
+		window.addEventListener("touchend", onTouchEnd, { passive: true });
+		window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+		return () => {
+			window.removeEventListener("touchstart", onTouchStart);
+			window.removeEventListener("touchmove", onTouchMove);
+			window.removeEventListener("touchend", onTouchEnd);
+			window.removeEventListener("touchcancel", onTouchEnd);
+		};
+	}, [onRefresh, refreshing]);
+	if (pullY <= 0 && !refreshing) return null;
+	const ready = pullY >= threshold;
+	return /* @__PURE__ */ jsx("div", {
+		"aria-hidden": "true",
+		className: "pointer-events-none fixed inset-x-0 top-0 z-[998] flex justify-center lg:hidden",
+		style: {
+			transform: `translateY(${Math.max(10, pullY - 8)}px)`,
+			transition: pullingRef.current ? "none" : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)"
+		},
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3.5 py-1.5 shadow-md backdrop-blur-md",
+			children: [/* @__PURE__ */ jsx("div", {
+				className: `size-4 shrink-0 ${refreshing ? "animate-spin" : ""}`,
+				style: !refreshing ? { transform: `rotate(${pullY * 4}deg)` } : { animationDuration: "0.7s" },
+				children: /* @__PURE__ */ jsx(BasketballIcon, { className: "size-full" })
+			}), /* @__PURE__ */ jsx("span", {
+				className: "text-[11.5px] font-semibold text-ink-2",
+				children: refreshing ? "正在刷新..." : ready ? "松手立即刷新" : "下拉刷新"
+			})]
+		})
 	});
 }
 /** Round "back to top" button once the reader has scrolled a screen or so. */
@@ -969,7 +1499,8 @@ async function apiGet(path, init) {
 				if (init?.responseHeaders) for (const [k, v] of hit.headers) init.responseHeaders.set(k, v);
 				return hit.data;
 			}
-			if (now - hit.cachedAt < MAX_STALE_MS) {
+			const maxStale = MAX_STALE_MS;
+			if (now - hit.cachedAt < maxStale) {
 				if (!apiPending.has(path)) fetchFresh(path, init).catch(() => {});
 				if (init?.responseHeaders) for (const [k, v] of hit.headers) init.responseHeaders.set(k, v);
 				return hit.data;
@@ -1129,7 +1660,7 @@ var root_exports = /* @__PURE__ */ __exportAll({
 	Layout: () => Layout,
 	default: () => root_default,
 	links: () => links,
-	loader: () => loader$38,
+	loader: () => loader$40,
 	meta: () => meta$43,
 	shouldRevalidate: () => shouldRevalidate$1
 });
@@ -1177,7 +1708,7 @@ var links = () => [
 		href: "/feed.xml"
 	}
 ];
-async function loader$38({ request }) {
+async function loader$40({ request }) {
 	try {
 		return await apiGet("/api/site/meta", { signal: request.signal });
 	} catch {
@@ -1241,11 +1772,13 @@ function meta$43({ error }) {
 /** Sidebar, main column and phone tab bar around a page (or an error). */
 function SiteShell({ changelogVersion, children }) {
 	const navigation = useNavigation();
+	const revalidator = useRevalidator();
 	const isNavigatingToItem = navigation.state === "loading" && navigation.location?.pathname.startsWith("/items/");
 	return /* @__PURE__ */ jsxs("div", {
 		className: "flex min-h-dvh",
 		children: [
 			/* @__PURE__ */ jsx(NavigationProgress, { active: navigation.state === "loading" }),
+			/* @__PURE__ */ jsx(PullToRefresh, { onRefresh: () => revalidator.revalidate() }),
 			/* @__PURE__ */ jsx("a", {
 				href: "#main",
 				className: "sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-control focus:bg-surface focus:px-3 focus:py-2",
@@ -1268,6 +1801,15 @@ function SiteShell({ changelogVersion, children }) {
 var root_default = UNSAFE_withComponentProps(function App() {
 	const meta = useLoaderData();
 	useHydratedFlag();
+	useEffect(() => {
+		const onPlay = (e) => {
+			const target = e.target;
+			if (!(target instanceof HTMLVideoElement)) return;
+			for (const v of document.querySelectorAll("video")) if (v !== target && !v.paused) v.pause();
+		};
+		document.addEventListener("play", onPlay, true);
+		return () => document.removeEventListener("play", onPlay, true);
+	}, []);
 	const { pathname } = useLocation();
 	if (pathname === "/admin" || pathname.startsWith("/admin/")) return /* @__PURE__ */ jsx(Outlet, {});
 	return /* @__PURE__ */ jsx(SiteShell, {
@@ -1324,10 +1866,10 @@ var ErrorBoundary = UNSAFE_withErrorBoundaryProps(function ErrorBoundary() {
 //#region app/routes/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({
 	default: () => home_default,
-	loader: () => loader$37,
+	loader: () => loader$39,
 	meta: () => meta$42
 });
-async function loader$37({ request }) {
+async function loader$39({ request }) {
 	const url = new URL(request.url);
 	throw redirect(`/all${url.search}`);
 }
@@ -1380,6 +1922,12 @@ var CATEGORIES = [
 		label: "流言",
 		section: "交易与流言",
 		guide: "正式交易、自由球员签约、转会传闻与谈判动向、名记引援爆料、选秀大会与裁员下放；随队记者发布的涉及火箭队实质引援与交易动向的推文"
+	},
+	{
+		key: "draft",
+		label: "选秀",
+		section: "2027 选秀与新秀",
+		guide: "2027 届 NBA 选秀前 20 热门新秀（如 Tyran Stokes、Quentin Coleman、Caleb Holt、Jordan Smith Jr. 等）的 NCAA 赛场表现、选秀专家球探报告、行情升降与火箭选秀权前景"
 	}
 ];
 //#endregion
@@ -1415,52 +1963,27 @@ var LEADERBOARD_BOARD_LABELS = {
 };
 //#endregion
 //#region app/components/ui/IntentLink.tsx
-/** Desktop hover prefetch (after 180ms); mobile touch events do not prefetch to avoid request flooding during scrolling. */
-function IntentLink({ onFocus, onBlur, onMouseEnter, onMouseLeave, ...props }) {
-	const [ready, setReady] = useState(false);
-	const timer = useRef(null);
-	const clear = () => {
-		if (timer.current !== null) clearTimeout(timer.current);
-		timer.current = null;
-	};
-	const start = () => {
-		clear();
-		timer.current = setTimeout(() => {
-			timer.current = null;
-			setReady(true);
-		}, 180);
-	};
-	const cancel = () => {
-		clear();
-		setReady(false);
-	};
-	useEffect(() => {
-		cancel();
-		return clear;
-	}, [props.to]);
+/** Instant prefetch on mouse hover, touch start or keyboard focus for zero-latency page transitions. */
+function IntentLink(props) {
 	return /* @__PURE__ */ jsx(Link, {
 		...props,
-		prefetch: ready ? "intent" : "none",
-		onFocus: (e) => {
-			onFocus?.(e);
-			if (!e.defaultPrevented) start();
-		},
-		onBlur: (e) => {
-			onBlur?.(e);
-			cancel();
-		},
-		onMouseEnter: (e) => {
-			onMouseEnter?.(e);
-			if (!e.defaultPrevented) start();
-		},
-		onMouseLeave: (e) => {
-			onMouseLeave?.(e);
-			cancel();
-		}
+		prefetch: "intent"
 	});
 }
 //#endregion
 //#region app/components/ui/Tabs.tsx
+function handleActiveTabRefresh(e, on, revalidator) {
+	if (!on) return;
+	e.preventDefault();
+	const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+	window.scrollTo({
+		top: 0,
+		behavior: reduce ? "auto" : "smooth"
+	});
+	markForceRefresh();
+	window.dispatchEvent(new CustomEvent("app-refresh"));
+	revalidator.revalidate();
+}
 /** Where each switch's thumb sat when it last left, relative to its track. */
 var thumbs = /* @__PURE__ */ new Map();
 function placeOf(el) {
@@ -1516,6 +2039,7 @@ var SIZES = {
 * options evenly across the available width.
 */
 function PillTabs({ items, active, onSelect, layoutId, size = "md", label, fill = false, className = "" }) {
+	const revalidator = useRevalidator();
 	const links = items.some((t) => t.to);
 	const Track = links ? "nav" : "div";
 	return /* @__PURE__ */ jsx("div", {
@@ -1542,6 +2066,7 @@ function PillTabs({ items, active, onSelect, layoutId, size = "md", label, fill 
 					replace: t.replace,
 					preventScrollReset: true,
 					"aria-current": on ? "page" : void 0,
+					onClick: (e) => handleActiveTabRefresh(e, on, revalidator),
 					className: cls,
 					children: inner
 				}, t.key) : /* @__PURE__ */ jsx("button", {
@@ -1561,6 +2086,7 @@ function PillTabs({ items, active, onSelect, layoutId, size = "md", label, fill 
 * No enclosing chunky pill background. Clean, breathable, modern sports magazine style.
 */
 function UnderlineTabs({ items, active, layoutId, label, className = "" }) {
+	const revalidator = useRevalidator();
 	const Track = items.some((t) => t.to) ? "nav" : "div";
 	return /* @__PURE__ */ jsx("div", {
 		className: `scrollbar-none max-w-full overflow-x-auto ${className}`,
@@ -1571,11 +2097,11 @@ function UnderlineTabs({ items, active, layoutId, label, className = "" }) {
 				const on = t.key === active;
 				const TabLink = t.prefetch === "intent" ? IntentLink : Link;
 				const content = /* @__PURE__ */ jsxs("span", {
-					className: "relative flex flex-col items-center py-1.5 transition-colors",
+					className: "relative flex flex-col items-center pt-2 pb-2.5 transition-colors",
 					children: [/* @__PURE__ */ jsx("span", {
-						className: `text-[14px] tracking-tight transition-colors ${on ? "font-bold text-ink" : "font-medium text-ink-3 hover:text-ink"}`,
+						className: `text-[14px] leading-none tracking-tight transition-colors ${on ? "font-extrabold text-ink" : "font-medium text-ink-3 hover:text-ink"}`,
 						children: t.label
-					}), on && /* @__PURE__ */ jsx("span", { className: "absolute -bottom-1 h-[2.5px] w-full rounded-full bg-[#CE1141]" })]
+					}), on && /* @__PURE__ */ jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] w-5 rounded-full bg-[#CE1141]" })]
 				});
 				return t.to ? /* @__PURE__ */ jsx(TabLink, {
 					to: t.to,
@@ -1583,7 +2109,8 @@ function UnderlineTabs({ items, active, layoutId, label, className = "" }) {
 					prefetch: t.prefetch,
 					preventScrollReset: true,
 					"aria-current": on ? "page" : void 0,
-					className: "shrink-0 outline-none",
+					onClick: (e) => handleActiveTabRefresh(e, on, revalidator),
+					className: "shrink-0 outline-none active:scale-95 transition-transform",
 					children: content
 				}, t.key) : /* @__PURE__ */ jsx("button", {
 					type: "button",
@@ -1625,9 +2152,13 @@ function CategoryTabs({ base, category, channel = "all", activeKey, layoutId, si
 			prefetch: "intent"
 		},
 		{
-			key: "hot",
-			label: "热点",
-			to: "/hot",
+			key: "analysis",
+			label: "专栏",
+			to: hrefWith(base, params, {
+				category: "analysis",
+				channel: null,
+				reporter: null
+			}),
 			prefetch: "intent"
 		},
 		{
@@ -1640,42 +2171,40 @@ function CategoryTabs({ base, category, channel = "all", activeKey, layoutId, si
 			prefetch: "intent"
 		},
 		{
-			key: "analysis",
-			label: "专栏",
+			key: "draft",
+			label: "选秀",
 			to: hrefWith(base, params, {
-				category: "analysis",
-				channel: null,
-				reporter: null
-			}),
-			prefetch: "intent"
-		},
-		{
-			key: "trades",
-			label: "流言",
-			to: hrefWith(base, params, {
-				category: "trades",
+				category: "draft",
 				channel: null,
 				reporter: null
 			}),
 			prefetch: "intent"
 		}
 	];
-	const active = activeKey ?? (category === "beat_tweets" ? "beat_tweets" : category === "analysis" ? "analysis" : category === "trades" ? "trades" : "news");
-	if (variant === "underline") return /* @__PURE__ */ jsx(UnderlineTabs, {
+	const active = activeKey ?? (category === "beat_tweets" ? "beat_tweets" : category === "analysis" ? "analysis" : category === "draft" ? "draft" : "news");
+	const [warmCount, setWarmCount] = useState(0);
+	const inactiveTargets = items.filter((t) => t.key !== active && t.to).map((t) => t.to);
+	useEffect(() => {
+		if (warmCount >= inactiveTargets.length) return;
+		const timer = setTimeout(() => setWarmCount((c) => c + 1), warmCount === 0 ? 1200 : 350);
+		return () => clearTimeout(timer);
+	}, [warmCount, inactiveTargets.length]);
+	const warmLinks = inactiveTargets.slice(0, warmCount).map((page) => /* @__PURE__ */ jsx(PrefetchPageLinks, { page }, page));
+	if (variant === "underline") return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(UnderlineTabs, {
 		items,
 		active,
 		layoutId,
 		label: "筛选",
 		className
-	});
-	return /* @__PURE__ */ jsx(PillTabs, {
+	}), warmLinks] });
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PillTabs, {
 		items,
 		active,
 		layoutId,
 		label: "筛选",
 		size,
 		className
-	});
+	}), warmLinks] });
 }
 function useSlashFocus(ref) {
 	useEffect(() => {
@@ -2038,6 +2567,142 @@ function Lightbox({ images, index, onIndex, onClose }) {
 	}), document.body);
 }
 //#endregion
+//#region app/components/ui/VideoModal.tsx
+function VideoModal({ open, videoUrl, poster, onClose }) {
+	const dialog = useRef(null);
+	const videoRef = useRef(null);
+	const closeButton = useRef(null);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState(false);
+	const ytId = !(!!videoUrl && (videoUrl.includes(".mp4") || videoUrl.includes(".m3u8") || videoUrl.includes("r2.dev") || videoUrl.startsWith("blob:") || videoUrl.startsWith("data:"))) && videoUrl ? videoUrl.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/)?.[1] ?? null : null;
+	useEffect(() => {
+		if (!open) {
+			setLoading(true);
+			setError(false);
+			return;
+		}
+		const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+		const root = document.documentElement;
+		const overflow = root.style.overflow;
+		root.style.overflow = "hidden";
+		closeButton.current?.focus({ preventScroll: true });
+		const onKey = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		document.addEventListener("keydown", onKey);
+		return () => {
+			document.removeEventListener("keydown", onKey);
+			root.style.overflow = overflow;
+			opener?.focus({ preventScroll: true });
+		};
+	}, [open, onClose]);
+	if (typeof document === "undefined") return null;
+	return createPortal(/* @__PURE__ */ jsx(Presence, {
+		show: open && !!videoUrl,
+		enter: "anim-fade-in",
+		exit: "anim-fade-out",
+		duration: 160,
+		children: /* @__PURE__ */ jsxs("div", {
+			ref: dialog,
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-label": "视频播放器",
+			onClick: onClose,
+			className: "fixed inset-0 z-[80] grid place-items-center bg-black/90 p-3 sm:p-8 backdrop-blur-sm",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "relative max-h-[calc(100dvh-4rem)] max-w-full overflow-hidden rounded-2xl bg-black/95 shadow-2xl flex flex-col items-center justify-center border border-white/10",
+				onClick: (e) => e.stopPropagation(),
+				children: [
+					loading && !error && /* @__PURE__ */ jsxs("div", {
+						className: "absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/60 backdrop-blur-xs text-white",
+						children: [/* @__PURE__ */ jsx("div", { className: "size-10 rounded-full border-3 border-white/20 border-t-[#CE1141] animate-spin" }), /* @__PURE__ */ jsx("span", {
+							className: "mt-3 text-[13px] font-medium text-white/80 tracking-wide",
+							children: "视频极速缓冲中…"
+						})]
+					}),
+					error && /* @__PURE__ */ jsxs("div", {
+						className: "absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 p-6 text-center text-white",
+						children: [
+							/* @__PURE__ */ jsx("span", {
+								className: "text-2xl mb-2",
+								children: "⚠️"
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "text-[14px] font-bold text-white/90",
+								children: "视频源加载遇到波动"
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "mt-1 text-[12.5px] text-white/60 max-w-xs",
+								children: "因原平台跨国节点延迟，可尝试重新缓冲或直接打开原视频链接。"
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "mt-4 flex items-center gap-3",
+								children: [/* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => {
+										setError(false);
+										setLoading(true);
+										if (videoRef.current) {
+											videoRef.current.load();
+											videoRef.current.play().catch(() => {});
+										}
+									},
+									className: "rounded-full bg-[#CE1141] px-4 py-1.5 text-[12.5px] font-bold text-white shadow-sm hover:bg-[#b00e36]",
+									children: "重新加载"
+								}), videoUrl && /* @__PURE__ */ jsx("a", {
+									href: videoUrl,
+									target: "_blank",
+									rel: "noreferrer",
+									className: "rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[12.5px] font-medium text-white hover:bg-white/20",
+									children: "新窗口播放"
+								})]
+							})
+						]
+					}),
+					ytId ? /* @__PURE__ */ jsx("div", {
+						className: "relative aspect-video w-[calc(100vw-2rem)] max-w-4xl rounded-2xl overflow-hidden bg-black shadow-inner",
+						children: /* @__PURE__ */ jsx("iframe", {
+							src: `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`,
+							title: "YouTube Video Player",
+							allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+							allowFullScreen: true,
+							className: "size-full border-0",
+							onLoad: () => setLoading(false)
+						}, ytId)
+					}) : videoUrl ? /* @__PURE__ */ jsx("video", {
+						ref: videoRef,
+						src: videoUrl,
+						poster: poster ?? void 0,
+						controls: true,
+						autoPlay: true,
+						playsInline: true,
+						preload: "auto",
+						onLoadStart: () => {
+							setLoading(true);
+							setError(false);
+						},
+						onLoadedData: () => setLoading(false),
+						onCanPlay: () => setLoading(false),
+						onPlaying: () => setLoading(false),
+						onError: () => {
+							setLoading(false);
+							setError(true);
+						},
+						className: "max-h-[calc(100dvh-5rem)] max-w-[calc(100vw-2rem)] md:max-w-4xl rounded-2xl object-contain shadow-inner"
+					}, videoUrl) : null
+				]
+			}), /* @__PURE__ */ jsx("button", {
+				ref: closeButton,
+				type: "button",
+				"aria-label": "关闭视频",
+				onClick: onClose,
+				className: "absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white/15 text-white shadow-lg transition-all hover:bg-white/25 active:scale-95",
+				children: /* @__PURE__ */ jsx(IconClose, { size: 20 })
+			})]
+		})
+	}), document.body);
+}
+//#endregion
 //#region app/features/feed/parts.tsx
 /** "IT之家（RSS）" or, for X, avatar + display name + @handle. Resolves aggregator name to specific source. */
 function SourceLine({ item, avatarSize = 16, className = "" }) {
@@ -2067,91 +2732,196 @@ function SourceLine({ item, avatarSize = 16, className = "" }) {
 		children: displayName
 	});
 }
+function MediaThumbItem({ m, shownCount, onImageClick, onVideoClick }) {
+	const [imgError, setImgError] = useState(false);
+	const [triedFallback, setTriedFallback] = useState(false);
+	const isClickableVideo = m.kind === "video" && !!m.videoUrl;
+	const isClickableImage = m.kind === "image";
+	const isClickable = isClickableImage || isClickableVideo;
+	const Wrapper = isClickable ? "button" : "span";
+	const primarySrc = m.poster ?? m.url;
+	const fallbackSrc = m.poster && m.url && m.poster !== m.url ? m.url : null;
+	return /* @__PURE__ */ jsxs(Wrapper, {
+		...isClickableImage ? {
+			type: "button",
+			"aria-label": `查看图片${m.alt ? `：${m.alt}` : ""}`,
+			onClick: (e) => {
+				e.preventDefault();
+				e.stopPropagation();
+				onImageClick();
+			}
+		} : isClickableVideo ? {
+			type: "button",
+			"aria-label": "在当前页面播放视频",
+			onClick: (e) => {
+				e.preventDefault();
+				e.stopPropagation();
+				onVideoClick();
+			}
+		} : {},
+		className: `relative ${isClickable ? "z-10 cursor-pointer" : ""} ${isClickableImage ? "cursor-zoom-in" : ""} shrink-0 overflow-hidden rounded-control border border-line-soft bg-bg-sunk ${shownCount === 1 ? "max-w-[240px]" : "w-[112px]"}`,
+		children: [!imgError ? /* @__PURE__ */ jsx("img", {
+			src: triedFallback && fallbackSrc ? fallbackSrc : primarySrc,
+			srcSet: triedFallback ? void 0 : m.srcSet,
+			sizes: shownCount === 1 ? `${m.width && m.height ? Math.min(240, Math.ceil(112 * m.width / m.height)) : 240}px` : "112px",
+			width: m.width ?? void 0,
+			height: m.height ?? void 0,
+			alt: m.alt ?? "",
+			loading: "lazy",
+			decoding: "async",
+			fetchPriority: "low",
+			onError: () => {
+				if (!triedFallback && fallbackSrc) setTriedFallback(true);
+				else setImgError(true);
+			},
+			className: `h-[112px] object-cover ${shownCount === 1 ? "w-auto max-w-[240px]" : "w-[112px]"}`
+		}) : /* @__PURE__ */ jsxs("div", {
+			className: `flex h-[112px] flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-neutral-900 to-red-950/40 p-2 text-center select-none ${shownCount === 1 ? "w-[200px]" : "w-[112px]"}`,
+			children: [/* @__PURE__ */ jsx("div", {
+				className: "size-6 text-[#CE1141]/80 mb-1 opacity-75",
+				children: /* @__PURE__ */ jsx("svg", {
+					viewBox: "0 0 24 24",
+					fill: "currentColor",
+					children: /* @__PURE__ */ jsx("path", { d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5z" })
+				})
+			}), /* @__PURE__ */ jsx("span", {
+				className: "text-[10px] text-ink-3",
+				children: "视频内容"
+			})]
+		}), m.kind === "video" && /* @__PURE__ */ jsx("span", {
+			className: "absolute inset-0 grid place-items-center bg-black/20 transition-colors hover:bg-black/30",
+			"aria-hidden": "true",
+			children: /* @__PURE__ */ jsx("span", {
+				className: "grid size-9 place-items-center rounded-full bg-red-600/90 text-white shadow-md ring-1 ring-white/30 backdrop-blur-xs transition-transform hover:scale-105",
+				children: /* @__PURE__ */ jsx("svg", {
+					width: "14",
+					height: "14",
+					viewBox: "0 0 24 24",
+					fill: "currentColor",
+					className: "ml-0.5",
+					children: /* @__PURE__ */ jsx("path", { d: "M7 4.5v15a1 1 0 001.5.87l13-7.5a1 1 0 000-1.74l-13-7.5A1 1 0 007 4.5z" })
+				})
+			})
+		})]
+	});
+}
 /** Up to four media thumbnails, kept small in lists (the detail page shows them larger). Videos are stills. */
 function MediaThumbs({ media, className = "" }) {
 	const [index, setIndex] = useState(null);
 	const [playingVideoUrl, setPlayingVideoUrl] = useState(null);
+	const [modalVideo, setModalVideo] = useState(null);
 	const images = media.filter((m) => m.kind === "image").map((m) => ({
 		src: m.fullUrl ?? m.url,
 		alt: m.alt
 	}));
 	const shown = media.slice(0, 4);
 	if (shown.length === 0) return null;
-	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
-		className: `flex gap-1.5 overflow-hidden ${className}`,
-		children: shown.map((m) => {
-			const isClickableVideo = m.kind === "video" && !!m.videoUrl;
-			const isClickableImage = m.kind === "image";
-			if (isClickableVideo && playingVideoUrl === m.videoUrl) return /* @__PURE__ */ jsx("div", {
-				onClick: (e) => {
-					e.preventDefault();
-					e.stopPropagation();
-				},
-				className: "relative z-10 overflow-hidden rounded-control border border-line-soft bg-black w-[280px] max-w-full",
-				children: /* @__PURE__ */ jsx("video", {
-					src: m.videoUrl,
-					poster: m.poster ?? m.url,
-					controls: true,
-					autoPlay: true,
-					playsInline: true,
-					preload: "auto",
-					className: "h-[160px] w-full object-contain"
-				})
-			}, m.url);
-			const isClickable = isClickableImage || isClickableVideo;
-			return /* @__PURE__ */ jsxs(isClickable ? "button" : "span", {
-				...isClickableImage ? {
-					type: "button",
-					"aria-label": `查看图片${m.alt ? `：${m.alt}` : ""}`,
+	return /* @__PURE__ */ jsxs(Fragment, { children: [
+		/* @__PURE__ */ jsx("div", {
+			className: `flex gap-1.5 overflow-hidden ${className}`,
+			children: shown.map((m, idx) => {
+				if (m.kind === "video" && !!m.videoUrl && playingVideoUrl === m.videoUrl) return /* @__PURE__ */ jsxs("div", {
 					onClick: (e) => {
 						e.preventDefault();
 						e.stopPropagation();
-						setIndex(images.findIndex((image) => image.src === (m.fullUrl ?? m.url)));
-					}
-				} : isClickableVideo ? {
-					type: "button",
-					"aria-label": "在当前页面播放视频",
-					onClick: (e) => {
-						e.preventDefault();
-						e.stopPropagation();
-						setPlayingVideoUrl(m.videoUrl);
-					}
-				} : {},
-				className: `relative ${isClickable ? "z-10 cursor-pointer" : ""} ${isClickableImage ? "cursor-zoom-in" : ""} shrink-0 overflow-hidden rounded-control border border-line-soft bg-bg-sunk ${shown.length === 1 ? "max-w-[240px]" : "w-[112px]"}`,
-				children: [/* @__PURE__ */ jsx("img", {
-					src: m.poster ?? m.url,
-					srcSet: m.srcSet,
-					sizes: shown.length === 1 ? `${m.width && m.height ? Math.min(240, Math.ceil(112 * m.width / m.height)) : 240}px` : "112px",
-					width: m.width ?? void 0,
-					height: m.height ?? void 0,
-					alt: m.alt ?? "",
-					loading: "lazy",
-					decoding: "async",
-					fetchPriority: "low",
-					className: `h-[112px] object-cover ${shown.length === 1 ? "w-auto max-w-[240px]" : "w-[112px]"}`
-				}), m.kind === "video" && /* @__PURE__ */ jsx("span", {
-					className: "absolute inset-0 grid place-items-center",
-					"aria-hidden": "true",
-					children: /* @__PURE__ */ jsx("span", {
-						className: "grid size-8 place-items-center rounded-full bg-black/55 text-white",
-						children: /* @__PURE__ */ jsx("svg", {
-							width: "12",
-							height: "12",
+					},
+					className: "relative z-10 overflow-hidden rounded-control border border-line-soft bg-black w-[280px] max-w-full group",
+					children: [/* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: (e) => {
+							e.preventDefault();
+							e.stopPropagation();
+							setModalVideo({
+								url: m.videoUrl,
+								poster: m.poster ?? m.url
+							});
+						},
+						className: "absolute top-2 right-2 z-20 grid size-7 place-items-center rounded-full bg-black/75 text-white hover:bg-black/95 ring-1 ring-white/30 backdrop-blur-sm shadow-md transition-transform active:scale-90",
+						title: "大屏全屏播放",
+						"aria-label": "大屏全屏播放",
+						children: /* @__PURE__ */ jsxs("svg", {
+							width: "13",
+							height: "13",
 							viewBox: "0 0 24 24",
-							fill: "currentColor",
-							className: "ml-px",
-							children: /* @__PURE__ */ jsx("path", { d: "M7 4.5v15a1 1 0 001.5.87l13-7.5a1 1 0 000-1.74l-13-7.5A1 1 0 007 4.5z" })
+							fill: "none",
+							stroke: "currentColor",
+							strokeWidth: "2.5",
+							strokeLinecap: "round",
+							strokeLinejoin: "round",
+							children: [
+								/* @__PURE__ */ jsx("polyline", { points: "15 3 21 3 21 9" }),
+								/* @__PURE__ */ jsx("polyline", { points: "9 21 3 21 3 15" }),
+								/* @__PURE__ */ jsx("line", {
+									x1: "21",
+									y1: "3",
+									x2: "14",
+									y2: "10"
+								}),
+								/* @__PURE__ */ jsx("line", {
+									x1: "3",
+									y1: "21",
+									x2: "10",
+									y2: "14"
+								})
+							]
 						})
-					})
-				})]
-			}, m.url);
+					}), /* @__PURE__ */ jsx("video", {
+						src: m.videoUrl,
+						poster: m.poster ?? m.url,
+						controls: true,
+						controlsList: "nofullscreen",
+						autoPlay: true,
+						playsInline: true,
+						preload: "auto",
+						className: "h-[160px] w-full object-contain",
+						onPlay: (e) => {
+							const v = e.currentTarget;
+							v.onfullscreenerror = () => {
+								setModalVideo({
+									url: m.videoUrl,
+									poster: m.poster ?? m.url
+								});
+							};
+						},
+						onDoubleClick: (e) => {
+							e.preventDefault();
+							e.stopPropagation();
+							setModalVideo({
+								url: m.videoUrl,
+								poster: m.poster ?? m.url
+							});
+						}
+					})]
+				}, m.url || idx);
+				return /* @__PURE__ */ jsx(MediaThumbItem, {
+					m,
+					shownCount: shown.length,
+					onImageClick: () => {
+						setIndex(images.findIndex((image) => image.src === (m.fullUrl ?? m.url)));
+					},
+					onVideoClick: () => {
+						if (m.videoUrl?.includes("youtube.com") || m.videoUrl?.includes("youtu.be")) setModalVideo({
+							url: m.videoUrl,
+							poster: m.poster ?? m.url
+						});
+						else setPlayingVideoUrl(m.videoUrl);
+					}
+				}, m.url || idx);
+			})
+		}),
+		/* @__PURE__ */ jsx(Lightbox, {
+			images,
+			index,
+			onIndex: setIndex,
+			onClose: () => setIndex(null)
+		}),
+		/* @__PURE__ */ jsx(VideoModal, {
+			open: !!modalVideo,
+			videoUrl: modalVideo?.url ?? null,
+			poster: modalVideo?.poster,
+			onClose: () => setModalVideo(null)
 		})
-	}), /* @__PURE__ */ jsx(Lightbox, {
-		images,
-		index,
-		onIndex: setIndex,
-		onClose: () => setIndex(null)
-	})] });
+	] });
 }
 /** Bookmark toggle kept in this browser (收藏). */
 function StarButton({ item, size = 26, className = "" }) {
@@ -2664,7 +3434,7 @@ function QuotedLine({ quoted }) {
 }
 //#endregion
 //#region app/features/podcast/PodcastPlayer.tsx
-function formatTime(seconds) {
+function formatTime$1(seconds) {
 	if (!seconds || isNaN(seconds) || seconds < 0) return "00:00";
 	const h = Math.floor(seconds / 3600);
 	const m = Math.floor(seconds % 3600 / 60);
@@ -2950,9 +3720,9 @@ var PodcastCardPlayer = memo(function PodcastCardPlayer({ item, onOpen }) {
 						}), /* @__PURE__ */ jsxs("span", {
 							className: "text-[11px] font-mono text-ink-3 whitespace-nowrap",
 							children: [
-								formatTime(currentTime),
+								formatTime$1(currentTime),
 								" / ",
-								formatTime(duration)
+								formatTime$1(duration)
 							]
 						})]
 					}),
@@ -3185,7 +3955,7 @@ var PodcastDetailPlayer = memo(function PodcastDetailPlayer({ item }) {
 				children: [
 					/* @__PURE__ */ jsx("span", {
 						className: "text-[12px] font-mono text-ink-3",
-						children: formatTime(currentTime)
+						children: formatTime$1(currentTime)
 					}),
 					/* @__PURE__ */ jsx("input", {
 						type: "range",
@@ -3202,7 +3972,7 @@ var PodcastDetailPlayer = memo(function PodcastDetailPlayer({ item }) {
 					}),
 					/* @__PURE__ */ jsx("span", {
 						className: "text-[12px] font-mono text-ink-4",
-						children: formatTime(duration)
+						children: formatTime$1(duration)
 					})
 				]
 			})]
@@ -3210,14 +3980,111 @@ var PodcastDetailPlayer = memo(function PodcastDetailPlayer({ item }) {
 	});
 });
 //#endregion
+//#region app/lib/youtube.ts
+var KNOWN_CHANNELS = {
+	lockedonrockets: {
+		playlistId: "UUnizQkhQWv7GwQ1PY2EJGLw",
+		defaultVideoId: "HXAWBBwAtKw",
+		name: "Locked On Rockets"
+	},
+	houstonrockets: {
+		playlistId: "UUhdTjGHWrl-scbthhYSGB3g",
+		name: "休斯顿火箭官方 YouTube"
+	}
+};
+/**
+* Extracts a YouTube video ID from a URL or text string.
+*/
+function extractYouTubeVideoId(text) {
+	if (!text) return null;
+	const match = text.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/|live\/))([a-zA-Z0-9_-]{11})/i);
+	return match ? match[1] : null;
+}
+/**
+* Extracts a YouTube channel handle (e.g. "@LockedOnRockets") from a URL or text string.
+*/
+function extractYouTubeChannel(text) {
+	if (!text) return null;
+	const match = text.match(/youtube\.com\/@([a-zA-Z0-9_.-]+)/i);
+	return match ? match[1] : null;
+}
+/**
+* Detects any YouTube video or channel embedded in an item's fields.
+*/
+function detectYouTube(item) {
+	const original = item.links?.original ?? "";
+	const directVid = extractYouTubeVideoId(original);
+	if (directVid) return {
+		videoId: directVid,
+		playlistId: null,
+		channelHandle: null,
+		embedUrl: `https://www.youtube-nocookie.com/embed/${directVid}`,
+		originalUrl: original
+	};
+	const candidates = [
+		item.links?.original ?? "",
+		item.summary ?? "",
+		item.x?.text ?? "",
+		item.x?.quoted?.text ?? "",
+		item.x?.quoted?.url ?? "",
+		item.body?.original ?? "",
+		item.body?.zh ?? ""
+	].filter(Boolean);
+	for (const text of candidates) {
+		const vid = extractYouTubeVideoId(text);
+		if (vid) return {
+			videoId: vid,
+			playlistId: null,
+			channelHandle: null,
+			embedUrl: `https://www.youtube-nocookie.com/embed/${vid}`,
+			originalUrl: `https://www.youtube.com/watch?v=${vid}`
+		};
+	}
+	for (const text of candidates) {
+		const handle = extractYouTubeChannel(text);
+		if (handle) {
+			const known = KNOWN_CHANNELS[handle.toLowerCase()];
+			const videoId = known?.defaultVideoId ?? null;
+			const playlistId = known?.playlistId ?? null;
+			let embedUrl;
+			if (videoId) embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
+			else if (playlistId) embedUrl = `https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}`;
+			else embedUrl = `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(handle)}`;
+			return {
+				videoId,
+				playlistId,
+				channelHandle: handle,
+				embedUrl,
+				originalUrl: `https://www.youtube.com/@${handle}`,
+				channelName: known?.name ?? `@${handle}`
+			};
+		}
+	}
+	return null;
+}
+//#endregion
+//#region app/features/feed/YouTubeVideoGrid.tsx
+function getRealVideoId(item) {
+	const fromOriginal = extractYouTubeVideoId(item.links?.original || item.url || item.links?.original || item.url || "");
+	if (fromOriginal && /^[a-zA-Z0-9_-]{11}$/.test(fromOriginal)) return fromOriginal;
+	const fromSummary = extractYouTubeVideoId(item.summary || "");
+	if (fromSummary && /^[a-zA-Z0-9_-]{11}$/.test(fromSummary)) return fromSummary;
+	const yt = detectYouTube(item);
+	if (yt?.videoId && /^[a-zA-Z0-9_-]{11}$/.test(yt.videoId)) return yt.videoId;
+	return null;
+}
+//#endregion
 //#region app/features/feed/FeedItem.tsx
 function cleanSportsText(text) {
 	if (!text) return "";
 	return text.replace(/\[?&#8230;\]?/g, "...").replace(/&#8217;/g, "'").replace(/&#8216;/g, "'").replace(/&#8220;/g, "\"").replace(/&#8221;/g, "\"").replace(/&#038;/g, "&").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&apos;/g, "'").replace(/&nbsp;/g, " ").trim();
 }
 var FeedItem = memo(function FeedItem({ item, group, filters, read = false, onOpen, showTags = false }) {
+	const ytVideoId = getRealVideoId(item);
+	const isVideo = item.category === "videos" || !!ytVideoId;
 	const isX = item.channel === "x" && !!item.x;
-	const isPodcast = item.category === "podcasts" || !!item.podcast || !!item.url && item.url.includes("/episodes/");
+	const isPodcast = !isVideo && (item.category === "podcasts" || !!item.podcast?.audioUrl || !!item.url && item.url.includes("/episodes/"));
+	const [modalVideo, setModalVideo] = useState(null);
 	const open = () => onOpen?.(item.id);
 	const showSources = !!group && (group.additionalSourceCount > 0 || group.developmentCount <= 1 && group.reportCount > 1);
 	const showDevelopments = !!group?.story && group.developmentCount > 1;
@@ -3242,7 +4109,7 @@ var FeedItem = memo(function FeedItem({ item, group, filters, read = false, onOp
 		return Array.from(new Set(rawTags.map((t) => t.trim()))).filter((t) => t && !IGNORED.has(t) && t !== item.source.name).slice(0, 4);
 	}, [item.tags, item.source.name]);
 	return /* @__PURE__ */ jsxs("article", {
-		className: "group/card relative min-w-0 rounded-2xl bg-surface p-4.5 border border-line shadow-xs hover:border-[#CE1141]/40 hover:shadow-md transition-all duration-200",
+		className: "group/card relative min-w-0 -mx-4 px-4 py-4 bg-surface border-0 border-b border-line-soft lg:mx-0 lg:rounded-2xl lg:p-4.5 lg:border lg:border-line lg:shadow-xs lg:hover:border-[#CE1141]/40 lg:hover:shadow-md transition-all duration-200",
 		"data-item-id": item.id,
 		children: [
 			/* @__PURE__ */ jsxs("header", {
@@ -3299,6 +4166,58 @@ var FeedItem = memo(function FeedItem({ item, group, filters, read = false, onOp
 				className: "mt-2 line-clamp-2 text-[13.5px] leading-[1.65] text-ink-3 lg:mt-2.5 lg:line-clamp-3 lg:text-[14px] lg:leading-[1.7]",
 				children: cleanSummary
 			})] }),
+			!isX && (ytVideoId || item.video?.directUrl || item.url?.includes("basketball-video.com") || item.tags?.includes("全场录像")) && /* @__PURE__ */ jsxs("div", {
+				className: "relative z-10 mt-3 aspect-video max-w-lg cursor-pointer overflow-hidden rounded-xl border border-line-soft bg-black shadow-xs transition-all duration-200 hover:border-[#CE1141]/50 hover:shadow-md group/yt",
+				onClick: (e) => {
+					e.preventDefault();
+					e.stopPropagation();
+					if (item.links?.original?.includes("basketball-video.com") || item.url?.includes("basketball-video.com") || item.tags?.includes("全场录像") || item.title?.includes("全场录像")) {
+						const extUrl = item.links?.original || item.url;
+						if (extUrl) {
+							window.open(extUrl, "_blank", "noopener,noreferrer");
+							return;
+						}
+					}
+					const playUrl = item.video?.directUrl || item.video?.videoUrl || item.links?.original || item.url || (ytVideoId ? `https://www.youtube.com/watch?v=${ytVideoId}` : "");
+					const poster = item.video?.poster || (ytVideoId ? `https://i.ytimg.com/vi/${ytVideoId}/hqdefault.jpg` : null);
+					setModalVideo({
+						url: playUrl,
+						poster: poster ?? void 0
+					});
+				},
+				children: [
+					/* @__PURE__ */ jsx("img", {
+						src: item.video?.poster || (ytVideoId ? `https://i.ytimg.com/vi/${ytVideoId}/hqdefault.jpg` : "/splash.png"),
+						onError: (e) => {
+							e.currentTarget.src = "/splash.png";
+						},
+						alt: cleanTitle,
+						loading: "lazy",
+						className: "size-full object-cover transition-transform duration-300 group-hover/yt:scale-105"
+					}),
+					/* @__PURE__ */ jsx("span", {
+						className: "absolute inset-0 grid place-items-center bg-black/25 transition-colors group-hover/yt:bg-black/35",
+						children: /* @__PURE__ */ jsx("span", {
+							className: "grid size-12 place-items-center rounded-2xl bg-red-600/95 text-white shadow-lg transition-transform duration-200 group-hover/yt:scale-110",
+							children: /* @__PURE__ */ jsx("svg", {
+								width: "22",
+								height: "22",
+								viewBox: "0 0 24 24",
+								fill: "currentColor",
+								className: "ml-0.5",
+								children: /* @__PURE__ */ jsx("path", { d: "M8 5v14l11-7z" })
+							})
+						})
+					}),
+					item.links?.original?.includes("basketball-video.com") || item.url?.includes("basketball-video.com") || item.tags?.includes("全场录像") || item.title?.includes("全场录像") ? /* @__PURE__ */ jsx("span", {
+						className: "absolute bottom-2 right-2 flex items-center gap-1.5 rounded-md bg-blue-600/95 px-2 py-0.5 font-sans text-[11px] font-bold text-white shadow-sm backdrop-blur-xs",
+						children: /* @__PURE__ */ jsx("span", { children: "🎬 全场录像直达 ↗" })
+					}) : !item.video?.directUrl ? /* @__PURE__ */ jsx("span", {
+						className: "absolute bottom-2 right-2 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-white backdrop-blur-xs",
+						children: "YouTube 视频"
+					}) : null
+				]
+			}),
 			isX && item.x.media.length > 0 && /* @__PURE__ */ jsx(MediaThumbs, {
 				media: item.x.media,
 				className: "mt-3"
@@ -3327,6 +4246,12 @@ var FeedItem = memo(function FeedItem({ item, group, filters, read = false, onOp
 					filters,
 					parentId: item.id
 				})]
+			}),
+			/* @__PURE__ */ jsx(VideoModal, {
+				open: !!modalVideo,
+				videoUrl: modalVideo?.url ?? null,
+				poster: modalVideo?.poster,
+				onClose: () => setModalVideo(null)
 			})
 		]
 	});
@@ -3530,7 +4455,7 @@ function DayHeader({ day, today, count, collapsed, onToggle }) {
 function TimelineSlot({ at, children, fresh = false, delay = 0, dataKey }) {
 	return /* @__PURE__ */ jsxs("li", {
 		"data-card-key": dataKey,
-		className: `group/slot flex flex-col py-1.5 lg:grid lg:grid-cols-[64px_22px_minmax(0,1fr)] lg:py-0 lg:pb-3 lg:last:pb-0 ${fresh ? "animate-fade-up" : ""}`,
+		className: `group/slot flex flex-col py-0 lg:grid lg:grid-cols-[64px_22px_minmax(0,1fr)] lg:py-0 lg:pb-3 lg:last:pb-0 ${fresh ? "animate-fade-up" : ""}`,
 		style: fresh ? { animationDelay: `${delay}ms` } : void 0,
 		children: [
 			/* @__PURE__ */ jsx("time", {
@@ -3613,7 +4538,7 @@ function DayList({ items, todayCount = null, showTags = true, animate = false })
 			today,
 			count: day === today ? todayCount : null
 		}), /* @__PURE__ */ jsx("ol", {
-			className: "lg:pt-1",
+			className: "space-y-1.5 bg-bg-sunk/60 lg:space-y-0 lg:bg-transparent lg:pt-1",
 			children: list.map((it) => /* @__PURE__ */ jsx(TimelineSlot, {
 				at: it.timelineAt,
 				fresh: animate,
@@ -3674,9 +4599,10 @@ function Pagination({ page, pageCount, href }) {
 //#region app/routes/all.tsx
 var all_exports = /* @__PURE__ */ __exportAll({
 	SearchBusy: () => SearchBusy,
+	clientLoader: () => clientLoader$3,
 	default: () => all_default,
 	headers: () => headers$28,
-	loader: () => loader$36,
+	loader: () => loader$38,
 	meta: () => meta$41
 });
 var BEAT_REPORTERS = [
@@ -3745,7 +4671,7 @@ var BEAT_REPORTERS = [
 		label: "ClutchFans"
 	}
 ];
-async function loader$36({ request }) {
+async function loader$38({ request }) {
 	const url = new URL(request.url);
 	const channelParam = url.searchParams.get("channel") ?? "all";
 	const categoryParam = url.searchParams.get("category");
@@ -3768,10 +4694,13 @@ async function loader$36({ request }) {
 			page: page > 1 ? page : null
 		})}`, {
 			signal: request.signal,
-			busyRedirect: "/all/search-busy"
+			busyRedirect: q ? "/all/search-busy" : void 0
 		}),
 		currentReporter: reporter
 	};
+}
+async function clientLoader$3({ request, serverLoader }) {
+	return withClientCache(request.url, serverLoader);
 }
 function meta$41({ loaderData }) {
 	const f = loaderData?.data.filters;
@@ -3792,7 +4721,7 @@ function meta$41({ loaderData }) {
 	});
 }
 function headers$28() {
-	return { "Cache-Control": "public, max-age=0, s-maxage=15, stale-while-revalidate=10" };
+	return { "Cache-Control": "public, max-age=60, s-maxage=180, stale-while-revalidate=600" };
 }
 function pageHref$2(params, page) {
 	const sp = new URLSearchParams(params);
@@ -3809,6 +4738,12 @@ var all_default = UNSAFE_withComponentProps(function AllPage() {
 	const [params] = useSearchParams();
 	const navigation = useNavigation();
 	const f = data.filters;
+	const { user, loaded: userLoaded } = useCurrentUser();
+	const [authOpen, setAuthOpen] = useState(false);
+	const [authMode, setAuthMode] = useState("login");
+	const isBeatGate = f.category === "beat_tweets" && (!userLoaded || !user);
+	const isReporterLocked = isBeatGate && !!currentReporter;
+	const visibleItems = isBeatGate && !isReporterLocked ? data.items.slice(0, 3) : data.items;
 	const busy = navigation.state === "loading" && navigation.location?.pathname === "/all";
 	const keep = {
 		channel: f.channel === "all" ? null : f.channel,
@@ -3892,7 +4827,7 @@ var all_default = UNSAFE_withComponentProps(function AllPage() {
 				]
 			}),
 			/* @__PURE__ */ jsxs("div", {
-				className: "lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-2.5 bg-surface/95 backdrop-blur-md border-b border-line-soft shadow-xs transition-colors",
+				className: "lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-0 bg-bg/95 backdrop-blur-md border-b border-line-soft transition-colors",
 				children: [
 					/* @__PURE__ */ jsxs("div", {
 						className: "flex items-center justify-between h-8",
@@ -3991,20 +4926,104 @@ var all_default = UNSAFE_withComponentProps(function AllPage() {
 						}) : void 0,
 						children: f.q ? "换个说法，或者去掉筛选再试。" : "这个筛选下暂时没有内容。"
 					})
-				}) : /* @__PURE__ */ jsx(DayList, {
-					items: data.items,
+				}) : isReporterLocked ? /* @__PURE__ */ jsxs("div", {
+					className: "relative",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "blur-sm select-none pointer-events-none opacity-65",
+						children: /* @__PURE__ */ jsx(DayList, {
+							items: data.items.slice(0, 5),
+							todayCount: f.q ? null : data.todayCount,
+							showTags: true
+						})
+					}), /* @__PURE__ */ jsx("div", {
+						className: "absolute inset-x-0 top-12 flex justify-center px-4 z-10",
+						children: /* @__PURE__ */ jsxs("div", {
+							className: "w-full max-w-md rounded-2xl border border-line bg-surface/95 backdrop-blur-md p-5 text-center shadow-lg",
+							children: [
+								/* @__PURE__ */ jsx("div", {
+									className: "text-[15.5px] font-black text-ink",
+									children: "解锁全部火箭队随队记者实时动态"
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "mt-1 text-[12.5px] text-ink-3",
+									children: "登录或注册账号即可免费查看全部队记一手速递"
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "mt-4 grid grid-cols-2 gap-2.5",
+									children: [/* @__PURE__ */ jsx("button", {
+										type: "button",
+										onClick: () => {
+											setAuthMode("login");
+											setAuthOpen(true);
+										},
+										className: "h-10 rounded-xl bg-ink text-surface text-[13.5px] font-bold hover:opacity-90 active:scale-[0.98] transition-all",
+										children: "立即登录"
+									}), /* @__PURE__ */ jsx("button", {
+										type: "button",
+										onClick: () => {
+											setAuthMode("register");
+											setAuthOpen(true);
+										},
+										className: "h-10 rounded-xl border border-line bg-bg-sunk text-ink text-[13.5px] font-bold hover:bg-bg-sunk/70 active:scale-[0.98] transition-all",
+										children: "注册新账号"
+									})]
+								})
+							]
+						})
+					})]
+				}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DayList, {
+					items: visibleItems,
 					todayCount: f.q ? null : data.todayCount,
 					showTags: true
-				})
+				}), isBeatGate && data.items.length > 3 && /* @__PURE__ */ jsxs("div", {
+					className: "relative -mt-10 pt-14 pb-6 px-4",
+					children: [/* @__PURE__ */ jsx("div", { className: "pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent to-bg" }), /* @__PURE__ */ jsxs("div", {
+						className: "relative mx-auto max-w-md rounded-2xl border border-line bg-surface p-5 text-center shadow-sm",
+						children: [
+							/* @__PURE__ */ jsx("div", {
+								className: "text-[15.5px] font-black text-ink",
+								children: "解锁全部火箭队随队记者实时动态"
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "mt-1 text-[12.5px] text-ink-3",
+								children: "登录或注册账号即可免费查看全部队记一手速递"
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "mt-4 grid grid-cols-2 gap-2.5",
+								children: [/* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => {
+										setAuthMode("login");
+										setAuthOpen(true);
+									},
+									className: "h-10 rounded-xl bg-ink text-surface text-[13.5px] font-bold hover:opacity-90 active:scale-[0.98] transition-all",
+									children: "立即登录"
+								}), /* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => {
+										setAuthMode("register");
+										setAuthOpen(true);
+									},
+									className: "h-10 rounded-xl border border-line bg-bg-sunk text-ink text-[13.5px] font-bold hover:bg-bg-sunk/70 active:scale-[0.98] transition-all",
+									children: "注册新账号"
+								})]
+							})
+						]
+					})]
+				})] })
 			}),
-			/* @__PURE__ */ jsx(Pagination, {
+			!isBeatGate && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Pagination, {
 				page: data.page,
 				pageCount: data.pageCount,
 				href: (p) => pageHref$2(params, p)
-			}),
-			data.page >= 50 && /* @__PURE__ */ jsx("p", {
+			}), data.page >= 50 && /* @__PURE__ */ jsx("p", {
 				className: "mt-4 text-center text-[12px] text-ink-4",
 				children: "最多提供 50 页，更早的内容请使用搜索或主题页。"
+			})] }),
+			/* @__PURE__ */ jsx(AuthModal, {
+				open: authOpen,
+				onClose: () => setAuthOpen(false),
+				initialMode: authMode
 			})
 		]
 	});
@@ -4043,9 +5062,10 @@ function SearchBusy() {
 //#endregion
 //#region app/routes/podcasts.tsx
 var podcasts_exports = /* @__PURE__ */ __exportAll({
+	clientLoader: () => clientLoader$2,
 	default: () => podcasts_default,
 	headers: () => headers$27,
-	loader: () => loader$35,
+	loader: () => loader$37,
 	meta: () => meta$40
 });
 var PODCAST_SHOWS = [
@@ -4080,7 +5100,7 @@ var PODCAST_SHOWS = [
 		source: "rss-podcast-sportstalk790%"
 	}
 ];
-async function loader$35({ request }) {
+async function loader$37({ request }) {
 	const url = new URL(request.url);
 	const q = url.searchParams.get("q")?.trim().slice(0, 200) || null;
 	const show = url.searchParams.get("show")?.trim() || null;
@@ -4107,6 +5127,9 @@ async function loader$35({ request }) {
 		currentShow: show ?? "all"
 	};
 }
+async function clientLoader$2({ request, serverLoader }) {
+	return withClientCache(request.url, serverLoader);
+}
 function meta$40() {
 	return pageMeta({
 		title: "火箭播客专区 · 每日电台与赛后复盘",
@@ -4115,7 +5138,7 @@ function meta$40() {
 	});
 }
 function headers$27() {
-	return { "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120" };
+	return { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" };
 }
 function pageHref$1(params, page) {
 	const sp = new URLSearchParams(params);
@@ -4147,11 +5170,11 @@ var podcasts_default = UNSAFE_withComponentProps(function PodcastsPage() {
 		className: "pb-10",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "py-4 lg:py-6 border-b border-line-soft",
+				className: "hidden lg:block py-6 border-b border-line-soft",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex flex-wrap items-center justify-between gap-3",
 					children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h1", {
-						className: "text-[22px] font-black text-ink lg:text-3xl lg:tracking-tight",
+						className: "text-3xl font-black text-ink tracking-tight",
 						children: "休斯敦火箭播客"
 					}), /* @__PURE__ */ jsx("p", {
 						className: "mt-1 text-[13.5px] text-ink-3",
@@ -4168,7 +5191,7 @@ var podcasts_default = UNSAFE_withComponentProps(function PodcastsPage() {
 						]
 					})]
 				}), /* @__PURE__ */ jsx("div", {
-					className: "mt-5 hidden lg:flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none",
+					className: "mt-5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none",
 					children: PODCAST_SHOWS.map((s) => {
 						const active = currentShow === s.key;
 						return /* @__PURE__ */ jsx(Link, {
@@ -4179,17 +5202,33 @@ var podcasts_default = UNSAFE_withComponentProps(function PodcastsPage() {
 					})
 				})]
 			}),
-			/* @__PURE__ */ jsx("div", {
-				className: "lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-2.5 bg-surface/95 backdrop-blur-md border-b border-line-soft shadow-xs transition-colors",
-				children: /* @__PURE__ */ jsx(UnderlineTabs, {
-					items: podcastTabItems,
-					active: currentShow,
-					layoutId: "podcasts-mobile",
-					className: "w-full"
-				})
+			/* @__PURE__ */ jsxs("div", {
+				className: "lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-0 bg-bg/95 backdrop-blur-md border-b border-line-soft transition-colors",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center justify-between h-8",
+					children: [/* @__PURE__ */ jsx("span", {
+						className: "font-black text-[18px] tracking-tight text-ink",
+						children: "播客"
+					}), /* @__PURE__ */ jsxs("span", {
+						className: "text-[11.5px] font-medium text-ink-4",
+						children: [
+							"每日原声电台 · ",
+							data.total,
+							" 期"
+						]
+					})]
+				}), /* @__PURE__ */ jsx("div", {
+					className: "mt-1.5",
+					children: /* @__PURE__ */ jsx(UnderlineTabs, {
+						items: podcastTabItems,
+						active: currentShow,
+						layoutId: "podcasts-mobile",
+						className: "w-full"
+					})
+				})]
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: `mt-6 transition-opacity duration-200 ${busy ? "opacity-50" : ""}`,
+				className: `mt-1 lg:mt-6 transition-opacity duration-200 ${busy ? "opacity-50" : ""}`,
 				children: data.items.length === 0 ? /* @__PURE__ */ jsx("div", {
 					className: "card mt-4 p-8 text-center",
 					children: /* @__PURE__ */ jsx(EmptyState, {
@@ -4212,33 +5251,114 @@ var podcasts_default = UNSAFE_withComponentProps(function PodcastsPage() {
 //#endregion
 //#region app/routes/videos.tsx
 var videos_exports = /* @__PURE__ */ __exportAll({
+	clientLoader: () => clientLoader$1,
 	default: () => videos_default,
 	headers: () => headers$26,
-	loader: () => loader$34,
+	loader: () => loader$36,
 	meta: () => meta$39
 });
-async function loader$34({ request }) {
+async function loader$36({ request }) {
 	const url = new URL(request.url);
-	const q = url.searchParams.get("q")?.trim().slice(0, 200) || null;
+	const rawQ = url.searchParams.get("q")?.trim().slice(0, 200) || null;
+	const tab = url.searchParams.get("tab") === "draft" ? "draft" : "interviews";
 	const page = Math.min(Math.max(Number.parseInt(url.searchParams.get("page") ?? "1", 10) || 1, 1), 50);
-	return { data: await loadOr404(`/api/site/pool${queryString({
-		category: "videos",
-		q,
-		page: page > 1 ? page : null
-	})}`, {
-		signal: request.signal,
-		busyRedirect: q ? "/all/search-busy" : void 0
-	}) };
+	const q = rawQ;
+	const [rawPoolData, page2Data, page3Data] = await Promise.all([
+		loadOr404(`/api/site/pool${queryString({
+			category: "videos",
+			q,
+			page: q && page > 1 ? page : null
+		})}`, {
+			signal: request.signal,
+			busyRedirect: q ? "/all/search-busy" : void 0
+		}),
+		!q ? loadOr404(`/api/site/pool${queryString({
+			category: "videos",
+			page: 2
+		})}`, { signal: request.signal }).catch(() => null) : Promise.resolve(null),
+		!q ? loadOr404(`/api/site/pool${queryString({
+			category: "videos",
+			page: 3
+		})}`, { signal: request.signal }).catch(() => null) : Promise.resolve(null)
+	]);
+	let poolData = rawPoolData;
+	if (poolData && Array.isArray(poolData.items)) {
+		const combined = [
+			...poolData.items,
+			...page2Data && Array.isArray(page2Data.items) ? page2Data.items : [],
+			...page3Data && Array.isArray(page3Data.items) ? page3Data.items : []
+		];
+		const isHighlight = (title, tags) => {
+			return /full game highlights|extended.*highlights|10-minute|game highlights|condensed|全场集锦|全场高清集锦|全场长集锦|全场高光|比赛集锦|进球集锦|单场集锦|个人集锦|扣篮集锦|封盖集锦|投篮训练|(\b\d+\s*(?:分|points|pts)\b|career-high|season-high)/i.test(title) || tags.some((t) => [
+				"全场集锦",
+				"比赛集锦",
+				"集锦",
+				"球员集锦",
+				"个人集锦",
+				"进球集锦"
+			].includes(t));
+		};
+		const isTeamInterview = (title, tags) => {
+			return /press conference|postgame|pregame|udoka|availability|rocket fuel|locked on|speaks|talks|reveals|breaks down|high praise|赛后发布会|新闻发布会|赛后采访|赛前采访|现场原声|球队采访|采访|更衣室|解析/i.test(title) || tags.some((t) => [
+				"球队采访",
+				"赛后采访",
+				"采访",
+				"发布会原声",
+				"将帅原声"
+			].includes(t));
+		};
+		const isDraftWatch = (item, tags) => {
+			return tags.includes("选秀观察") || String(item.sourceId || "").startsWith("yt-draft-");
+		};
+		const seenIds = /* @__PURE__ */ new Set();
+		const filteredItems = [];
+		const distinctDays = /* @__PURE__ */ new Set();
+		for (const item of combined) {
+			if (!item?.id || seenIds.has(item.id)) continue;
+			seenIds.add(item.id);
+			if (!item.video?.directUrl) continue;
+			const tags = Array.isArray(item.tags) ? item.tags : [];
+			const title = item.title || "";
+			const draftWatch = isDraftWatch(item, tags);
+			if (tab === "draft") {
+				if (!draftWatch) continue;
+			} else {
+				if (draftWatch) continue;
+				if (isHighlight(title, tags)) continue;
+				if (!isTeamInterview(title, tags)) continue;
+				const dayKey = (item.publishedAt || item.timelineAt || "").slice(0, 10);
+				if (!q && dayKey) {
+					if (!distinctDays.has(dayKey) && distinctDays.size >= 10) continue;
+					distinctDays.add(dayKey);
+				}
+			}
+			filteredItems.push(item);
+		}
+		poolData = {
+			...poolData,
+			items: filteredItems,
+			total: filteredItems.length,
+			page: q ? poolData.page : 1,
+			pageCount: q ? poolData.pageCount : 1
+		};
+	}
+	return {
+		data: poolData,
+		tab
+	};
+}
+async function clientLoader$1({ request, serverLoader }) {
+	return withClientCache(request.url, serverLoader);
 }
 function meta$39() {
 	return pageMeta({
-		title: "火箭视频专栏 · 比赛集锦与更衣室采访",
-		description: `${SITE.name} 火箭视频专栏：收录休斯敦火箭比赛精彩集锦、赛后采访原声、战术录像剪辑。`,
+		title: "火箭球队采访 · 近10场赛前赛后原声",
+		description: `${SITE.name} 火箭球队采访专栏：收录最近 10 场比赛的赛后新闻发布会、更衣室发言与随队采访原声。`,
 		path: "/videos"
 	});
 }
 function headers$26() {
-	return { "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120" };
+	return { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" };
 }
 function pageHref(params, page) {
 	const sp = new URLSearchParams(params);
@@ -4247,47 +5367,131 @@ function pageHref(params, page) {
 	const s = sp.toString();
 	return s ? `/videos?${s}` : "/videos";
 }
+function extractDraftRank(title) {
+	const m = title.match(/#(\d{1,2})\b/) || title.match(/第\s*(\d{1,2})\s*期/);
+	return m ? Number.parseInt(m[1], 10) : 99;
+}
+function extractDraftPos(title, summary) {
+	const text = `${title} ${summary || ""}`;
+	if (/\bPG\b|控卫|组织后卫/.test(text)) return "PG";
+	if (/\bSG\b|分卫|得分后卫/.test(text)) return "SG";
+	if (/\bSF\b|小前锋/.test(text)) return "SF";
+	if (/\bPF\b|大前锋/.test(text)) return "PF";
+	if (/\bC\b|中锋/.test(text)) return "C";
+	return null;
+}
 var videos_default = UNSAFE_withComponentProps(function VideosPage() {
-	const { data } = useLoaderData();
+	const { data, tab } = useLoaderData();
 	const [params] = useSearchParams();
 	const navigation = useNavigation();
 	const busy = navigation.state === "loading" && navigation.location?.pathname === "/videos";
+	const [pos, setPos] = useState("all");
+	const displayItems = useMemo(() => {
+		if (tab !== "draft") return data.items;
+		return [...data.items.filter((item) => {
+			const itemPos = extractDraftPos(item.title || "", item.summary || item.excerpt || "");
+			if (pos !== "all" && itemPos !== pos) return false;
+			return true;
+		})].sort((a, b) => extractDraftRank(a.title || "") - extractDraftRank(b.title || ""));
+	}, [
+		data.items,
+		tab,
+		pos
+	]);
 	return /* @__PURE__ */ jsxs("div", {
 		className: "pb-10",
 		children: [
-			/* @__PURE__ */ jsx("div", {
-				className: "py-4 lg:py-6 border-b border-line-soft",
-				children: /* @__PURE__ */ jsxs("div", {
+			/* @__PURE__ */ jsxs("div", {
+				className: "hidden lg:block pt-6 pb-0 border-b border-line-soft",
+				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex flex-wrap items-center justify-between gap-3",
 					children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h1", {
-						className: "text-[22px] font-black text-ink lg:text-3xl lg:tracking-tight",
-						children: "休斯敦火箭精选视频"
+						className: "text-3xl font-black text-ink tracking-tight",
+						children: tab === "draft" ? "2027 选秀观察" : "休斯敦火箭球队采访"
 					}), /* @__PURE__ */ jsx("p", {
 						className: "mt-1 text-[13.5px] text-ink-3",
-						children: "比赛高清集锦、赛后将帅新闻发布会原声录像与战术复盘切片"
-					})] }), /* @__PURE__ */ jsxs("div", {
+						children: tab === "draft" ? "2027 NBA 选秀前 20 热门新秀 YouTube 球探与实战集锦观察" : "滚动收录最近 10 场比赛的赛后发布会、更衣室原声与随队采访"
+					})] }), /* @__PURE__ */ jsx("div", {
 						className: "text-[13px] text-ink-4",
-						children: [
+						children: /* @__PURE__ */ jsxs("span", { children: [
 							"共收录 ",
 							/* @__PURE__ */ jsx("span", {
 								className: "font-bold text-accent num",
 								children: data.total
 							}),
 							" 条视频"
-						]
+						] })
 					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "mt-4 flex items-center gap-6",
+					children: [/* @__PURE__ */ jsxs(Link, {
+						to: "/videos",
+						prefetch: "intent",
+						className: `relative pb-2.5 text-[14px] transition-colors ${tab === "interviews" ? "font-bold text-ink" : "font-medium text-ink-3 hover:text-ink"}`,
+						children: ["球队采访", tab === "interviews" && /* @__PURE__ */ jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-accent" })]
+					}), /* @__PURE__ */ jsxs(Link, {
+						to: "/videos?tab=draft",
+						prefetch: "intent",
+						className: `relative pb-2.5 text-[14px] transition-colors ${tab === "draft" ? "font-bold text-ink" : "font-medium text-ink-3 hover:text-ink"}`,
+						children: ["选秀观察", tab === "draft" && /* @__PURE__ */ jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-accent" })]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-0 bg-bg/95 backdrop-blur-md border-b border-line-soft",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center justify-between h-8",
+					children: [/* @__PURE__ */ jsx("span", {
+						className: "font-black text-[18px] tracking-tight text-ink",
+						children: "视频"
+					}), /* @__PURE__ */ jsx("span", {
+						className: "text-[12px] text-ink-4",
+						children: tab === "draft" ? "2027 选秀前 20" : "近 10 场球队采访"
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "mt-2 flex items-center gap-5",
+					children: [/* @__PURE__ */ jsxs(Link, {
+						to: "/videos",
+						prefetch: "intent",
+						className: `relative pb-2 text-[14px] transition-colors ${tab === "interviews" ? "font-bold text-ink" : "font-medium text-ink-3"}`,
+						children: ["球队采访", tab === "interviews" && /* @__PURE__ */ jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-accent" })]
+					}), /* @__PURE__ */ jsxs(Link, {
+						to: "/videos?tab=draft",
+						prefetch: "intent",
+						className: `relative pb-2 text-[14px] transition-colors ${tab === "draft" ? "font-bold text-ink" : "font-medium text-ink-3"}`,
+						children: ["选秀观察", tab === "draft" && /* @__PURE__ */ jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-accent" })]
+					})]
+				})]
+			}),
+			tab === "draft" && /* @__PURE__ */ jsx("div", {
+				className: "mt-3 lg:mt-4 pb-3 border-b border-line-soft",
+				children: /* @__PURE__ */ jsx("div", {
+					className: "flex flex-wrap items-center gap-1.5",
+					children: [
+						["all", "全部"],
+						["PG", "控卫"],
+						["SG", "分卫"],
+						["SF", "小前锋"],
+						["PF", "大前锋"],
+						["C", "中锋"]
+					].map(([key, label]) => /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setPos(key),
+						className: `px-2.5 py-1 rounded-full text-[12px] whitespace-nowrap border transition-colors ${pos === key ? "bg-ink text-bg border-ink font-medium" : "bg-bg text-ink-3 border-line-soft hover:text-ink"}`,
+						children: label
+					}, key))
 				})
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: `mt-6 transition-opacity duration-200 ${busy ? "opacity-50" : ""}`,
-				children: data.items.length === 0 ? /* @__PURE__ */ jsx("div", {
+				className: `mt-1 lg:mt-6 transition-opacity duration-200 ${busy ? "opacity-50" : ""}`,
+				children: displayItems.length === 0 ? /* @__PURE__ */ jsx("div", {
 					className: "card mt-4 p-8 text-center",
 					children: /* @__PURE__ */ jsx(EmptyState, {
-						title: "暂时没有视频",
-						children: "正在同步最新精彩视频，请稍后再试。"
+						title: tab === "draft" ? "暂时没有符合条件的选秀观察视频" : "暂时没有球队采访视频",
+						children: tab === "draft" ? "试试切换其他顺位或位置筛选条件。" : "正在同步最近 10 场比赛的球队采访原声，请稍后再试。"
 					})
 				}) : /* @__PURE__ */ jsx(DayList, {
-					items: data.items,
+					items: displayItems,
 					showTags: true
 				})
 			}),
@@ -4341,18 +5545,51 @@ async function triggerRocketsSync() {
 	} catch {}
 	return { success: false };
 }
+/** 从后端 API 拉取 Tankathon 2027 选秀顺位与模拟新秀 */
+async function fetchDraftSim() {
+	try {
+		const res = await fetch("/api/site/rockets/draft-sim?v=2027-321");
+		if (res.ok) return await res.json();
+	} catch {}
+	return null;
+}
+/** 从后端 API 拉取 Tankathon 单个新秀详情数据 */
+async function fetchProspectDetail(slug) {
+	try {
+		const res = await fetch(`/api/site/rockets/draft-player/${encodeURIComponent(slug)}`);
+		if (res.ok) return await res.json();
+	} catch {}
+	return null;
+}
 //#endregion
 //#region app/features/schedule/RocketsHeroBanner.tsx
 function RocketsHeroBanner({ standings, totalGames, totalPlayers }) {
 	const rankDisplay = Boolean(standings && !standings.isOffseason && standings.season === "2026-27" && typeof standings.rocketsRank === "number" && standings.rocketsRank > 0) ? `西部第 ${standings?.rocketsRank}` : "#";
-	return /* @__PURE__ */ jsx("div", {
-		className: "bg-white dark:bg-[#121418] border border-slate-200 dark:border-white/10 rounded-2xl p-4 sm:p-5 shadow-xs transition-colors",
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+		className: "lg:hidden -mx-4 flex items-center gap-2.5 border-b border-line-soft bg-surface px-4 py-2.5",
+		children: [/* @__PURE__ */ jsx("img", {
+			src: "/logos/nba/hou.png",
+			alt: "休斯敦火箭",
+			className: "size-8 object-contain shrink-0",
+			loading: "eager"
+		}), /* @__PURE__ */ jsxs("div", {
+			className: "min-w-0",
+			children: [/* @__PURE__ */ jsx("div", {
+				className: "text-[14.5px] font-extrabold text-ink truncate",
+				children: "休斯敦火箭"
+			}), /* @__PURE__ */ jsx("div", {
+				className: "text-[11px] text-ink-4",
+				children: "2026-27 常规赛"
+			})]
+		})]
+	}), /* @__PURE__ */ jsx("div", {
+		className: "hidden lg:block bg-white dark:bg-[#121418] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs transition-colors",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "flex flex-col md:flex-row md:items-center justify-between gap-4",
 			children: [/* @__PURE__ */ jsxs("div", {
 				className: "flex items-center gap-3.5",
 				children: [/* @__PURE__ */ jsx("img", {
-					src: "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+					src: "/logos/nba/hou.png",
 					alt: "休斯敦火箭",
 					className: "w-12 h-12 object-contain flex-shrink-0 drop-shadow-xs",
 					loading: "eager"
@@ -4395,7 +5632,7 @@ function RocketsHeroBanner({ standings, totalGames, totalPlayers }) {
 				})
 			})]
 		})
-	});
+	})] });
 }
 //#endregion
 //#region app/features/schedule/RocketsScheduleRail.tsx
@@ -4462,385 +5699,499 @@ function RocketsScheduleRail({ games, onSelectGame, selectedGameId }) {
 		const parts = mStr.split("-");
 		return `${Number(parts[1])}月`;
 	};
-	return /* @__PURE__ */ jsxs("section", { children: [/* @__PURE__ */ jsxs("div", {
-		className: "flex flex-col gap-2.5 mb-3 px-0.5",
-		children: [/* @__PURE__ */ jsxs("div", {
-			className: "flex flex-wrap items-center justify-between gap-2.5",
+	return /* @__PURE__ */ jsxs("section", { children: [
+		/* @__PURE__ */ jsxs("div", {
+			className: "flex flex-col gap-2.5 mb-3 px-0.5",
 			children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex items-center gap-2",
-				children: [
-					/* @__PURE__ */ jsx("span", { className: "w-1.5 h-4 bg-[#CE1141] rounded-full inline-block" }),
-					/* @__PURE__ */ jsx("h2", {
-						className: "text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight",
-						children: "2026-27 全季赛程与战报"
-					}),
-					/* @__PURE__ */ jsxs("span", {
-						className: "text-xs text-slate-500 dark:text-zinc-400 font-mono",
-						children: [
-							"(",
-							games.length,
-							" 场)"
-						]
-					})
-				]
-			}), /* @__PURE__ */ jsx("div", {
-				className: "flex items-center gap-2",
-				children: /* @__PURE__ */ jsxs("div", {
-					className: "hidden sm:flex items-center gap-1 flex-shrink-0",
-					children: [/* @__PURE__ */ jsx("button", {
+				className: "hidden sm:flex items-center justify-end gap-1",
+				children: [/* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: () => handleScroll("left"),
+					className: "w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors",
+					title: "向左滚动",
+					children: "‹"
+				}), /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: () => handleScroll("right"),
+					className: "w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors",
+					title: "向右滚动",
+					children: "›"
+				})]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-1.5 overflow-x-auto pb-2.5 lg:pb-1 scrollbar-none -mx-4 px-4 lg:mx-0 lg:px-0 border-b border-line-soft lg:border-b-0",
+				children: [/* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: () => setSelectedMonth("ALL"),
+					className: `shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition-all ${selectedMonth === "ALL" ? "bg-[#CE1141] text-white shadow-xs font-bold" : "bg-surface border border-line-soft text-ink-3 hover:text-ink hover:border-line-strong"}`,
+					children: "全部"
+				}), months.map((m) => {
+					return /* @__PURE__ */ jsx("button", {
 						type: "button",
-						onClick: () => handleScroll("left"),
-						className: "w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors",
-						title: "向左滚动",
-						children: "‹"
-					}), /* @__PURE__ */ jsx("button", {
-						type: "button",
-						onClick: () => handleScroll("right"),
-						className: "w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 flex items-center justify-center text-xs transition-colors",
-						title: "向右滚动",
-						children: "›"
+						onClick: () => setSelectedMonth(m),
+						className: `shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition-all ${selectedMonth === m ? "bg-[#CE1141] text-white shadow-xs font-bold" : "bg-surface border border-line-soft text-ink-3 hover:text-ink hover:border-line-strong"}`,
+						children: getMonthLabel(m)
+					}, m);
+				})]
+			})]
+		}),
+		/* @__PURE__ */ jsx("div", {
+			ref: scrollRef,
+			className: "hidden lg:flex items-stretch gap-3 overflow-x-auto pb-2 scroll-smooth select-none focus:outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+			children: filteredGames.map((g) => {
+				const isFinal = g.status === "final";
+				const isLive = g.status === "live";
+				const isWin = g.result?.outcome === "W";
+				const isSelected = selectedGameId === g.id;
+				const awayTeam = g.isHome ? {
+					name: g.opponent.name,
+					abbr: g.opponent.abbr,
+					score: g.result?.opponentScore
+				} : {
+					name: "休斯敦火箭",
+					abbr: "HOU",
+					score: g.result?.rocketsScore
+				};
+				const homeTeam = g.isHome ? {
+					name: "休斯敦火箭",
+					abbr: "HOU",
+					score: g.result?.rocketsScore
+				} : {
+					name: g.opponent.name,
+					abbr: g.opponent.abbr,
+					score: g.result?.opponentScore
+				};
+				const isAwayRockets = awayTeam.abbr === "HOU";
+				const isHomeRockets = homeTeam.abbr === "HOU";
+				const isNextGame = nextGame?.id === g.id;
+				return /* @__PURE__ */ jsxs("div", {
+					id: `schedule-game-${g.id}`,
+					onClick: () => (isFinal || isLive) && onSelectGame(g.id),
+					className: `flex-shrink-0 w-60 sm:w-64 rounded-xl p-3.5 border transition-all text-xs flex flex-col justify-between ${isLive ? "cursor-pointer ring-2 ring-[#CE1141] border-[#CE1141] bg-red-50/30 dark:bg-[#1f1013] shadow-md hover:shadow-lg" : isNextGame ? "ring-2 ring-[#CE1141] border-[#CE1141] bg-white dark:bg-[#14161b] shadow-sm" : isFinal ? "cursor-pointer hover:border-[#CE1141]/50 bg-white dark:bg-[#14161b] shadow-xs hover:shadow-md border-slate-200 dark:border-white/10" : "cursor-default bg-slate-50/60 dark:bg-[#111317] border-slate-200 dark:border-white/10"} ${isSelected ? "border-[#CE1141] ring-2 ring-[#CE1141]" : ""}`,
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between text-[11px] pb-2 mb-2 border-b border-slate-100 dark:border-white/5",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "flex items-center gap-1.5 min-w-0",
+								children: /* @__PURE__ */ jsxs("span", {
+									className: "font-mono text-slate-600 dark:text-zinc-400 font-medium",
+									children: [
+										g.date.slice(5),
+										" ",
+										g.time
+									]
+								})
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex items-center gap-1.5",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-[10px] text-slate-400 dark:text-zinc-500",
+									children: g.stage === "preseason" ? "季前赛" : "常规赛"
+								}), isFinal ? /* @__PURE__ */ jsx("span", {
+									className: `text-[10px] px-1.5 py-0.2 rounded font-bold uppercase ${isWin ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400" : "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400"}`,
+									children: isWin ? "胜" : "负"
+								}) : isLive ? /* @__PURE__ */ jsxs("span", {
+									className: "text-[10px] px-1.5 py-0.2 rounded font-bold bg-[#CE1141] text-white flex items-center gap-1 shadow-xs animate-pulse",
+									children: [/* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white inline-block" }), g.progress || "进行中"]
+								}) : /* @__PURE__ */ jsx("span", {
+									className: "text-[10px] text-slate-500 dark:text-zinc-500 bg-slate-100 dark:bg-white/5 px-1.5 py-0.2 rounded font-medium",
+									children: "待开赛"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "space-y-2.5 py-1 font-sans",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center justify-between",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "flex items-center gap-2.5 min-w-0",
+									children: [
+										/* @__PURE__ */ jsx("img", {
+											src: `/logos/nba/${awayTeam.abbr.toLowerCase()}.png`,
+											alt: awayTeam.name,
+											className: "w-5 h-5 object-contain flex-shrink-0",
+											loading: "lazy"
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: `text-xs truncate ${isAwayRockets ? "font-bold text-[#CE1141] dark:text-[#ff4d6d]" : "font-medium text-slate-800 dark:text-zinc-200"}`,
+											children: awayTeam.name
+										}),
+										isAwayRockets && /* @__PURE__ */ jsx("span", {
+											className: "text-[9px] px-1 rounded bg-[#CE1141]/10 text-[#CE1141] font-bold",
+											children: "客"
+										})
+									]
+								}), /* @__PURE__ */ jsx("span", {
+									className: `font-mono text-sm ${(isFinal || isLive) && awayTeam.score !== void 0 ? isLive ? "font-black text-[#CE1141] dark:text-[#ff4d6d]" : awayTeam.score > (homeTeam.score ?? 0) ? "font-black text-slate-900 dark:text-white" : "text-slate-400 dark:text-zinc-500" : "text-slate-400 dark:text-zinc-600"}`,
+									children: isFinal || isLive ? awayTeam.score : "--"
+								})]
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex items-center justify-between",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "flex items-center gap-2.5 min-w-0",
+									children: [
+										/* @__PURE__ */ jsx("img", {
+											src: `/logos/nba/${homeTeam.abbr.toLowerCase()}.png`,
+											alt: homeTeam.name,
+											className: "w-5 h-5 object-contain flex-shrink-0",
+											loading: "lazy"
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: `text-xs truncate ${isHomeRockets ? "font-bold text-[#CE1141] dark:text-[#ff4d6d]" : "font-medium text-slate-800 dark:text-zinc-200"}`,
+											children: homeTeam.name
+										}),
+										isHomeRockets && /* @__PURE__ */ jsx("span", {
+											className: "text-[9px] px-1 rounded bg-[#CE1141]/10 text-[#CE1141] font-bold",
+											children: "主"
+										})
+									]
+								}), /* @__PURE__ */ jsx("span", {
+									className: `font-mono text-sm ${(isFinal || isLive) && homeTeam.score !== void 0 ? isLive ? "font-black text-[#CE1141] dark:text-[#ff4d6d]" : homeTeam.score > (awayTeam.score ?? 0) ? "font-black text-slate-900 dark:text-white" : "text-slate-400 dark:text-zinc-500" : "text-slate-400 dark:text-zinc-600"}`,
+									children: isFinal || isLive ? homeTeam.score : "--"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "pt-2 mt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-[11px]",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-slate-400 dark:text-zinc-500 truncate max-w-[130px]",
+								children: g.arena.split("·")[0] || g.arena
+							}), isFinal ? /* @__PURE__ */ jsx("span", {
+								className: "text-[#CE1141] font-semibold hover:underline",
+								children: "查看战报 ›"
+							}) : isLive ? /* @__PURE__ */ jsx("span", {
+								className: "text-[#CE1141] font-bold flex items-center gap-1 hover:underline",
+								children: "实时技术统计 ›"
+							}) : /* @__PURE__ */ jsx("span", {
+								className: "text-slate-400 dark:text-zinc-600 text-[10px]",
+								children: g.isHome ? "主场迎战" : "客场出战"
+							})]
+						})
+					]
+				}, g.id);
+			})
+		}),
+		/* @__PURE__ */ jsxs("div", {
+			className: "lg:hidden -mx-4",
+			children: [nextGame && /* @__PURE__ */ jsxs("div", {
+				className: "border-b border-line-soft bg-surface px-4 py-3.5",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "mb-2.5 flex items-center justify-between text-[11px] text-ink-3",
+					children: [/* @__PURE__ */ jsxs("span", { children: [
+						/* @__PURE__ */ jsx("strong", {
+							className: "text-[#CE1141] dark:text-[#FB7185] font-bold",
+							children: "下一场"
+						}),
+						" ·",
+						" ",
+						nextGame.stage === "preseason" ? "季前赛" : "常规赛"
+					] }), /* @__PURE__ */ jsx("span", {
+						className: "truncate max-w-[170px]",
+						children: nextGame.arena.split("·")[0] || nextGame.arena
 					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex flex-col items-center",
+							children: [
+								/* @__PURE__ */ jsx("img", {
+									src: `/logos/nba/${(nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "utah" ? "utah" : (nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "nop" ? "no" : (nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase()}.png`,
+									alt: "",
+									className: "size-10 object-contain"
+								}),
+								/* @__PURE__ */ jsx("span", {
+									className: "mt-1 text-[13px] font-extrabold text-ink",
+									children: nextGame.isHome ? nextGame.opponent.name : "休斯敦火箭"
+								}),
+								/* @__PURE__ */ jsx("span", {
+									className: "text-[10.5px] text-ink-4",
+									children: "客队"
+								})
+							]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex flex-col items-center px-2",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[17px] font-black font-mono text-ink",
+								children: nextGame.time || "待定"
+							}), /* @__PURE__ */ jsx("span", {
+								className: "mt-0.5 text-[11px] text-ink-3",
+								children: nextGame.date.slice(5)
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex flex-col items-center",
+							children: [
+								/* @__PURE__ */ jsx("img", {
+									src: `/logos/nba/${(!nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "utah" ? "utah" : (!nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase() === "nop" ? "no" : (!nextGame.isHome ? nextGame.opponent.abbr : "HOU").toLowerCase()}.png`,
+									alt: "",
+									className: "size-10 object-contain"
+								}),
+								/* @__PURE__ */ jsx("span", {
+									className: "mt-1 text-[13px] font-extrabold text-ink",
+									children: !nextGame.isHome ? nextGame.opponent.name : "休斯敦火箭"
+								}),
+								/* @__PURE__ */ jsx("span", {
+									className: "text-[10.5px] text-ink-4",
+									children: "主队"
+								})
+							]
+						})
+					]
+				})]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "divide-y divide-line-soft border-b border-line-soft",
+				children: filteredGames.map((g) => {
+					const isFinal = g.status === "final";
+					const isLive = g.status === "live";
+					const isWin = g.result?.outcome === "W";
+					const oppAbbr = g.opponent.abbr.toLowerCase();
+					const oppLogo = `/logos/nba/${oppAbbr === "uta" ? "utah" : oppAbbr === "nop" ? "no" : oppAbbr}.png`;
+					const isNext = nextGame?.id === g.id;
+					return /* @__PURE__ */ jsxs("div", {
+						onClick: () => (isFinal || isLive) && onSelectGame(g.id),
+						className: `flex items-center justify-between gap-2.5 px-3.5 py-3 transition-colors ${isFinal || isLive ? "cursor-pointer active:bg-bg-sunk/60" : ""} ${isNext ? "bg-bg-sunk/60" : ""}`,
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-2.5 min-w-0 flex-1",
+							children: [
+								/* @__PURE__ */ jsxs("div", {
+									className: "w-10 shrink-0 text-[11px] font-mono leading-tight text-ink-3",
+									children: [/* @__PURE__ */ jsx("div", { children: g.date.slice(5) }), /* @__PURE__ */ jsx("div", {
+										className: "text-ink-4 mt-0.5",
+										children: isFinal ? "已完赛" : isLive ? "直播中" : g.time
+									})]
+								}),
+								/* @__PURE__ */ jsx("img", {
+									src: oppLogo,
+									alt: g.opponent.name,
+									className: "size-7 object-contain shrink-0",
+									loading: "lazy"
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "min-w-0 flex-1",
+									children: [/* @__PURE__ */ jsxs("div", {
+										className: "text-[13.5px] font-bold text-ink truncate",
+										children: [g.isHome ? "vs " : "@ ", g.opponent.name]
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "text-[11px] text-ink-4 truncate mt-0.5",
+										children: [
+											g.isHome ? "主场" : "客场",
+											" · ",
+											g.arena.split("·")[0] || g.arena
+										]
+									})]
+								})
+							]
+						}), /* @__PURE__ */ jsx("div", {
+							className: "shrink-0 text-right font-mono",
+							children: isFinal && g.result ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+								className: `text-[13.5px] font-extrabold whitespace-nowrap ${isWin ? "text-ink" : "text-ink-3"}`,
+								children: [
+									isWin ? "胜" : "负",
+									" ",
+									g.result.rocketsScore,
+									"-",
+									g.result.opponentScore
+								]
+							}), /* @__PURE__ */ jsx("div", {
+								className: "text-[11px] font-sans font-semibold text-ink-3 mt-0.5",
+								children: "战报 ›"
+							})] }) : isLive && g.result ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+								className: "text-[13.5px] font-extrabold text-[#CE1141] dark:text-[#FB7185] whitespace-nowrap",
+								children: [
+									g.result.rocketsScore,
+									"-",
+									g.result.opponentScore
+								]
+							}), /* @__PURE__ */ jsx("div", {
+								className: "text-[11px] font-sans font-semibold text-[#CE1141] dark:text-[#FB7185] mt-0.5",
+								children: "实时 ›"
+							})] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
+								className: "text-[12.5px] font-sans font-semibold text-ink-2 whitespace-nowrap",
+								children: "待开赛"
+							}), /* @__PURE__ */ jsx("div", {
+								className: "text-[10.5px] font-sans text-ink-4 mt-0.5 whitespace-nowrap",
+								children: g.stage === "preseason" ? "季前赛" : "常规赛"
+							})] })
+						})]
+					}, `m-${g.id}`);
 				})
 			})]
-		}), /* @__PURE__ */ jsxs("div", {
-			className: "flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none max-w-full -mx-1 px-1 sm:mx-0 sm:px-0",
-			children: [/* @__PURE__ */ jsx("button", {
-				type: "button",
-				onClick: () => setSelectedMonth("ALL"),
-				className: `shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition-all ${selectedMonth === "ALL" ? "bg-[#CE1141] text-white shadow-xs font-bold" : "bg-surface border border-line-soft text-ink-3 hover:text-ink hover:border-line-strong"}`,
-				children: "全部"
-			}), months.map((m) => {
-				return /* @__PURE__ */ jsx("button", {
-					type: "button",
-					onClick: () => setSelectedMonth(m),
-					className: `shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition-all ${selectedMonth === m ? "bg-[#CE1141] text-white shadow-xs font-bold" : "bg-surface border border-line-soft text-ink-3 hover:text-ink hover:border-line-strong"}`,
-					children: getMonthLabel(m)
-				}, m);
-			})]
-		})]
-	}), /* @__PURE__ */ jsx("div", {
-		ref: scrollRef,
-		className: "flex items-stretch gap-3 overflow-x-auto pb-2 scroll-smooth select-none focus:outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-1 px-1 sm:mx-0 sm:px-0",
-		children: filteredGames.map((g) => {
-			const isFinal = g.status === "final";
-			const isLive = g.status === "live";
-			const isWin = g.result?.outcome === "W";
-			const isSelected = selectedGameId === g.id;
-			const awayTeam = g.isHome ? {
-				name: g.opponent.name,
-				abbr: g.opponent.abbr,
-				score: g.result?.opponentScore
-			} : {
-				name: "休斯敦火箭",
-				abbr: "HOU",
-				score: g.result?.rocketsScore
-			};
-			const homeTeam = g.isHome ? {
-				name: "休斯敦火箭",
-				abbr: "HOU",
-				score: g.result?.rocketsScore
-			} : {
-				name: g.opponent.name,
-				abbr: g.opponent.abbr,
-				score: g.result?.opponentScore
-			};
-			const isAwayRockets = awayTeam.abbr === "HOU";
-			const isHomeRockets = homeTeam.abbr === "HOU";
-			const isNextGame = nextGame?.id === g.id;
-			return /* @__PURE__ */ jsxs("div", {
-				id: `schedule-game-${g.id}`,
-				onClick: () => (isFinal || isLive) && onSelectGame(g.id),
-				className: `flex-shrink-0 w-60 sm:w-64 rounded-xl p-3.5 border transition-all text-xs flex flex-col justify-between ${isLive ? "cursor-pointer ring-2 ring-[#CE1141] border-[#CE1141] bg-red-50/30 dark:bg-[#1f1013] shadow-md hover:shadow-lg" : isNextGame ? "ring-2 ring-[#CE1141] border-[#CE1141] bg-white dark:bg-[#14161b] shadow-sm" : isFinal ? "cursor-pointer hover:border-[#CE1141]/50 bg-white dark:bg-[#14161b] shadow-xs hover:shadow-md border-slate-200 dark:border-white/10" : "cursor-default bg-slate-50/60 dark:bg-[#111317] border-slate-200 dark:border-white/10"} ${isSelected ? "border-[#CE1141] ring-2 ring-[#CE1141]" : ""}`,
-				children: [
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between text-[11px] pb-2 mb-2 border-b border-slate-100 dark:border-white/5",
-						children: [/* @__PURE__ */ jsx("div", {
-							className: "flex items-center gap-1.5 min-w-0",
-							children: /* @__PURE__ */ jsxs("span", {
-								className: "font-mono text-slate-600 dark:text-zinc-400 font-medium",
-								children: [
-									g.date.slice(5),
-									" ",
-									g.time
-								]
-							})
-						}), /* @__PURE__ */ jsxs("div", {
-							className: "flex items-center gap-1.5",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "text-[10px] text-slate-400 dark:text-zinc-500",
-								children: g.stage === "preseason" ? "季前赛" : "常规赛"
-							}), isFinal ? /* @__PURE__ */ jsx("span", {
-								className: `text-[10px] px-1.5 py-0.2 rounded font-bold uppercase ${isWin ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400" : "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400"}`,
-								children: isWin ? "胜" : "负"
-							}) : isLive ? /* @__PURE__ */ jsxs("span", {
-								className: "text-[10px] px-1.5 py-0.2 rounded font-bold bg-[#CE1141] text-white flex items-center gap-1 shadow-xs animate-pulse",
-								children: [/* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white inline-block" }), g.progress || "进行中"]
-							}) : /* @__PURE__ */ jsx("span", {
-								className: "text-[10px] text-slate-500 dark:text-zinc-500 bg-slate-100 dark:bg-white/5 px-1.5 py-0.2 rounded font-medium",
-								children: "待开赛"
-							})]
-						})]
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "space-y-2.5 py-1 font-sans",
-						children: [/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center justify-between",
-							children: [/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center gap-2.5 min-w-0",
-								children: [
-									/* @__PURE__ */ jsx("img", {
-										src: `https://a.espncdn.com/i/teamlogos/nba/500/${awayTeam.abbr.toLowerCase()}.png`,
-										alt: awayTeam.name,
-										className: "w-5 h-5 object-contain flex-shrink-0",
-										loading: "lazy"
-									}),
-									/* @__PURE__ */ jsx("span", {
-										className: `text-xs truncate ${isAwayRockets ? "font-bold text-[#CE1141] dark:text-[#ff4d6d]" : "font-medium text-slate-800 dark:text-zinc-200"}`,
-										children: awayTeam.name
-									}),
-									isAwayRockets && /* @__PURE__ */ jsx("span", {
-										className: "text-[9px] px-1 rounded bg-[#CE1141]/10 text-[#CE1141] font-bold",
-										children: "客"
-									})
-								]
-							}), /* @__PURE__ */ jsx("span", {
-								className: `font-mono text-sm ${(isFinal || isLive) && awayTeam.score !== void 0 ? isLive ? "font-black text-[#CE1141] dark:text-[#ff4d6d]" : awayTeam.score > (homeTeam.score ?? 0) ? "font-black text-slate-900 dark:text-white" : "text-slate-400 dark:text-zinc-500" : "text-slate-400 dark:text-zinc-600"}`,
-								children: isFinal || isLive ? awayTeam.score : "--"
-							})]
-						}), /* @__PURE__ */ jsxs("div", {
-							className: "flex items-center justify-between",
-							children: [/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center gap-2.5 min-w-0",
-								children: [
-									/* @__PURE__ */ jsx("img", {
-										src: `https://a.espncdn.com/i/teamlogos/nba/500/${homeTeam.abbr.toLowerCase()}.png`,
-										alt: homeTeam.name,
-										className: "w-5 h-5 object-contain flex-shrink-0",
-										loading: "lazy"
-									}),
-									/* @__PURE__ */ jsx("span", {
-										className: `text-xs truncate ${isHomeRockets ? "font-bold text-[#CE1141] dark:text-[#ff4d6d]" : "font-medium text-slate-800 dark:text-zinc-200"}`,
-										children: homeTeam.name
-									}),
-									isHomeRockets && /* @__PURE__ */ jsx("span", {
-										className: "text-[9px] px-1 rounded bg-[#CE1141]/10 text-[#CE1141] font-bold",
-										children: "主"
-									})
-								]
-							}), /* @__PURE__ */ jsx("span", {
-								className: `font-mono text-sm ${(isFinal || isLive) && homeTeam.score !== void 0 ? isLive ? "font-black text-[#CE1141] dark:text-[#ff4d6d]" : homeTeam.score > (awayTeam.score ?? 0) ? "font-black text-slate-900 dark:text-white" : "text-slate-400 dark:text-zinc-500" : "text-slate-400 dark:text-zinc-600"}`,
-								children: isFinal || isLive ? homeTeam.score : "--"
-							})]
-						})]
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "pt-2 mt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-[11px]",
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "text-slate-400 dark:text-zinc-500 truncate max-w-[130px]",
-							children: g.arena.split("·")[0] || g.arena
-						}), isFinal ? /* @__PURE__ */ jsx("span", {
-							className: "text-[#CE1141] font-semibold hover:underline",
-							children: "查看战报 ›"
-						}) : isLive ? /* @__PURE__ */ jsx("span", {
-							className: "text-[#CE1141] font-bold flex items-center gap-1 hover:underline",
-							children: "实时技术统计 ›"
-						}) : /* @__PURE__ */ jsx("span", {
-							className: "text-slate-400 dark:text-zinc-600 text-[10px]",
-							children: g.isHome ? "主场迎战" : "客场出战"
-						})]
-					})
-				]
-			}, g.id);
 		})
-	})] });
+	] });
 }
 //#endregion
 //#region app/features/schedule/RocketsStandingsSection.tsx
-function RocketsStandingsSection({ standings }) {
+function teamLogoSrc(team) {
+	const abbr = (team.abbr || "").toUpperCase();
+	if (abbr === "UTA" || abbr === "UTAH" || team.name?.includes("爵士")) return "/logos/nba/utah.png";
+	if (abbr === "NOP" || abbr === "NO" || team.name?.includes("鹈鹕")) return "/logos/nba/no.png";
+	if (abbr === "SAS" || abbr === "SA" || team.name?.includes("马刺")) return "/logos/nba/sa.png";
+	if (abbr === "GSW" || abbr === "GS") return "/logos/nba/gs.png";
+	if (abbr === "NYK" || abbr === "NY") return "/logos/nba/ny.png";
+	return `/logos/nba/${abbr.toLowerCase()}.png`;
+}
+function RocketsStandingsSection({ standings, alwaysExpanded = false }) {
 	const [showHistoryStandings, setShowHistoryStandings] = useState(false);
+	const [conf, setConf] = useState("west");
+	const expanded = alwaysExpanded || showHistoryStandings;
+	const list = conf === "west" ? standings?.entries || [] : standings?.eastEntries || [];
 	return /* @__PURE__ */ jsxs("section", {
-		className: "bg-white dark:bg-[#121418] border border-slate-200 dark:border-white/10 rounded-2xl p-4 sm:p-5 text-xs transition-colors shadow-xs",
+		className: "bg-transparent lg:bg-surface border-b lg:border border-line-soft lg:border-line -mx-4 lg:mx-0 lg:rounded-2xl text-xs transition-colors",
 		children: [/* @__PURE__ */ jsxs("div", {
-			className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
-			children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex items-center gap-2.5",
-				children: [/* @__PURE__ */ jsx("div", {
-					className: "w-7 h-7 rounded-lg bg-[#CE1141]/10 text-[#CE1141] border border-[#CE1141]/20 flex items-center justify-center font-black text-[11px] flex-shrink-0 tracking-tight",
-					children: "NBA"
-				}), /* @__PURE__ */ jsx("div", {
-					className: "flex items-center gap-2",
-					children: /* @__PURE__ */ jsx("span", {
-						className: "font-bold text-slate-900 dark:text-white text-xs sm:text-sm",
-						children: "NBA 西部战绩榜"
-					})
-				})]
-			}), /* @__PURE__ */ jsx("div", {
-				className: "flex items-center gap-2 self-start sm:self-auto flex-shrink-0",
-				children: /* @__PURE__ */ jsxs("button", {
+			className: "flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 lg:px-5 lg:py-4 border-b border-line-soft",
+			children: [/* @__PURE__ */ jsx("div", {
+				className: "flex items-center gap-3",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "inline-grid grid-cols-2 rounded-lg bg-bg-sunk p-0.5",
+					children: [/* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setConf("west"),
+						className: `px-3 py-1 rounded-md text-[12px] font-semibold transition-all ${conf === "west" ? "bg-surface text-ink font-bold shadow-xs" : "text-ink-3 hover:text-ink"}`,
+						children: "西部战绩"
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setConf("east"),
+						className: `px-3 py-1 rounded-md text-[12px] font-semibold transition-all ${conf === "east" ? "bg-surface text-ink font-bold shadow-xs" : "text-ink-3 hover:text-ink"}`,
+						children: "东部战绩"
+					})]
+				})
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-3",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-2.5 text-[10.5px] text-ink-4",
+					children: [/* @__PURE__ */ jsxs("span", {
+						className: "inline-flex items-center gap-1",
+						children: [/* @__PURE__ */ jsx("span", { className: "size-1.5 rounded-full bg-ink-2" }), "1-6 季后赛"]
+					}), /* @__PURE__ */ jsxs("span", {
+						className: "inline-flex items-center gap-1",
+						children: [/* @__PURE__ */ jsx("span", { className: "size-1.5 rounded-full bg-ink-4" }), "7-10 附加赛"]
+					})]
+				}), !alwaysExpanded && /* @__PURE__ */ jsxs("button", {
 					type: "button",
 					onClick: () => setShowHistoryStandings(!showHistoryStandings),
-					className: "px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10 transition-colors font-medium text-xs flex items-center gap-1.5 shadow-2xs",
-					children: [/* @__PURE__ */ jsx("span", { children: showHistoryStandings ? "收起球队排名" : "查看球队排名" }), /* @__PURE__ */ jsx("span", {
+					className: "text-xs font-semibold text-ink-3 hover:text-ink flex items-center gap-1",
+					children: [/* @__PURE__ */ jsx("span", { children: expanded ? "收起" : "展开" }), /* @__PURE__ */ jsx("span", {
 						className: "text-[10px]",
-						children: showHistoryStandings ? "▲" : "▼"
+						children: expanded ? "▴" : "▾"
 					})]
-				})
-			})]
-		}), showHistoryStandings && standings && standings.entries && /* @__PURE__ */ jsxs("div", {
-			className: "mt-3.5 pt-3 border-t border-slate-100 dark:border-white/5",
-			children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex items-center justify-end gap-3 mb-2 px-0.5 text-[10px] text-slate-400 dark:text-zinc-500 font-medium",
-				children: [/* @__PURE__ */ jsxs("span", {
-					className: "flex items-center gap-1",
-					children: [/* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-500" }), "1-6 季后赛直通"]
-				}), /* @__PURE__ */ jsxs("span", {
-					className: "flex items-center gap-1",
-					children: [/* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-amber-500" }), "7-10 附加赛"]
 				})]
-			}), /* @__PURE__ */ jsx("div", {
-				className: "border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-2xs",
-				children: /* @__PURE__ */ jsxs("table", {
-					className: "w-full text-left text-xs table-fixed",
-					children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
-						className: "bg-slate-50 dark:bg-white/[0.02] text-slate-600 dark:text-zinc-400 border-b border-slate-200 dark:border-white/5 text-[11px] font-semibold select-none",
-						children: [
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1 text-center w-[7%] sm:w-8",
-								children: "#"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1.5 w-[57%] sm:w-[28%] md:w-[22%]",
-								children: "球队"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-0.5 text-center w-[12%] sm:w-[8%] md:w-[6%] text-slate-900 dark:text-white font-bold",
-								children: "胜"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-0.5 text-center w-[12%] sm:w-[8%] md:w-[6%]",
-								children: "负"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-0.5 text-center w-[12%] sm:w-[10%] md:w-[8%]",
-								children: "胜差"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1.5 text-center hidden sm:table-cell w-[11%] md:w-[8%]",
-								children: "胜率"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1 text-center hidden md:table-cell w-[7%]",
-								children: "连胜/负"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1.5 text-center hidden md:table-cell w-[9%]",
-								children: "近10场"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1.5 text-center hidden lg:table-cell w-[9%]",
-								children: "主场"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1.5 text-center hidden lg:table-cell w-[9%]",
-								children: "客场"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1 text-center hidden xl:table-cell w-[7%]",
-								children: "场均得"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1 text-center hidden xl:table-cell w-[7%]",
-								children: "场均失"
-							}),
-							/* @__PURE__ */ jsx("th", {
-								className: "py-2.5 px-1 text-center hidden xl:table-cell w-[7%]",
-								children: "净胜分"
-							})
-						]
-					}) }), /* @__PURE__ */ jsx("tbody", {
-						className: "divide-y divide-slate-100 dark:divide-white/5 font-mono",
-						children: standings.entries.map((team) => {
-							const isRockets = team.isRockets;
-							const isPlayoffDirect = team.rank <= 6;
-							const isPlayIn = team.rank >= 7 && team.rank <= 10;
-							const isUtah = team.name?.toLowerCase().includes("jazz") || team.name === "Utah Jazz" || team.abbr?.toUpperCase() === "UTAH" || team.abbr?.toUpperCase() === "UTA";
-							const displayName = isUtah ? "犹他爵士" : team.name;
-							const teamLogoUrl = isUtah ? "https://a.espncdn.com/i/teamlogos/nba/500/utah.png" : team.abbr?.toLowerCase() === "nop" ? "https://a.espncdn.com/i/teamlogos/nba/500/no.png" : `https://a.espncdn.com/i/teamlogos/nba/500/${team.abbr.toLowerCase()}.png`;
-							return /* @__PURE__ */ jsxs("tr", {
-								className: isRockets ? "bg-red-50/60 dark:bg-[#CE1141]/10 font-bold border-l-2 border-l-[#CE1141]" : isPlayoffDirect ? "hover:bg-slate-50 dark:hover:bg-white/[0.02] border-l-2 border-l-emerald-500/40" : isPlayIn ? "hover:bg-slate-50 dark:hover:bg-white/[0.02] border-l-2 border-l-amber-500/40" : "text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-white/[0.02] border-l-2 border-l-transparent",
-								children: [
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-0.5 text-center text-slate-500 dark:text-zinc-400 text-[11px] font-bold",
-										children: team.rank
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1.5 font-sans min-w-0",
-										children: /* @__PURE__ */ jsxs("div", {
-											className: "flex items-center gap-1.5 min-w-0",
-											children: [/* @__PURE__ */ jsx("img", {
-												src: teamLogoUrl,
-												alt: displayName,
-												className: "w-4 h-4 sm:w-4.5 sm:h-4.5 object-contain flex-shrink-0",
-												loading: "lazy",
-												onError: (e) => {
-													e.target.style.display = "none";
-												}
-											}), /* @__PURE__ */ jsx("span", {
-												className: `text-xs whitespace-nowrap overflow-hidden text-ellipsis ${isRockets ? "text-[#CE1141] font-bold" : "text-slate-800 dark:text-zinc-200"}`,
-												children: displayName
-											})]
-										})
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1 text-center text-slate-900 dark:text-zinc-100 font-bold",
-										children: team.wins
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1 text-center text-slate-500 dark:text-zinc-400",
-										children: team.losses
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1 text-center text-slate-600 dark:text-zinc-300",
-										children: team.gamesBehind
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1.5 text-center text-slate-700 dark:text-zinc-300 hidden sm:table-cell",
-										children: team.winPct
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1 text-center text-slate-600 dark:text-zinc-400 hidden md:table-cell text-[11px]",
-										children: team.streak || "-"
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1.5 text-center text-slate-700 dark:text-zinc-300 hidden md:table-cell",
-										children: team.lastTen
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1.5 text-center text-slate-500 dark:text-zinc-400 hidden lg:table-cell",
-										children: team.homeRecord
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1.5 text-center text-slate-500 dark:text-zinc-400 hidden lg:table-cell",
-										children: team.awayRecord
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1 text-center text-slate-600 dark:text-zinc-400 hidden xl:table-cell",
-										children: team.pointsFor ? team.pointsFor.toFixed(1) : "-"
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1 text-center text-slate-600 dark:text-zinc-400 hidden xl:table-cell",
-										children: team.pointsAgainst ? team.pointsAgainst.toFixed(1) : "-"
-									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-1 text-center font-semibold text-slate-700 dark:text-zinc-300 hidden xl:table-cell",
-										children: team.diff || "-"
-									})
-								]
-							}, team.abbr || team.id);
-						})
-					})]
-				})
 			})]
+		}), expanded && /* @__PURE__ */ jsx("div", {
+			className: "overflow-x-auto",
+			children: list.length === 0 ? /* @__PURE__ */ jsx("div", {
+				className: "py-10 text-center text-ink-4 text-xs",
+				children: "暂无战绩数据"
+			}) : /* @__PURE__ */ jsxs("table", {
+				className: "w-full text-left text-xs table-fixed",
+				children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
+					className: "text-ink-4 border-b border-line-soft text-[11px] font-semibold select-none",
+					children: [
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1 text-center w-9",
+							children: "#"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-2 w-[48%] sm:w-[28%] md:w-[22%]",
+							children: "球队"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center w-[13%] sm:w-[8%]",
+							children: "胜"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center w-[13%] sm:w-[8%]",
+							children: "负"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center w-[14%] sm:w-[8%]",
+							children: "胜差"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center hidden sm:table-cell w-[10%]",
+							children: "胜率"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center hidden md:table-cell w-[9%]",
+							children: "连胜/负"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center hidden md:table-cell w-[9%]",
+							children: "近10场"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center hidden lg:table-cell w-[9%]",
+							children: "主场"
+						}),
+						/* @__PURE__ */ jsx("th", {
+							className: "py-2.5 px-1.5 text-center hidden lg:table-cell w-[9%]",
+							children: "客场"
+						})
+					]
+				}) }), /* @__PURE__ */ jsx("tbody", {
+					className: "divide-y divide-line-soft font-mono",
+					children: list.map((team) => {
+						const isRockets = team.isRockets || team.abbr === "HOU";
+						const barColor = team.rank <= 6 ? "bg-ink-3/60" : team.rank <= 10 ? "bg-ink-4/40" : "bg-transparent";
+						const isCut = team.rank === 6 || team.rank === 10;
+						return /* @__PURE__ */ jsxs("tr", {
+							className: `transition-colors ${isRockets ? "bg-bg-sunk/70" : "hover:bg-bg-sunk/50"} ${isCut ? "border-b-2 border-dashed border-line-strong" : ""}`,
+							children: [
+								/* @__PURE__ */ jsxs("td", {
+									className: "relative py-2.5 px-1 text-center font-bold text-ink-3",
+									children: [/* @__PURE__ */ jsx("span", { className: `absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r ${barColor}` }), team.rank]
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-2 font-sans",
+									children: /* @__PURE__ */ jsxs("div", {
+										className: "flex items-center gap-2 min-w-0",
+										children: [/* @__PURE__ */ jsx("img", {
+											src: teamLogoSrc(team),
+											alt: team.name,
+											className: "size-5 object-contain shrink-0",
+											loading: "lazy"
+										}), /* @__PURE__ */ jsx("span", {
+											className: `truncate text-[12.5px] ${isRockets ? "font-black text-ink" : "font-bold text-ink"}`,
+											children: team.name
+										})]
+									})
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: `py-2.5 px-1.5 text-center font-bold ${isRockets ? "text-ink font-black" : "text-ink"}`,
+									children: team.wins
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-1.5 text-center text-ink-2",
+									children: team.losses
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-1.5 text-center text-ink-3",
+									children: team.gamesBehind
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-1.5 text-center hidden sm:table-cell text-ink-3",
+									children: team.winPct
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-1.5 text-center hidden md:table-cell text-ink-3",
+									children: team.streak
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-1.5 text-center hidden md:table-cell text-ink-3",
+									children: team.lastTen
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-1.5 text-center hidden lg:table-cell text-ink-3",
+									children: team.homeRecord
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "py-2.5 px-1.5 text-center hidden lg:table-cell text-ink-3",
+									children: team.awayRecord
+								})
+							]
+						}, `${conf}-${team.id}-${team.abbr}`);
+					})
+				})]
+			})
 		})]
 	});
 }
@@ -4848,7 +6199,6 @@ function RocketsStandingsSection({ standings }) {
 //#region app/features/schedule/RocketsRosterSection.tsx
 function RocketsRosterSection({ players, onSelectPlayer }) {
 	const [filterPos, setFilterPos] = useState("ALL");
-	const [seasonView, setSeasonView] = useState("2026-27");
 	const [searchQuery, setSearchQuery] = useState("");
 	const [sortField, setSortField] = useState("pts");
 	const [sortAsc, setSortAsc] = useState(false);
@@ -4860,7 +6210,7 @@ function RocketsRosterSection({ players, onSelectPlayer }) {
 		}
 	};
 	const getPlayerSeasonStat = (p) => {
-		if (seasonView === "2026-27") return p.seasons?.["2026-27"] || {
+		return p.seasons?.["2026-27"] || {
 			season: "2026-27",
 			gp: 0,
 			gs: 0,
@@ -4881,7 +6231,6 @@ function RocketsRosterSection({ players, onSelectPlayer }) {
 			dReb: 0,
 			pf: 0
 		};
-		return p.seasons?.["2025-26"] || p.stats;
 	};
 	const filteredPlayers = useMemo(() => {
 		return players.filter((p) => {
@@ -4958,8 +6307,7 @@ function RocketsRosterSection({ players, onSelectPlayer }) {
 		filterPos,
 		searchQuery,
 		sortField,
-		sortAsc,
-		seasonView
+		sortAsc
 	]);
 	const renderSortArrow = (field) => {
 		if (sortField !== field) return /* @__PURE__ */ jsx("span", {
@@ -4973,80 +6321,56 @@ function RocketsRosterSection({ players, onSelectPlayer }) {
 	};
 	return /* @__PURE__ */ jsxs("section", { children: [
 		/* @__PURE__ */ jsxs("div", {
-			className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 px-0.5",
+			className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 px-0.5",
 			children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-wrap items-center gap-2",
-				children: [
-					/* @__PURE__ */ jsx("span", { className: "w-1.5 h-4 bg-[#CE1141] rounded-full inline-block" }),
-					/* @__PURE__ */ jsxs("h2", {
-						className: "text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight",
-						children: [seasonView, " 赛季火箭官方球员名单与技术统计"]
-					}),
-					seasonView === "2026-27" ? /* @__PURE__ */ jsx("span", {
-						className: "px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium text-[10.5px] border border-emerald-500/20",
-						children: "新赛季揭幕战已完赛 · 场均表现实时同步"
-					}) : /* @__PURE__ */ jsx("span", {
-						className: "px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-zinc-400 font-medium text-[10.5px]",
-						children: "上赛季完整战绩对照"
-					})
-				]
+				className: "flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ jsx("span", { className: "w-1 h-4 bg-[#CE1141] rounded-full inline-block" }), /* @__PURE__ */ jsx("h2", {
+						className: "text-[14.5px] sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight",
+						children: "2026-27 球队数据"
+					})]
+				}), /* @__PURE__ */ jsx("span", {
+					className: "text-[11.5px] text-slate-400 dark:text-zinc-500 sm:hidden",
+					children: "点击球员查看生涯"
+				})]
 			}), /* @__PURE__ */ jsxs("div", {
-				className: "flex items-center gap-2 self-start sm:self-auto flex-wrap sm:flex-nowrap",
-				children: [
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center bg-slate-100 dark:bg-white/5 p-0.5 rounded-lg border border-slate-200 dark:border-white/10 text-xs font-semibold",
-						children: [/* @__PURE__ */ jsx("button", {
-							type: "button",
-							onClick: () => setSeasonView("2026-27"),
-							className: `px-2.5 py-1 rounded-md transition-all ${seasonView === "2026-27" ? "bg-[#CE1141] text-white shadow-xs" : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"}`,
-							children: "2026-27 (新赛季)"
-						}), /* @__PURE__ */ jsx("button", {
-							type: "button",
-							onClick: () => setSeasonView("2025-26"),
-							className: `px-2.5 py-1 rounded-md transition-all ${seasonView === "2025-26" ? "bg-[#CE1141] text-white shadow-xs" : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"}`,
-							children: "2025-26 (上赛季)"
-						})]
-					}),
-					/* @__PURE__ */ jsx("div", {
-						className: "flex items-center bg-slate-100 dark:bg-white/5 p-0.5 rounded-lg border border-slate-200 dark:border-white/10 text-xs",
-						children: [
-							{
-								id: "ALL",
-								label: "全部"
-							},
-							{
-								id: "G",
-								label: "后卫"
-							},
-							{
-								id: "F",
-								label: "前锋"
-							},
-							{
-								id: "C",
-								label: "中锋"
-							}
-						].map((tab) => /* @__PURE__ */ jsx("button", {
-							type: "button",
-							onClick: () => setFilterPos(tab.id),
-							className: `px-2.5 py-1 rounded-md font-medium transition-colors ${filterPos === tab.id ? "bg-slate-800 dark:bg-white/20 text-white font-bold" : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"}`,
-							children: tab.label
-						}, tab.id))
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "relative",
-						children: [/* @__PURE__ */ jsx("input", {
-							type: "text",
-							value: searchQuery,
-							onChange: (e) => setSearchQuery(e.target.value),
-							placeholder: "搜索球员或号码...",
-							className: "bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg pl-7 pr-2.5 py-1 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#CE1141] w-36 sm:w-44"
-						}), /* @__PURE__ */ jsx("span", {
-							className: "absolute left-2 top-1.5 text-slate-400 dark:text-zinc-500 text-xs",
-							children: "🔍"
-						})]
+				className: "flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2 w-full sm:w-auto",
+				children: [/* @__PURE__ */ jsx("div", {
+					className: "relative w-full sm:w-40 order-1 sm:order-2",
+					children: /* @__PURE__ */ jsx("input", {
+						type: "text",
+						value: searchQuery,
+						onChange: (e) => setSearchQuery(e.target.value),
+						placeholder: "搜索球员/号码",
+						className: "w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl sm:rounded-full pl-3 pr-2.5 py-1.5 sm:py-1 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#CE1141]"
 					})
-				]
+				}), /* @__PURE__ */ jsx("div", {
+					className: "grid grid-cols-4 sm:flex sm:items-center gap-1.5 text-xs order-2 sm:order-1",
+					children: [
+						{
+							id: "ALL",
+							label: "全部"
+						},
+						{
+							id: "G",
+							label: "后卫"
+						},
+						{
+							id: "F",
+							label: "前锋"
+						},
+						{
+							id: "C",
+							label: "中锋"
+						}
+					].map((tab) => /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setFilterPos(tab.id),
+						className: `px-2.5 py-1 rounded-lg sm:rounded-full font-semibold transition-colors border text-center ${filterPos === tab.id ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white" : "bg-white dark:bg-white/5 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white"}`,
+						children: tab.label
+					}, tab.id))
+				})]
 			})]
 		}),
 		/* @__PURE__ */ jsx("div", {
@@ -5232,127 +6556,72 @@ function RocketsRosterSection({ players, onSelectPlayer }) {
 				})]
 			})
 		}),
-		/* @__PURE__ */ jsx("div", {
-			className: "block md:hidden space-y-2",
-			children: filteredPlayers.length === 0 ? /* @__PURE__ */ jsx("div", {
-				className: "py-8 text-center text-slate-400 dark:text-zinc-500 text-xs",
+		/* @__PURE__ */ jsxs("div", {
+			className: "block md:hidden -mx-4 border-b border-line-soft px-4",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "grid grid-cols-[1fr_46px_46px_46px] py-2 text-[11px] font-medium text-ink-4 border-b border-line-soft text-right",
+				children: [
+					/* @__PURE__ */ jsx("span", {
+						className: "text-left",
+						children: "球员"
+					}),
+					/* @__PURE__ */ jsx("span", { children: "得分" }),
+					/* @__PURE__ */ jsx("span", { children: "篮板" }),
+					/* @__PURE__ */ jsx("span", { children: "助攻" })
+				]
+			}), filteredPlayers.length === 0 ? /* @__PURE__ */ jsx("div", {
+				className: "py-8 text-center text-ink-4 text-xs",
 				children: "未找到匹配球员"
-			}) : filteredPlayers.map((p) => {
-				const s = getPlayerSeasonStat(p);
-				const isHighScorer = s.pts >= 18;
-				return /* @__PURE__ */ jsxs("div", {
-					onClick: () => onSelectPlayer(p),
-					className: "bg-white dark:bg-[#121418] border border-slate-200 dark:border-white/10 rounded-xl p-2.5 text-xs shadow-xs active:scale-[0.99] transition-transform",
-					children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-100 dark:border-white/5",
-						children: [/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center gap-2 min-w-0",
-							children: [/* @__PURE__ */ jsxs("div", {
-								className: "relative flex-shrink-0",
+			}) : /* @__PURE__ */ jsx("div", {
+				className: "divide-y divide-line-soft",
+				children: filteredPlayers.map((p) => {
+					const s = getPlayerSeasonStat(p);
+					return /* @__PURE__ */ jsxs("button", {
+						type: "button",
+						onClick: () => onSelectPlayer(p),
+						className: "w-full grid grid-cols-[1fr_46px_46px_46px] items-center py-2.5 text-right tabular-nums active:bg-bg-sunk/60 transition-colors",
+						children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center gap-2.5 min-w-0 text-left pr-2",
 								children: [/* @__PURE__ */ jsx("img", {
 									src: p.headshotUrl,
 									alt: p.nameCn,
-									className: "w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 object-cover object-top border border-slate-200 dark:border-white/10",
+									className: "size-9 rounded-full bg-bg-sunk object-cover object-top border border-line-soft shrink-0",
 									loading: "lazy"
-								}), /* @__PURE__ */ jsxs("span", {
-									className: "absolute -bottom-1 -right-1 px-1 py-0.2 rounded bg-slate-800 text-white font-mono text-[8px] font-bold",
-									children: ["#", p.number]
-								})]
-							}), /* @__PURE__ */ jsx("div", {
-								className: "min-w-0",
-								children: /* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-1.5",
-									children: [
-										/* @__PURE__ */ jsx("span", {
-											className: "font-bold text-slate-900 dark:text-white text-xs truncate",
-											children: p.nameCn
-										}),
-										/* @__PURE__ */ jsx("span", {
-											className: "text-[10px] px-1 py-0.2 rounded bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-zinc-400 font-sans",
-											children: p.position
-										}),
-										/* @__PURE__ */ jsxs("span", {
-											className: "text-[11px] text-slate-400 dark:text-zinc-500 font-sans",
-											children: [
-												p.age,
-												"岁 · ",
-												s.gp > 0 ? `${s.gp}场` : "未出战"
-											]
-										})
-									]
-								})
-							})]
-						}), /* @__PURE__ */ jsx("span", {
-							className: "text-slate-400 dark:text-zinc-500 text-sm",
-							children: "›"
-						})]
-					}), /* @__PURE__ */ jsxs("div", {
-						className: "grid grid-cols-6 gap-0.5 rounded-lg bg-slate-50 dark:bg-white/[0.04] p-1.5 border border-slate-200/60 dark:border-white/5 text-center font-mono",
-						children: [
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex flex-col items-center justify-center min-w-0",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] font-sans text-slate-400 dark:text-zinc-500",
-									children: "得分"
-								}), /* @__PURE__ */ jsx("span", {
-									className: `text-xs font-bold leading-tight ${isHighScorer ? "text-[#CE1141]" : "text-slate-900 dark:text-white"}`,
-									children: s.gp > 0 && s.pts ? s.pts.toFixed(1) : "--"
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ jsx("div", {
+										className: "text-[13.5px] font-bold text-ink truncate",
+										children: p.nameCn
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "text-[11px] text-ink-4 truncate",
+										children: [
+											"#",
+											p.number,
+											" · ",
+											p.position,
+											" · ",
+											s.gp > 0 ? `${s.gp}场` : "未出战"
+										]
+									})]
 								})]
 							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] font-sans text-slate-400 dark:text-zinc-500",
-									children: "篮板"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "text-xs font-semibold leading-tight text-slate-800 dark:text-zinc-200",
-									children: s.gp > 0 && s.reb !== void 0 ? s.reb.toFixed(1) : "--"
-								})]
+							/* @__PURE__ */ jsx("span", {
+								className: "text-[13.5px] font-extrabold text-ink",
+								children: s.gp > 0 && s.pts ? s.pts.toFixed(1) : "--"
 							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] font-sans text-slate-400 dark:text-zinc-500",
-									children: "助攻"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "text-xs font-semibold leading-tight text-slate-800 dark:text-zinc-200",
-									children: s.gp > 0 && s.ast !== void 0 ? s.ast.toFixed(1) : "--"
-								})]
+							/* @__PURE__ */ jsx("span", {
+								className: "text-[13px] font-semibold text-ink-2",
+								children: s.gp > 0 && s.reb !== void 0 ? s.reb.toFixed(1) : "--"
 							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] font-sans text-slate-400 dark:text-zinc-500",
-									children: "抢断"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "text-xs font-medium leading-tight text-slate-700 dark:text-zinc-300",
-									children: s.gp > 0 && s.stl !== void 0 ? s.stl.toFixed(1) : "--"
-								})]
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] font-sans text-slate-400 dark:text-zinc-500",
-									children: "投篮"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "text-xs font-medium leading-tight text-slate-700 dark:text-zinc-300",
-									children: s.gp > 0 && s.fgPct ? `${s.fgPct.toFixed(0)}%` : "--"
-								})]
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "flex flex-col items-center justify-center min-w-0 border-l border-slate-200/50 dark:border-white/5",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] font-sans text-slate-400 dark:text-zinc-500",
-									children: "三分"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "text-xs font-medium leading-tight text-slate-700 dark:text-zinc-300",
-									children: s.gp > 0 && s.threePtPct ? `${s.threePtPct.toFixed(0)}%` : "--"
-								})]
+							/* @__PURE__ */ jsx("span", {
+								className: "text-[13px] font-semibold text-ink-2",
+								children: s.gp > 0 && s.ast !== void 0 ? s.ast.toFixed(1) : "--"
 							})
 						]
-					})]
-				}, p.id);
-			})
+					}, p.id);
+				})
+			})]
 		})
 	] });
 }
@@ -5402,7 +6671,7 @@ function RocketsGameDetail({ breakdown, isLoading, onClose }) {
 									className: "flex flex-col items-center flex-1 text-center",
 									children: [
 										/* @__PURE__ */ jsx("img", {
-											src: "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+											src: "/logos/nba/hou.png",
 											alt: "休斯敦火箭",
 											className: "w-12 h-12 sm:w-14 sm:h-14 object-contain mb-1 drop-shadow-xs",
 											loading: "eager"
@@ -5447,7 +6716,7 @@ function RocketsGameDetail({ breakdown, isLoading, onClose }) {
 									className: "flex flex-col items-center flex-1 text-center",
 									children: [
 										/* @__PURE__ */ jsx("img", {
-											src: `https://a.espncdn.com/i/teamlogos/nba/500/${game.opponent.abbr.toLowerCase()}.png`,
+											src: `/logos/nba/${game.opponent.abbr.toLowerCase()}.png`,
 											alt: game.opponent.name,
 											className: "w-12 h-12 sm:w-14 sm:h-14 object-contain mb-1 drop-shadow-xs",
 											loading: "eager",
@@ -5952,527 +7221,342 @@ function RocketsPlayerModal({ player, onClose }) {
 		return player?.currentSeason || "2025-26";
 	}, [has2026RealStats, player]);
 	const [selectedSeason, setSelectedSeason] = useState(defaultSeason);
+	const [competitionType, setCompetitionType] = useState("regular");
 	useEffect(() => {
 		setSelectedSeason(defaultSeason);
+		setCompetitionType("regular");
 	}, [defaultSeason, player?.id]);
-	const [competitionType, setCompetitionType] = useState("regular");
-	const [historyTableTab, setHistoryTableTab] = useState("regular");
 	if (!player) return null;
 	const regSeasonData = player.seasons?.[selectedSeason];
 	const playoffSeasonData = player.playoffSeasons?.[selectedSeason];
 	const activeStat = competitionType === "regular" ? regSeasonData : playoffSeasonData;
 	const hasPlayoffThisSeason = !!playoffSeasonData && playoffSeasonData.gp > 0;
 	const isSelectedSeasonUpcoming = selectedSeason === "2026-27" && (!regSeasonData || regSeasonData.gp === 0);
+	const historyList = competitionType === "regular" ? regSeasonsList : playoffSeasonsList;
 	return /* @__PURE__ */ jsx("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-2 sm:p-4 md:p-6 overflow-y-auto animate-fadeIn",
+		className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs sm:p-6 overflow-y-auto animate-fadeIn",
 		onClick: onClose,
 		children: /* @__PURE__ */ jsxs("div", {
-			className: "relative bg-white dark:bg-[#121418] border border-slate-200/90 dark:border-white/10 rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto transition-all",
+			className: "relative bg-surface border-t sm:border border-line rounded-t-[22px] sm:rounded-2xl max-w-2xl w-full max-h-[88vh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden",
 			onClick: (e) => e.stopPropagation(),
-			children: [/* @__PURE__ */ jsx("button", {
-				type: "button",
-				onClick: onClose,
-				className: "absolute top-3.5 right-3.5 z-30 w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300/80 dark:bg-white/10 dark:hover:bg-white/20 text-slate-600 hover:text-slate-900 dark:text-white/80 dark:hover:text-white flex items-center justify-center transition-all text-xs backdrop-blur-md",
-				title: "关闭",
-				children: "✕"
-			}), /* @__PURE__ */ jsxs("div", {
-				className: "overflow-y-auto flex-1 scrollbar-thin",
-				children: [
-					/* @__PURE__ */ jsxs("div", {
-						className: "relative bg-gradient-to-br from-red-50/70 via-slate-50 to-white dark:from-[#15171c] dark:via-[#1c1a20] dark:to-[#221217] border-b border-slate-200/80 dark:border-white/10 p-4 sm:p-6 overflow-hidden transition-colors",
-						children: [
-							/* @__PURE__ */ jsxs("span", {
-								className: "absolute -right-2 -bottom-4 text-7xl sm:text-8xl font-black font-mono text-slate-900/[0.04] dark:text-white/[0.04] select-none pointer-events-none",
-								children: ["#", player.number]
-							}),
-							/* @__PURE__ */ jsx("div", { className: "absolute top-0 right-1/3 w-40 h-40 bg-[#CE1141]/5 dark:bg-[#CE1141]/20 rounded-full blur-3xl pointer-events-none" }),
-							/* @__PURE__ */ jsxs("div", {
-								className: "relative z-10 flex items-center gap-3.5 sm:gap-5 pr-8",
-								children: [/* @__PURE__ */ jsxs("div", {
-									className: "relative flex-shrink-0",
-									children: [/* @__PURE__ */ jsx("div", {
-										className: "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-white/5 border border-slate-200/90 dark:border-white/20 p-1 flex items-center justify-center overflow-hidden shadow-sm ring-2 ring-[#CE1141]/20",
-										children: /* @__PURE__ */ jsx("img", {
-											src: player.headshotUrl,
-											alt: player.nameCn,
-											className: "w-full h-full object-cover object-top",
-											loading: "lazy"
-										})
-									}), /* @__PURE__ */ jsxs("span", {
-										className: "absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-md bg-[#CE1141] text-white font-mono font-black text-[10px] shadow border border-white/40 dark:border-white/20",
-										children: ["#", player.number]
-									})]
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "min-w-0 flex-1",
-									children: [
-										/* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap items-center gap-1.5 sm:gap-2 mb-0.5",
-											children: [
-												/* @__PURE__ */ jsx("h2", {
-													className: "text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate",
-													children: player.nameCn
-												}),
-												/* @__PURE__ */ jsx("span", {
-													className: "px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-white/15 text-slate-700 dark:text-white/90 text-[10.5px] font-bold border border-slate-300/60 dark:border-transparent",
-													children: player.position
-												}),
-												/* @__PURE__ */ jsx("span", {
-													className: "px-1.5 py-0.5 rounded bg-[#CE1141] text-white text-[10.5px] font-bold shadow-xs",
-													children: "休斯敦火箭"
-												})
-											]
-										}),
-										/* @__PURE__ */ jsx("p", {
-											className: "text-[11px] text-slate-500 dark:text-white/60 font-mono mb-2 truncate",
-											children: player.nameEn
-										}),
-										/* @__PURE__ */ jsxs("div", {
-											className: "flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-700 dark:text-white/80",
-											children: [
-												/* @__PURE__ */ jsxs("span", { children: [/* @__PURE__ */ jsx("strong", {
-													className: "text-slate-400 dark:text-white/50 font-normal",
-													children: "身高/体重: "
-												}), /* @__PURE__ */ jsxs("span", {
-													className: "font-mono",
-													children: [
-														player.height,
-														" · ",
-														player.weight
-													]
-												})] }),
-												/* @__PURE__ */ jsx("span", {
-													className: "text-slate-300 dark:text-white/30 hidden sm:inline",
-													children: "|"
-												}),
-												/* @__PURE__ */ jsxs("span", { children: [
-													/* @__PURE__ */ jsx("strong", {
-														className: "text-slate-400 dark:text-white/50 font-normal",
-														children: "年龄/球龄: "
-													}),
-													player.age,
-													"岁 (",
-													player.experience,
-													")"
-												] }),
-												/* @__PURE__ */ jsx("span", {
-													className: "text-slate-300 dark:text-white/30 hidden sm:inline",
-													children: "|"
-												}),
-												/* @__PURE__ */ jsxs("span", {
-													className: "truncate max-w-full",
-													children: [/* @__PURE__ */ jsx("strong", {
-														className: "text-slate-400 dark:text-white/50 font-normal",
-														children: "选秀: "
-													}), player.draftInfo]
-												})
-											]
-										})
-									]
-								})]
-							})
-						]
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "px-4 sm:px-6 py-2.5 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#16181e] flex flex-wrap items-center justify-between gap-2.5",
-						children: [/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "text-xs font-semibold text-slate-500 dark:text-zinc-400",
-								children: "赛季:"
-							}), /* @__PURE__ */ jsxs("div", {
-								className: "relative inline-flex items-center",
-								children: [/* @__PURE__ */ jsx("select", {
-									value: selectedSeason,
-									onChange: (e) => setSelectedSeason(e.target.value),
-									className: "appearance-none text-xs font-bold pl-2.5 pr-6 py-1 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#CE1141]",
-									children: regSeasonsList.map((seasonKey) => /* @__PURE__ */ jsxs("option", {
-										value: seasonKey,
-										className: "dark:bg-[#16181e]",
-										children: [seasonKey, " 赛季"]
-									}, seasonKey))
-								}), /* @__PURE__ */ jsx("span", {
-									className: "pointer-events-none absolute right-2 text-[9px] text-slate-400 dark:text-zinc-500",
-									children: "▼"
-								})]
-							})]
+			children: [
+				/* @__PURE__ */ jsx("div", { className: "sm:hidden w-9 h-1 rounded-full bg-line-strong mx-auto mt-2.5 mb-1 shrink-0" }),
+				/* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: onClose,
+					className: "absolute top-3.5 right-3.5 z-30 size-8 rounded-full bg-bg-sunk hover:bg-line text-ink-2 flex items-center justify-center transition-colors text-xs",
+					title: "关闭",
+					children: "✕"
+				}),
+				/* @__PURE__ */ jsx("div", {
+					className: "border-b border-line-soft px-4 py-3.5 sm:px-6 sm:py-5 shrink-0 bg-surface",
+					children: /* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3.5 pr-9",
+						children: [/* @__PURE__ */ jsx("img", {
+							src: player.headshotUrl,
+							alt: player.nameCn,
+							className: "size-14 sm:size-16 rounded-2xl bg-bg-sunk object-cover object-top shrink-0",
+							loading: "lazy"
 						}), /* @__PURE__ */ jsxs("div", {
-							className: "flex items-center bg-slate-200/80 dark:bg-white/10 p-0.5 rounded-lg text-xs",
-							children: [/* @__PURE__ */ jsx("button", {
-								type: "button",
-								onClick: () => setCompetitionType("regular"),
-								className: `px-3 py-1 rounded-md font-semibold transition-all ${competitionType === "regular" ? "bg-white dark:bg-[#CE1141] text-slate-900 dark:text-white shadow-xs font-bold" : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"}`,
-								children: "常规赛"
-							}), /* @__PURE__ */ jsx("button", {
-								type: "button",
-								onClick: () => setCompetitionType("playoff"),
-								className: `px-3 py-1 rounded-md font-semibold transition-all ${competitionType === "playoff" ? "bg-white dark:bg-[#CE1141] text-slate-900 dark:text-white shadow-xs font-bold" : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"}`,
-								children: "季后赛"
+							className: "min-w-0 flex-1",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-baseline gap-2",
+								children: [/* @__PURE__ */ jsx("h2", {
+									className: "text-[18px] sm:text-xl font-black text-ink tracking-tight truncate",
+									children: player.nameCn
+								}), /* @__PURE__ */ jsxs("span", {
+									className: "text-sm font-bold text-[#CE1141] font-mono shrink-0",
+									children: ["#", player.number]
+								})]
+							}), /* @__PURE__ */ jsxs("p", {
+								className: "text-xs text-ink-3 truncate mt-0.5",
+								children: [
+									player.nameEn,
+									" · ",
+									player.position,
+									" · ",
+									player.age,
+									"岁 · ",
+									player.height,
+									" / ",
+									player.weight
+								]
 							})]
 						})]
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "p-4 sm:p-6 space-y-4",
-						children: [isSelectedSeasonUpcoming ? /* @__PURE__ */ jsxs("div", {
-							className: "border border-slate-200 dark:border-white/10 rounded-2xl p-6 text-center bg-slate-50 dark:bg-white/[0.02]",
-							children: [
-								/* @__PURE__ */ jsx("p", {
-									className: "text-slate-800 dark:text-zinc-200 font-bold text-sm",
-									children: "2026-27 赛季暂未出战"
-								}),
-								/* @__PURE__ */ jsx("p", {
-									className: "text-xs text-slate-500 dark:text-zinc-400 mt-1",
-									children: "该球员出场产生官方技术统计后将自动同步更新。"
-								}),
-								/* @__PURE__ */ jsx("button", {
-									type: "button",
-									onClick: () => setSelectedSeason("2025-26"),
-									className: "mt-3 px-3.5 py-1.5 rounded-lg bg-[#CE1141] text-white text-xs font-semibold hover:bg-[#b00f37] transition-all shadow-xs",
-									children: "查看 2025-26 赛季数据"
+					})
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "overflow-y-auto flex-1 scrollbar-thin",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "px-4 sm:px-6 py-2.5 border-b border-line-soft flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "flex items-center gap-4 overflow-x-auto scrollbar-none",
+								children: regSeasonsList.slice(0, 6).map((seasonKey) => {
+									const on = selectedSeason === seasonKey;
+									return /* @__PURE__ */ jsxs("button", {
+										type: "button",
+										onClick: () => setSelectedSeason(seasonKey),
+										className: `relative pb-1 text-[13px] whitespace-nowrap transition-colors ${on ? "font-extrabold text-ink" : "font-medium text-ink-3 hover:text-ink"}`,
+										children: [seasonKey, on && /* @__PURE__ */ jsx("span", { className: "absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#CE1141]" })]
+									}, seasonKey);
 								})
-							]
-						}) : competitionType === "playoff" && !hasPlayoffThisSeason ? /* @__PURE__ */ jsxs("div", {
-							className: "border border-slate-200 dark:border-white/10 rounded-2xl p-6 text-center bg-slate-50 dark:bg-white/[0.02]",
-							children: [/* @__PURE__ */ jsxs("p", {
-								className: "text-slate-800 dark:text-zinc-200 font-semibold text-xs",
-								children: [selectedSeason, " 赛季暂无季后赛记录"]
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex items-center bg-bg-sunk p-0.5 rounded-lg text-[11.5px] shrink-0",
+								children: [/* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => setCompetitionType("regular"),
+									className: `px-2.5 py-1 rounded-md font-semibold transition-all ${competitionType === "regular" ? "bg-surface text-ink shadow-2xs font-bold" : "text-ink-3"}`,
+									children: "常规赛"
+								}), /* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => setCompetitionType("playoff"),
+									className: `px-2.5 py-1 rounded-md font-semibold transition-all ${competitionType === "playoff" ? "bg-surface text-ink shadow-2xs font-bold" : "text-ink-3"}`,
+									children: "季后赛"
+								})]
+							})]
+						}),
+						isSelectedSeasonUpcoming ? /* @__PURE__ */ jsxs("div", {
+							className: "px-4 py-8 text-center border-b border-line-soft",
+							children: [/* @__PURE__ */ jsx("p", {
+								className: "text-ink font-bold text-sm",
+								children: "2026-27 赛季暂未出战"
 							}), /* @__PURE__ */ jsx("button", {
 								type: "button",
-								onClick: () => setCompetitionType("regular"),
-								className: "mt-2.5 px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-medium",
-								children: "切换至常规赛"
+								onClick: () => setSelectedSeason("2025-26"),
+								className: "mt-3 px-3.5 py-1.5 rounded-lg bg-[#CE1141] text-white text-xs font-semibold",
+								children: "查看 2025-26 赛季数据"
 							})]
-						}) : activeStat ? /* @__PURE__ */ jsxs("div", {
-							className: "space-y-3.5",
+						}) : competitionType === "playoff" && !hasPlayoffThisSeason ? /* @__PURE__ */ jsx("div", {
+							className: "px-4 py-8 text-center border-b border-line-soft",
+							children: /* @__PURE__ */ jsxs("p", {
+								className: "text-ink-3 text-xs",
+								children: [selectedSeason, " 赛季暂无季后赛记录"]
+							})
+						}) : activeStat ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+							className: "grid grid-cols-4 gap-y-4 px-2 py-4 border-b border-line-soft text-center font-mono",
 							children: [
-								/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center justify-between text-xs px-0.5",
-									children: [/* @__PURE__ */ jsxs("span", {
-										className: "font-bold text-slate-900 dark:text-white flex items-center gap-1.5",
-										children: [
-											/* @__PURE__ */ jsx("span", { className: "w-1.5 h-3 bg-[#CE1141] rounded-full" }),
-											selectedSeason,
-											" 赛季场均表现"
-										]
-									}), /* @__PURE__ */ jsxs("span", {
-										className: "text-[11px] font-mono text-slate-500 dark:text-zinc-400",
-										children: [
-											"出战 ",
-											activeStat.gp,
-											" 场 · 先发 ",
-											activeStat.gs,
-											" 场"
-										]
-									})]
-								}),
-								/* @__PURE__ */ jsx("div", {
-									className: "border border-slate-200 dark:border-white/10 rounded-2xl bg-slate-50/70 dark:bg-white/[0.03] overflow-hidden shadow-2xs",
-									children: /* @__PURE__ */ jsxs("div", {
-										className: "grid grid-cols-4 divide-x divide-slate-200 dark:divide-white/10 text-center py-3.5 sm:py-4",
-										children: [
-											/* @__PURE__ */ jsxs("div", {
-												className: "px-1.5",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] sm:text-[11px] font-bold text-[#CE1141] block mb-0.5 tracking-tight",
-													children: "得分 PTS"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-2xl sm:text-3xl font-black font-mono text-[#CE1141] tracking-tight",
-													children: activeStat.pts.toFixed(1)
-												})]
-											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "px-1.5",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-zinc-400 block mb-0.5 tracking-tight",
-													children: "篮板 REB"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white tracking-tight",
-													children: activeStat.reb.toFixed(1)
-												})]
-											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "px-1.5",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-zinc-400 block mb-0.5 tracking-tight",
-													children: "助攻 AST"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white tracking-tight",
-													children: activeStat.ast.toFixed(1)
-												})]
-											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "px-1.5",
-												children: [/* @__PURE__ */ jsx("span", {
-													className: "text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-zinc-400 block mb-0.5 tracking-tight",
-													children: "时间 MIN"
-												}), /* @__PURE__ */ jsx("span", {
-													className: "text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white tracking-tight",
-													children: activeStat.mpg.toFixed(1)
-												})]
-											})
-										]
-									})
-								}),
-								/* @__PURE__ */ jsx("div", {
-									className: "border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-white/[0.02] p-3.5 sm:p-4 shadow-2xs space-y-3",
-									children: /* @__PURE__ */ jsxs("div", {
-										className: "grid grid-cols-3 gap-3",
-										children: [
-											/* @__PURE__ */ jsxs("div", {
-												className: "space-y-1.5",
-												children: [
-													/* @__PURE__ */ jsxs("div", {
-														className: "flex items-baseline justify-between text-xs",
-														children: [/* @__PURE__ */ jsx("span", {
-															className: "font-semibold text-slate-600 dark:text-zinc-400 text-[11px]",
-															children: "投篮 FG%"
-														}), /* @__PURE__ */ jsxs("span", {
-															className: "font-mono font-black text-slate-900 dark:text-white text-sm",
-															children: [activeStat.fgPct.toFixed(1), "%"]
-														})]
-													}),
-													/* @__PURE__ */ jsx("div", {
-														className: "h-1.5 w-full bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden",
-														children: /* @__PURE__ */ jsx("div", {
-															className: "h-full bg-slate-800 dark:bg-zinc-200 rounded-full transition-all duration-500",
-															style: { width: `${Math.min(100, Math.max(0, activeStat.fgPct))}%` }
-														})
-													}),
-													/* @__PURE__ */ jsxs("span", {
-														className: "font-mono text-[10px] text-slate-400 dark:text-zinc-500 block text-right",
-														children: [activeStat.fg, " 命中/出手"]
-													})
-												]
-											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "space-y-1.5",
-												children: [
-													/* @__PURE__ */ jsxs("div", {
-														className: "flex items-baseline justify-between text-xs",
-														children: [/* @__PURE__ */ jsx("span", {
-															className: "font-semibold text-slate-600 dark:text-zinc-400 text-[11px]",
-															children: "三分 3P%"
-														}), /* @__PURE__ */ jsxs("span", {
-															className: "font-mono font-black text-[#CE1141] text-sm",
-															children: [activeStat.threePtPct.toFixed(1), "%"]
-														})]
-													}),
-													/* @__PURE__ */ jsx("div", {
-														className: "h-1.5 w-full bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden",
-														children: /* @__PURE__ */ jsx("div", {
-															className: "h-full bg-[#CE1141] rounded-full transition-all duration-500",
-															style: { width: `${Math.min(100, Math.max(0, activeStat.threePtPct))}%` }
-														})
-													}),
-													/* @__PURE__ */ jsxs("span", {
-														className: "font-mono text-[10px] text-slate-400 dark:text-zinc-500 block text-right",
-														children: [activeStat.threePt, " 命中/出手"]
-													})
-												]
-											}),
-											/* @__PURE__ */ jsxs("div", {
-												className: "space-y-1.5",
-												children: [
-													/* @__PURE__ */ jsxs("div", {
-														className: "flex items-baseline justify-between text-xs",
-														children: [/* @__PURE__ */ jsx("span", {
-															className: "font-semibold text-slate-600 dark:text-zinc-400 text-[11px]",
-															children: "罚球 FT%"
-														}), /* @__PURE__ */ jsxs("span", {
-															className: "font-mono font-black text-slate-900 dark:text-white text-sm",
-															children: [activeStat.ftPct.toFixed(1), "%"]
-														})]
-													}),
-													/* @__PURE__ */ jsx("div", {
-														className: "h-1.5 w-full bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden",
-														children: /* @__PURE__ */ jsx("div", {
-															className: "h-full bg-slate-800 dark:bg-zinc-200 rounded-full transition-all duration-500",
-															style: { width: `${Math.min(100, Math.max(0, activeStat.ftPct))}%` }
-														})
-													}),
-													/* @__PURE__ */ jsxs("span", {
-														className: "font-mono text-[10px] text-slate-400 dark:text-zinc-500 block text-right",
-														children: [activeStat.ft, " 命中/出手"]
-													})
-												]
-											})
-										]
-									})
-								}),
-								/* @__PURE__ */ jsx("div", {
-									className: "border border-slate-200 dark:border-white/10 rounded-xl bg-slate-50/70 dark:bg-white/[0.02] p-2.5",
-									children: /* @__PURE__ */ jsxs("div", {
-										className: "grid grid-cols-4 divide-x divide-slate-200 dark:divide-white/5 text-center text-xs",
-										children: [
-											/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-												className: "text-[10px] text-slate-500 dark:text-zinc-400 block",
-												children: "抢断 STL"
-											}), /* @__PURE__ */ jsx("strong", {
-												className: "font-mono text-slate-900 dark:text-white text-sm",
-												children: activeStat.stl.toFixed(1)
-											})] }),
-											/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-												className: "text-[10px] text-slate-500 dark:text-zinc-400 block",
-												children: "盖帽 BLK"
-											}), /* @__PURE__ */ jsx("strong", {
-												className: "font-mono text-slate-900 dark:text-white text-sm",
-												children: activeStat.blk.toFixed(1)
-											})] }),
-											/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-												className: "text-[10px] text-slate-500 dark:text-zinc-400 block",
-												children: "失误 TO"
-											}), /* @__PURE__ */ jsx("strong", {
-												className: "font-mono text-slate-700 dark:text-zinc-300 text-sm",
-												children: activeStat.tov.toFixed(1)
-											})] }),
-											/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-												className: "text-[10px] text-slate-500 dark:text-zinc-400 block",
-												children: "先发率 GS/GP"
-											}), /* @__PURE__ */ jsxs("strong", {
-												className: "font-mono text-slate-900 dark:text-white text-xs",
-												children: [
-													activeStat.gs,
-													"/",
-													activeStat.gp
-												]
-											})] })
-										]
-									})
-								})
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+									className: "text-[19px] font-black text-[#CE1141]",
+									children: activeStat.pts.toFixed(1)
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "得分"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+									className: "text-[19px] font-black text-ink",
+									children: activeStat.reb.toFixed(1)
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "篮板"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+									className: "text-[19px] font-black text-ink",
+									children: activeStat.ast.toFixed(1)
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "助攻"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+									className: "text-[19px] font-black text-ink",
+									children: activeStat.mpg.toFixed(1)
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "时间"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+									className: "text-[16px] font-bold text-ink-2",
+									children: activeStat.stl.toFixed(1)
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "抢断"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+									className: "text-[16px] font-bold text-ink-2",
+									children: activeStat.blk.toFixed(1)
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "盖帽"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+									className: "text-[16px] font-bold text-ink-2",
+									children: activeStat.tov.toFixed(1)
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "失误"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
+									className: "text-[15px] font-bold text-ink-2",
+									children: [
+										activeStat.gs,
+										"/",
+										activeStat.gp
+									]
+								}), /* @__PURE__ */ jsx("div", {
+									className: "text-[11px] font-sans text-ink-4 mt-0.5",
+									children: "先发/场"
+								})] })
 							]
-						}) : null, /* @__PURE__ */ jsxs("div", {
-							className: "pt-2",
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "grid grid-cols-3 gap-3 px-4 sm:px-6 py-3.5 border-b-[6px] border-bg-sunk font-mono",
+							children: [
+								/* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-baseline justify-between text-xs mb-1.5",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "font-sans text-ink-3 text-[11px]",
+											children: "投篮"
+										}), /* @__PURE__ */ jsxs("strong", {
+											className: "text-ink font-extrabold",
+											children: [activeStat.fgPct.toFixed(1), "%"]
+										})]
+									}),
+									/* @__PURE__ */ jsx("div", {
+										className: "h-1 bg-bg-sunk rounded-full overflow-hidden",
+										children: /* @__PURE__ */ jsx("div", {
+											className: "h-full bg-ink rounded-full",
+											style: { width: `${Math.min(100, activeStat.fgPct)}%` }
+										})
+									}),
+									/* @__PURE__ */ jsx("div", {
+										className: "text-[10.5px] text-ink-4 mt-1",
+										children: activeStat.fg.replace("-", " / ")
+									})
+								] }),
+								/* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-baseline justify-between text-xs mb-1.5",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "font-sans text-ink-3 text-[11px]",
+											children: "三分"
+										}), /* @__PURE__ */ jsxs("strong", {
+											className: "text-[#CE1141] font-extrabold",
+											children: [activeStat.threePtPct.toFixed(1), "%"]
+										})]
+									}),
+									/* @__PURE__ */ jsx("div", {
+										className: "h-1 bg-bg-sunk rounded-full overflow-hidden",
+										children: /* @__PURE__ */ jsx("div", {
+											className: "h-full bg-[#CE1141] rounded-full",
+											style: { width: `${Math.min(100, activeStat.threePtPct)}%` }
+										})
+									}),
+									/* @__PURE__ */ jsx("div", {
+										className: "text-[10.5px] text-ink-4 mt-1",
+										children: activeStat.threePt.replace("-", " / ")
+									})
+								] }),
+								/* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-baseline justify-between text-xs mb-1.5",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "font-sans text-ink-3 text-[11px]",
+											children: "罚球"
+										}), /* @__PURE__ */ jsxs("strong", {
+											className: "text-ink font-extrabold",
+											children: [activeStat.ftPct.toFixed(1), "%"]
+										})]
+									}),
+									/* @__PURE__ */ jsx("div", {
+										className: "h-1 bg-bg-sunk rounded-full overflow-hidden",
+										children: /* @__PURE__ */ jsx("div", {
+											className: "h-full bg-ink rounded-full",
+											style: { width: `${Math.min(100, activeStat.ftPct)}%` }
+										})
+									}),
+									/* @__PURE__ */ jsx("div", {
+										className: "text-[10.5px] text-ink-4 mt-1",
+										children: activeStat.ft.replace("-", " / ")
+									})
+								] })
+							]
+						})] }) : null,
+						/* @__PURE__ */ jsxs("div", {
+							className: "pt-3 pb-4",
 							children: [/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center justify-between mb-2",
-								children: [/* @__PURE__ */ jsxs("span", {
-									className: "font-bold text-slate-900 dark:text-white text-xs flex items-center gap-1.5",
-									children: [/* @__PURE__ */ jsx("span", { className: "w-1.5 h-3 bg-[#CE1141] rounded-full" }), "生涯历年赛季数据对照"]
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-1 text-[11px]",
-									children: [/* @__PURE__ */ jsxs("button", {
-										type: "button",
-										onClick: () => setHistoryTableTab("regular"),
-										className: `px-2.5 py-0.5 rounded-md font-medium transition-colors ${historyTableTab === "regular" ? "bg-[#CE1141] text-white font-bold" : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"}`,
-										children: [
-											"常规赛 (",
-											regSeasonsList.length,
-											")"
-										]
-									}), /* @__PURE__ */ jsxs("button", {
-										type: "button",
-										onClick: () => setHistoryTableTab("playoff"),
-										className: `px-2.5 py-0.5 rounded-md font-medium transition-colors ${historyTableTab === "playoff" ? "bg-[#CE1141] text-white font-bold" : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"}`,
-										children: [
-											"季后赛 (",
-											playoffSeasonsList.length,
-											")"
-										]
-									})]
-								})]
+								className: "px-4 sm:px-6 mb-2 text-[13px] font-extrabold text-ink",
+								children: [
+									"生涯历年表现（",
+									competitionType === "regular" ? "常规赛" : "季后赛",
+									"）"
+								]
 							}), /* @__PURE__ */ jsx("div", {
-								className: "border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-2xs",
+								className: "overflow-x-auto",
 								children: /* @__PURE__ */ jsxs("table", {
-									className: "w-full text-left text-xs table-fixed",
+									className: "w-full text-right text-xs font-mono",
 									children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
-										className: "bg-slate-50 dark:bg-white/[0.03] text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-white/10 text-[10.5px] font-semibold select-none",
+										className: "text-ink-4 border-b border-line-soft text-[11px] font-sans",
 										children: [
 											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-2.5 w-[24%] sm:w-[20%]",
+												className: "py-2 pl-4 sm:pl-6 pr-2 text-left font-semibold",
 												children: "赛季"
 											}),
 											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[8%]",
+												className: "py-2 px-2 font-semibold",
 												children: "场次"
 											}),
 											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[8%]",
-												children: "首发"
-											}),
-											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[10%]",
+												className: "py-2 px-2 font-semibold",
 												children: "时间"
 											}),
 											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[12%] font-bold text-slate-900 dark:text-white",
+												className: "py-2 px-2 font-semibold",
 												children: "得分"
 											}),
 											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[11%]",
+												className: "py-2 px-2 font-semibold",
 												children: "篮板"
 											}),
 											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[11%]",
+												className: "py-2 px-2 font-semibold",
 												children: "助攻"
 											}),
 											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[11%]",
-												children: "命中率"
-											}),
-											/* @__PURE__ */ jsx("th", {
-												className: "py-2 px-1 text-center w-[11%] hidden sm:table-cell",
-												children: "三分%"
+												className: "py-2 pl-2 pr-4 sm:pr-6 font-semibold",
+												children: "命中%"
 											})
 										]
 									}) }), /* @__PURE__ */ jsx("tbody", {
-										className: "divide-y divide-slate-100 dark:divide-white/5 font-mono text-[11px]",
-										children: (historyTableTab === "regular" ? regSeasonsList : playoffSeasonsList).length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
-											colSpan: 9,
-											className: "py-5 text-center text-slate-400 dark:text-zinc-500 font-sans",
+										className: "divide-y divide-line-soft text-[12px]",
+										children: historyList.length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
+											colSpan: 7,
+											className: "py-5 text-center text-ink-4 font-sans",
 											children: "暂无记录"
-										}) }) : (historyTableTab === "regular" ? regSeasonsList : playoffSeasonsList).map((sKey) => {
-											const s = historyTableTab === "regular" ? player.seasons?.[sKey] : player.playoffSeasons?.[sKey];
+										}) }) : historyList.map((sKey) => {
+											const s = competitionType === "regular" ? player.seasons?.[sKey] : player.playoffSeasons?.[sKey];
 											const isCurrent = sKey === selectedSeason;
-											const is2026 = sKey === "2026-27";
 											const noData = !s || s.gp === 0;
 											return /* @__PURE__ */ jsxs("tr", {
-												onClick: () => {
-													setSelectedSeason(sKey);
-													setCompetitionType(historyTableTab);
-												},
-												className: `cursor-pointer transition-colors ${isCurrent ? "bg-[#CE1141]/10 text-slate-900 dark:text-white font-bold" : "text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-white/[0.03]"}`,
+												onClick: () => setSelectedSeason(sKey),
+												className: `cursor-pointer ${isCurrent ? "bg-[#CE1141]/[0.06]" : "hover:bg-bg-sunk/50"}`,
 												children: [
 													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-2.5 font-sans truncate",
-														children: /* @__PURE__ */ jsxs("span", {
-															className: "flex items-center gap-1",
-															children: [
-																isCurrent && /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#CE1141]" }),
-																sKey,
-																" ",
-																is2026 ? "(最新)" : ""
-															]
-														})
+														className: `py-2.5 pl-4 sm:pl-6 pr-2 text-left font-sans whitespace-nowrap ${isCurrent ? "font-extrabold text-[#CE1141]" : "font-bold text-ink"}`,
+														children: sKey
 													}),
 													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center",
-														children: noData ? "未登场" : s.gp
+														className: "py-2.5 px-2 text-ink-3",
+														children: noData ? "--" : s.gp
 													}),
 													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center",
-														children: noData ? "--" : s.gs
-													}),
-													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center",
+														className: "py-2.5 px-2 text-ink-3",
 														children: noData ? "--" : s.mpg.toFixed(1)
 													}),
 													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center font-bold text-[#CE1141]",
+														className: "py-2.5 px-2 font-bold text-[#CE1141]",
 														children: noData ? "--" : s.pts.toFixed(1)
 													}),
 													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center",
+														className: "py-2.5 px-2 text-ink-2",
 														children: noData ? "--" : s.reb.toFixed(1)
 													}),
 													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center",
+														className: "py-2.5 px-2 text-ink-2",
 														children: noData ? "--" : s.ast.toFixed(1)
 													}),
 													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center",
+														className: "py-2.5 pl-2 pr-4 sm:pr-6 text-ink-2",
 														children: noData ? "--" : `${s.fgPct.toFixed(1)}%`
-													}),
-													/* @__PURE__ */ jsx("td", {
-														className: "py-2 px-1 text-center hidden sm:table-cell",
-														children: noData ? "--" : `${s.threePtPct.toFixed(1)}%`
 													})
 												]
 											}, sKey);
@@ -6480,21 +7564,1808 @@ function RocketsPlayerModal({ player, onClose }) {
 									})]
 								})
 							})]
-						})]
-					}),
-					/* @__PURE__ */ jsx("div", {
-						className: "px-4 sm:px-6 py-3 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#121418] flex items-center justify-end",
-						children: /* @__PURE__ */ jsx("button", {
-							type: "button",
-							onClick: onClose,
-							className: "px-5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-semibold transition-all shadow-2xs",
-							children: "关闭"
 						})
-					})
-				]
-			})]
+					]
+				})
+			]
 		})
 	});
+}
+//#endregion
+//#region app/features/schedule/LotteryBallMachine.tsx
+var NO1_BLOCKED_ORIG$1 = /* @__PURE__ */ new Set(["WAS", "WSH"]);
+var TOP5_BLOCKED_ORIG$1 = /* @__PURE__ */ new Set(["UTA", "UTAH"]);
+function parseWinPct(winPct, record) {
+	const n = Number.parseFloat(winPct);
+	if (Number.isFinite(n)) return n;
+	const m = record.match(/(\d+)\s*-\s*(\d+)/);
+	if (m) {
+		const w = Number.parseInt(m[1] ?? "0", 10);
+		const l = Number.parseInt(m[2] ?? "0", 10);
+		if (w + l > 0) return w / (w + l);
+	}
+	return .5;
+}
+function weightedPick(pool) {
+	const total = pool.reduce((s, t) => s + t.balls, 0);
+	let r = Math.random() * total;
+	for (const t of pool) {
+		r -= t.balls;
+		if (r <= 0) return t;
+	}
+	return pool[pool.length - 1];
+}
+function checkRuleViolation(team, rank, pool) {
+	if (rank === 1 && team.no1Blocked) return `${team.pick.origNameCn}（${team.pick.origAbbr}）为 2026 状元，2027 禁拿状元，已放回重抽`;
+	if (rank <= 5 && team.top5Blocked) return `${team.pick.origNameCn}（${team.pick.origAbbr}）连续两年进前 5，第 ${rank} 顺位禁选，已放回重抽`;
+	if (rank <= 12) {
+		const slotsLeft = 12 - rank + 1;
+		if (pool.filter((x) => x.relegated).length >= slotsLeft && !team.relegated) return `触发降级球队保底前 12 保护，${team.pick.origNameCn}球已放回重抽`;
+	}
+	return null;
+}
+function LotteryBallMachine({ baseLotteryPicks, logoForAbbr, onDrawnChange, resolvedLastDrawn, onShare, resetKey }) {
+	const canvasRef = useRef(null);
+	const imgCacheRef = useRef({});
+	const ballsRef = useRef([]);
+	const spinningRef = useRef(false);
+	const autoTimerRef = useRef(null);
+	const [pool, setPool] = useState([]);
+	const [drawn, setDrawn] = useState([]);
+	const [spinning, setSpinning] = useState(false);
+	const [lastDrawn, setLastDrawn] = useState(null);
+	const [forcedNote, setForcedNote] = useState(null);
+	const [rejectInfo, setRejectInfo] = useState(null);
+	const lotCount = baseLotteryPicks.length;
+	const currentRank = drawn.length + 1;
+	const isDone = drawn.length >= lotCount && lotCount > 0;
+	useEffect(() => {
+		if (autoTimerRef.current) {
+			clearTimeout(autoTimerRef.current);
+			autoTimerRef.current = null;
+		}
+		spinningRef.current = false;
+		setSpinning(false);
+		setDrawn([]);
+		setLastDrawn(null);
+		setRejectInfo(null);
+		if (!baseLotteryPicks.length) {
+			setPool([]);
+			ballsRef.current = [];
+			return;
+		}
+		const byRecord = [...baseLotteryPicks].sort((a, b) => parseWinPct(a.winPct, a.record) - parseWinPct(b.winPct, b.record));
+		const relegatedSeeds = new Set(byRecord.slice(0, 3).map((p) => p.seed));
+		const initialPool = baseLotteryPicks.map((p) => {
+			const relegated = relegatedSeeds.has(p.seed);
+			const balls = p.seed <= 10 ? relegated ? 2 : 3 : p.seed <= 14 ? 2 : 1;
+			const orig = p.origAbbr.toUpperCase();
+			return {
+				pick: p,
+				balls,
+				relegated,
+				no1Blocked: NO1_BLOCKED_ORIG$1.has(orig),
+				top5Blocked: TOP5_BLOCKED_ORIG$1.has(orig)
+			};
+		});
+		setPool(initialPool);
+		for (const item of initialPool) {
+			const abbr = item.pick.origAbbr;
+			if (!imgCacheRef.current[abbr]) {
+				const img = new Image();
+				img.crossOrigin = "anonymous";
+				img.src = logoForAbbr(abbr);
+				imgCacheRef.current[abbr] = img;
+			}
+		}
+		const R = 81;
+		const initBalls = [];
+		for (const item of initialPool) for (let i = 0; i < item.balls; i++) {
+			const a = Math.random() * Math.PI * 2;
+			const d = Math.random() * 58.5;
+			initBalls.push({
+				origAbbr: item.pick.origAbbr,
+				x: R + Math.cos(a) * d,
+				y: R + Math.sin(a) * d,
+				vx: (Math.random() - .5) * 2.6,
+				vy: (Math.random() - .5) * 2.6
+			});
+		}
+		ballsRef.current = initBalls;
+		return () => {
+			if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
+		};
+	}, [resetKey, lotCount]);
+	useEffect(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const CSS_SIZE = 162;
+		const DPR = Math.max(window.devicePixelRatio || 1, 2);
+		canvas.width = CSS_SIZE * DPR;
+		canvas.height = CSS_SIZE * DPR;
+		ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = "high";
+		const R = CSS_SIZE / 2;
+		const BALL_R = 12.5;
+		let rafId = 0;
+		const tick = () => {
+			ctx.clearRect(0, 0, CSS_SIZE, CSS_SIZE);
+			const isSpin = spinningRef.current;
+			const spdMul = isSpin ? 1.9 : .28;
+			for (const b of ballsRef.current) {
+				b.vy += isSpin ? .14 : .06;
+				if (isSpin && b.y > 103 && Math.abs(b.x - R) < 38) {
+					b.vy -= .72 + Math.random() * .4;
+					b.vx += (Math.random() - .5) * .85;
+				}
+				b.x += b.vx * spdMul;
+				b.y += b.vy * spdMul;
+				const dx = b.x - R;
+				const dy = b.y - R;
+				const dist = Math.hypot(dx, dy);
+				const maxD = 65.5;
+				if (dist > maxD) {
+					const nx = dx / dist;
+					const ny = dy / dist;
+					b.x = R + nx * maxD;
+					b.y = R + ny * maxD;
+					const dot = b.vx * nx + b.vy * ny;
+					b.vx = (b.vx - 2 * dot * nx) * .86;
+					b.vy = (b.vy - 2 * dot * ny) * .86;
+				}
+				const s = Math.hypot(b.vx, b.vy);
+				if (s > 6) {
+					b.vx = b.vx / s * 6;
+					b.vy = b.vy / s * 6;
+				}
+				const g = ctx.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, BALL_R);
+				g.addColorStop(0, "#ffffff");
+				g.addColorStop(.75, "#f8fafc");
+				g.addColorStop(1, "#cbd5e1");
+				ctx.beginPath();
+				ctx.arc(b.x, b.y, BALL_R, 0, Math.PI * 2);
+				ctx.fillStyle = g;
+				ctx.fill();
+				ctx.strokeStyle = "#cbd5e1";
+				ctx.lineWidth = .8;
+				ctx.stroke();
+				const im = imgCacheRef.current[b.origAbbr];
+				if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, b.x - 8.5, b.y - 8.5, 17, 17);
+			}
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, []);
+	const poolRef = useRef(pool);
+	poolRef.current = pool;
+	const drawnRef = useRef(drawn);
+	drawnRef.current = drawn;
+	const stopAndDrawOne = () => {
+		const curPool = poolRef.current;
+		const curDrawn = drawnRef.current;
+		const rank = curDrawn.length + 1;
+		if (rank > lotCount || curPool.length === 0) return true;
+		spinningRef.current = false;
+		setSpinning(false);
+		const relegatedPool = curPool.filter((x) => x.relegated);
+		const isDirectPick12 = rank === 12 && relegatedPool.length === 1;
+		const chosen = isDirectPick12 ? relegatedPool[0] : weightedPick(curPool);
+		const violation = isDirectPick12 ? null : checkRuleViolation(chosen, rank, curPool);
+		if (violation) {
+			setRejectInfo({
+				team: chosen.pick,
+				msg: violation
+			});
+			setForcedNote(null);
+			setLastDrawn(null);
+			return false;
+		}
+		setRejectInfo(null);
+		setForcedNote(isDirectPick12 ? `降级球队保底前 12 顺位：第 12 顺位为前 12 最后席位，直接锁定未中签的降级球队 ${chosen.pick.origNameCn}` : null);
+		const nextPool = curPool.filter((x) => x.pick.origAbbr !== chosen.pick.origAbbr);
+		const nextDrawn = [...curDrawn, {
+			...chosen.pick,
+			pick: rank
+		}];
+		ballsRef.current = ballsRef.current.filter((b) => b.origAbbr !== chosen.pick.origAbbr);
+		poolRef.current = nextPool;
+		drawnRef.current = nextDrawn;
+		setPool(nextPool);
+		setDrawn(nextDrawn);
+		setLastDrawn(chosen.pick);
+		onDrawnChange(nextDrawn, nextDrawn.length >= lotCount);
+		return true;
+	};
+	const handleMainClick = () => {
+		if (autoTimerRef.current) {
+			clearTimeout(autoTimerRef.current);
+			autoTimerRef.current = null;
+		}
+		if (isDone) return;
+		if (!spinning) {
+			spinningRef.current = true;
+			setSpinning(true);
+			setRejectInfo(null);
+		} else stopAndDrawOne();
+	};
+	const handleAutoFinish = () => {
+		if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
+		const step = () => {
+			if (drawnRef.current.length >= lotCount) return;
+			spinningRef.current = true;
+			setSpinning(true);
+			autoTimerRef.current = setTimeout(() => {
+				stopAndDrawOne();
+				if (drawnRef.current.length < lotCount) autoTimerRef.current = setTimeout(step, 240);
+			}, 220);
+		};
+		step();
+	};
+	const displayDrawn = resolvedLastDrawn ?? lastDrawn;
+	const ballsLeft = pool.reduce((s, t) => s + t.balls, 0);
+	const tubeTeam = rejectInfo?.team ?? displayDrawn;
+	return /* @__PURE__ */ jsxs("div", {
+		className: "m-3.5 rounded-2xl bg-surface border border-line p-3.5",
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: "flex items-center justify-between pb-2.5 mb-3 border-b border-line-soft",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-2 text-[12.5px] font-bold text-ink",
+				children: [/* @__PURE__ */ jsx("span", { className: `size-2 rounded-full ${spinning ? "bg-accent animate-pulse" : isDone ? "bg-emerald-500" : "bg-ink-4"}` }), /* @__PURE__ */ jsx("span", { children: isDone ? "乐透抽签完成 · 完整 60 顺位已生成" : spinning ? `第 ${currentRank} 顺位摇奖中，点击停止出球` : `第 ${currentRank} 顺位${currentRank === 1 ? "（状元签）" : ""}待抽取` })]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "text-[11.5px] text-ink-3 font-mono",
+				children: [
+					"舱内 ",
+					/* @__PURE__ */ jsx("strong", {
+						className: "text-ink",
+						children: ballsLeft
+					}),
+					" 球 ·",
+					" ",
+					/* @__PURE__ */ jsx("strong", {
+						className: "text-ink",
+						children: pool.length
+					}),
+					" 队"
+				]
+			})]
+		}), /* @__PURE__ */ jsxs("div", {
+			className: "flex items-center gap-3.5",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex flex-col items-center shrink-0",
+				children: [
+					/* @__PURE__ */ jsx("div", {
+						className: "w-11 h-9 border-x border-slate-300 dark:border-slate-600 bg-bg-sunk/60 flex items-center justify-center z-10",
+						children: tubeTeam && !spinning && /* @__PURE__ */ jsx("div", {
+							className: `size-8 rounded-full bg-white border border-slate-300 shadow-xs flex items-center justify-center ${rejectInfo ? "ring-2 ring-amber-500" : ""}`,
+							children: /* @__PURE__ */ jsx("img", {
+								src: logoForAbbr(tubeTeam.origAbbr),
+								alt: tubeTeam.origAbbr,
+								className: "size-5.5 object-contain"
+							})
+						})
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "size-[162px] rounded-full border-2 border-slate-300 dark:border-slate-600 bg-[radial-gradient(circle_at_35%_28%,#ffffff_0%,#f8fafc_68%,#e2e8f0_100%)] dark:bg-[radial-gradient(circle_at_35%_28%,#1e293b_0%,#0f172a_75%,#020617_100%)] shadow-[inset_0_2px_10px_rgba(15,23,42,0.06)] overflow-hidden",
+						children: /* @__PURE__ */ jsx("canvas", {
+							ref: canvasRef,
+							className: "block size-[162px]"
+						})
+					}),
+					/* @__PURE__ */ jsx("div", { className: "w-24 h-2.5 -mt-1 rounded-b-lg bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600" })
+				]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "flex-1 min-w-0 flex flex-col gap-2.5",
+				children: [/* @__PURE__ */ jsx("div", {
+					className: `rounded-xl p-2.5 border min-h-[78px] flex flex-col justify-center ${rejectInfo ? "bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700" : lastDrawn?.isRocketsRelated ? "bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800" : "bg-bg-sunk/70 border-line"}`,
+					children: rejectInfo ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ jsx("span", {
+							className: "font-mono text-[16px] font-black text-amber-600",
+							children: "重抽"
+						}), /* @__PURE__ */ jsx("img", {
+							src: logoForAbbr(rejectInfo.team.origAbbr),
+							alt: "",
+							className: "size-6 object-contain"
+						})]
+					}), /* @__PURE__ */ jsx("div", {
+						className: "text-[11.5px] text-ink-2 mt-1 leading-snug",
+						children: rejectInfo.msg
+					})] }) : displayDrawn ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ jsxs("span", {
+							className: `font-mono text-[19px] font-black ${drawn.length <= 4 ? "text-accent" : "text-ink"}`,
+							children: ["#", String(drawn.length).padStart(2, "0")]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ jsx("img", {
+								src: logoForAbbr(displayDrawn.origAbbr),
+								alt: "",
+								className: "size-6 object-contain"
+							}), displayDrawn.origAbbr !== displayDrawn.destAbbr && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+								className: "text-ink-4 text-xs font-bold",
+								children: "→"
+							}), /* @__PURE__ */ jsx("img", {
+								src: logoForAbbr(displayDrawn.destAbbr),
+								alt: "",
+								className: "size-6 object-contain"
+							})] })]
+						})]
+					}), /* @__PURE__ */ jsx("div", {
+						className: "text-[11.5px] text-ink-2 mt-1 leading-snug",
+						children: forcedNote ? forcedNote : displayDrawn.origAbbr !== displayDrawn.destAbbr ? `抽出 ${displayDrawn.origNameCn}球 → 归属 ${displayDrawn.destNameCn} · 战绩 ${displayDrawn.record}` : `抽出 ${displayDrawn.origNameCn}球 · 战绩 ${displayDrawn.record} · 状元 ${displayDrawn.odds1}`
+					})] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
+						className: "font-mono text-[18px] font-black text-ink",
+						children: "#01"
+					}), /* @__PURE__ */ jsx("div", {
+						className: "text-[11.5px] text-ink-3 mt-1 leading-snug",
+						children: "点击「开始摇奖」启动第 1 顺位抽球，舱内为实时 16 支原乐透球队乒乓球。"
+					})] })
+				}), /* @__PURE__ */ jsx("div", {
+					className: "flex flex-col gap-1.5 w-full",
+					children: isDone ? /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: onShare,
+						className: "w-full h-9 rounded-lg border border-black/15 dark:border-white/15 bg-white/80 dark:bg-white/10 backdrop-blur-md shadow-[0_2px_8px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14)] text-ink text-[12.5px] font-bold hover:bg-bg-sunk/60 active:scale-[0.98] transition-all",
+						children: "分享"
+					}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: handleMainClick,
+						className: `w-full h-9 rounded-lg px-2.5 text-[12.5px] font-bold transition-all active:scale-95 whitespace-nowrap ${spinning ? "bg-accent text-white" : "bg-ink text-surface"}`,
+						children: spinning ? `停止出球（#${currentRank}）` : `开始摇奖（#${currentRank}）`
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: handleAutoFinish,
+						className: "w-full h-8 rounded-lg px-2.5 text-[12px] font-semibold border border-line bg-surface text-ink-2 hover:bg-bg-sunk transition-colors whitespace-nowrap",
+						children: "自动抽完"
+					})] })
+				})]
+			})]
+		})]
+	});
+}
+//#endregion
+//#region app/features/community/CommentSection.tsx
+function CommentSection({ targetType, targetId, title = "评论区" }) {
+	const { user } = useCurrentUser();
+	const [comments, setComments] = useState([]);
+	const [loading, setLoading] = useState(true);
+	const [body, setBody] = useState("");
+	const [submitting, setSubmitting] = useState(false);
+	const [error, setError] = useState(null);
+	const [authOpen, setAuthOpen] = useState(false);
+	const load = () => {
+		fetchComments(targetType, targetId).then((items) => setComments(items)).catch(() => {}).finally(() => setLoading(false));
+	};
+	useEffect(() => {
+		setLoading(true);
+		load();
+	}, [
+		targetType,
+		targetId,
+		user?.id
+	]);
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		if (!user) {
+			setAuthOpen(true);
+			return;
+		}
+		const text = body.trim();
+		if (!text) return;
+		setSubmitting(true);
+		setError(null);
+		try {
+			const created = await postComment({
+				targetType,
+				targetId,
+				body: text
+			});
+			setComments((prev) => [created, ...prev]);
+			setBody("");
+		} catch (err) {
+			setError(err instanceof Error ? err.message : "发布失败");
+		} finally {
+			setSubmitting(false);
+		}
+	};
+	const handleLike = async (c) => {
+		if (!user) {
+			setAuthOpen(true);
+			return;
+		}
+		try {
+			const res = await toggleCommentLike(c.id);
+			setComments((prev) => prev.map((x) => x.id === c.id ? {
+				...x,
+				likedByMe: res.liked,
+				likesCount: res.likesCount
+			} : x));
+		} catch {}
+	};
+	const handleDelete = async (id) => {
+		try {
+			await deleteComment(id);
+			setComments((prev) => prev.filter((x) => x.id !== id));
+		} catch {}
+	};
+	return /* @__PURE__ */ jsxs("section", {
+		className: "mt-8 pt-6 border-t border-line-soft",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				className: "flex items-center justify-between mb-3",
+				children: /* @__PURE__ */ jsxs("h2", {
+					className: "text-[15.5px] font-black text-ink tracking-tight",
+					children: [title, /* @__PURE__ */ jsxs("span", {
+						className: "ml-2 text-[12px] font-semibold text-ink-4 num",
+						children: [comments.length, " 条"]
+					})]
+				})
+			}),
+			/* @__PURE__ */ jsxs("form", {
+				onSubmit: handleSubmit,
+				className: "rounded-xl border border-line bg-surface p-3 mb-4",
+				children: [
+					/* @__PURE__ */ jsx("textarea", {
+						rows: 2,
+						maxLength: 500,
+						value: body,
+						onChange: (e) => setBody(e.target.value),
+						onFocus: () => {
+							if (!user) setAuthOpen(true);
+						},
+						placeholder: user ? `以 ${user.displayName} 的身份聊聊你的看法...` : "登录后即可发表评论、为球迷观点点赞",
+						className: "w-full resize-none bg-transparent text-[13.5px] text-ink placeholder:text-ink-4 outline-none"
+					}),
+					error && /* @__PURE__ */ jsx("div", {
+						className: "mt-1.5 text-[12px] text-accent",
+						children: error
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "mt-2 pt-2 border-t border-line-soft flex items-center justify-between",
+						children: [/* @__PURE__ */ jsxs("span", {
+							className: "text-[11px] text-ink-4",
+							children: [body.length, "/500"]
+						}), /* @__PURE__ */ jsx("button", {
+							type: "submit",
+							disabled: submitting || !!user && body.trim().length === 0,
+							className: "px-3.5 py-1.5 rounded-lg bg-ink text-surface text-[12px] font-bold hover:opacity-90 disabled:opacity-40 transition-all",
+							children: submitting ? "发送中..." : user ? "发表评论" : "登录后发言"
+						})]
+					})
+				]
+			}),
+			loading ? /* @__PURE__ */ jsx("div", {
+				className: "py-6 text-center text-[12.5px] text-ink-4",
+				children: "加载评论中..."
+			}) : comments.length === 0 ? /* @__PURE__ */ jsx("div", {
+				className: "py-6 text-center text-[12.5px] text-ink-4",
+				children: "暂无评论，来抢个沙发聊聊吧"
+			}) : /* @__PURE__ */ jsx("div", {
+				className: "divide-y divide-line-soft rounded-xl border border-line bg-surface px-3.5",
+				children: comments.map((c) => /* @__PURE__ */ jsxs("div", {
+					className: "py-3",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center gap-2 min-w-0",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "size-6 rounded-full flex items-center justify-center text-[10px] font-black text-white shrink-0",
+									style: { backgroundColor: c.author.avatarColor },
+									children: c.author.displayName.slice(0, 1).toUpperCase()
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-[13px] font-bold text-ink truncate",
+									children: c.author.displayName
+								})]
+							}), /* @__PURE__ */ jsx("span", {
+								className: "text-[11px] text-ink-4 shrink-0",
+								children: relativeTime(c.createdAt)
+							})]
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "mt-1.5 pl-8 text-[13.5px] leading-relaxed text-ink-2 whitespace-pre-wrap break-words",
+							children: c.body
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "mt-1.5 pl-8 flex items-center gap-4 text-[11.5px] text-ink-3",
+							children: [/* @__PURE__ */ jsxs("button", {
+								type: "button",
+								onClick: () => handleLike(c),
+								className: `inline-flex items-center gap-1 transition-colors ${c.likedByMe ? "text-accent font-bold" : "hover:text-ink"}`,
+								children: [/* @__PURE__ */ jsx("span", { children: c.likedByMe ? "已赞" : "赞" }), c.likesCount > 0 && /* @__PURE__ */ jsx("span", {
+									className: "num",
+									children: c.likesCount
+								})]
+							}), c.isMine && /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => handleDelete(c.id),
+								className: "text-ink-4 hover:text-accent transition-colors",
+								children: "删除"
+							})]
+						})
+					]
+				}, c.id))
+			}),
+			/* @__PURE__ */ jsx(AuthModal, {
+				open: authOpen,
+				onClose: () => setAuthOpen(false)
+			})
+		]
+	});
+}
+//#endregion
+//#region app/features/schedule/DraftSimSection.tsx
+var LOTTERY_RULES_CN = [
+	"16支球队的抽签阵容包括：10支未能进入附加赛的球队、4支9/10号种子球队以及2支7/8号附加赛失利球队。",
+	"根据球队排名分配抽签球：未进入附加赛的球队获得 3 个球，9/10 支附加赛种子球队获得 2 个球，7/8 支附加赛失利球队获得 1 个球。",
+	"战绩最差的三支球队将被“降级”，并受到失去一个选秀球的处罚（总抽签球数从 3 个减少到 2 个）。",
+	"前16名全部通过抽奖方式产生。",
+	"被降级的球队保证获得前12顺位选秀权。",
+	"选秀限制规定，一支球队的首轮选秀权不能连续两年都是状元，也不能连续三年都是前五顺位。",
+	"7/8 附加赛获胜球队和非附加赛季后赛球队，按战绩排序，分配第 17-30 顺位（季后赛种子排名和结果无关紧要）。",
+	"季后赛战绩相同的球队将通过随机抽签决定先选秀权。",
+	"第二轮的前16个选号与彩票开奖顺序相反。",
+	"第二轮剩余的选秀顺位按照第17至30顺位进行，如果出现平局，则按各队首轮选秀顺位的倒序进行。"
+];
+var NO1_BLOCKED_ORIG = /* @__PURE__ */ new Set(["WAS", "WSH"]);
+var TOP5_BLOCKED_ORIG = /* @__PURE__ */ new Set(["UTA", "UTAH"]);
+function resolveDynamicSwaps(picks) {
+	const next = picks.map((p) => ({ ...p }));
+	const r1 = next.slice(0, 30);
+	const findIndices = (set) => {
+		const out = [];
+		for (let i = 0; i < r1.length; i++) if (set.has(r1[i].origAbbr.toUpperCase())) out.push(i);
+		out.sort((a, b) => r1[a].pick - r1[b].pick);
+		return out;
+	};
+	const utaPool = findIndices(/* @__PURE__ */ new Set([
+		"UTA",
+		"UTAH",
+		"CLE",
+		"MIN"
+	]));
+	if (utaPool.length === 3) {
+		const targets = [
+			{
+				destAbbr: "MEM",
+				destNameCn: "灰熊",
+				isRocketsRelated: false
+			},
+			{
+				destAbbr: "UTAH",
+				destNameCn: "爵士",
+				isRocketsRelated: false
+			},
+			{
+				destAbbr: "PHX",
+				destNameCn: "太阳",
+				isRocketsRelated: false
+			}
+		];
+		for (let k = 0; k < 3; k++) {
+			const idx = utaPool[k];
+			next[idx] = {
+				...next[idx],
+				...targets[k]
+			};
+		}
+	}
+	const milNoPool = findIndices(/* @__PURE__ */ new Set([
+		"MIL",
+		"NO",
+		"NOP"
+	]));
+	if (milNoPool.length === 2) {
+		next[milNoPool[0]] = {
+			...next[milNoPool[0]],
+			destAbbr: "NO",
+			destNameCn: "鹈鹕"
+		};
+		next[milNoPool[1]] = {
+			...next[milNoPool[1]],
+			destAbbr: "ATL",
+			destNameCn: "老鹰"
+		};
+	}
+	const bknHouPool = findIndices(/* @__PURE__ */ new Set(["BKN", "HOU"]));
+	if (bknHouPool.length === 2) {
+		next[bknHouPool[0]] = {
+			...next[bknHouPool[0]],
+			destAbbr: "HOU",
+			destNameCn: "火箭",
+			isRocketsRelated: true
+		};
+		next[bknHouPool[1]] = {
+			...next[bknHouPool[1]],
+			destAbbr: "BKN",
+			destNameCn: "篮网",
+			isRocketsRelated: true
+		};
+	}
+	const dalIdx = r1.findIndex((p) => p.origAbbr.toUpperCase() === "DAL");
+	if (dalIdx >= 0) {
+		const dalPick = next[dalIdx];
+		if (dalPick.pick <= 2) next[dalIdx] = {
+			...dalPick,
+			destAbbr: "DAL",
+			destNameCn: "独行侠"
+		};
+		else next[dalIdx] = {
+			...dalPick,
+			destAbbr: "CHA",
+			destNameCn: "黄蜂"
+		};
+	}
+	return next;
+}
+function parseWinPctVal(winPct, record) {
+	const n = Number.parseFloat(winPct);
+	if (Number.isFinite(n)) return n;
+	const m = record.match(/(\d+)\s*-\s*(\d+)/);
+	if (m) {
+		const w = Number.parseInt(m[1] ?? "0", 10);
+		const l = Number.parseInt(m[2] ?? "0", 10);
+		if (w + l > 0) return w / (w + l);
+	}
+	return .5;
+}
+function normalize2027Odds(picks, lotCount) {
+	const lottery = picks.slice(0, lotCount);
+	const byRecord = [...lottery].sort((a, b) => parseWinPctVal(a.winPct, a.record) - parseWinPctVal(b.winPct, b.record));
+	const relegatedSeeds = new Set(byRecord.slice(0, 3).map((p) => p.seed));
+	const ballsByPick = /* @__PURE__ */ new Map();
+	for (let i = 0; i < lottery.length; i++) {
+		const p = lottery[i];
+		const pos = i + 1;
+		let balls = 3;
+		if (pos >= 15) balls = 1;
+		else if (pos >= 11) balls = 2;
+		else if (relegatedSeeds.has(p.seed)) balls = 2;
+		ballsByPick.set(p.pick, balls);
+	}
+	let eligibleBalls = 0;
+	for (const p of lottery) {
+		const orig = p.origAbbr.toUpperCase();
+		if (!NO1_BLOCKED_ORIG.has(orig) && !TOP5_BLOCKED_ORIG.has(orig)) eligibleBalls += ballsByPick.get(p.pick) ?? 0;
+	}
+	return picks.map((p, idx) => {
+		if (idx >= lotCount) return p;
+		const orig = p.origAbbr.toUpperCase();
+		if (NO1_BLOCKED_ORIG.has(orig) || TOP5_BLOCKED_ORIG.has(orig) || eligibleBalls === 0) return {
+			...p,
+			odds1: "0.0%"
+		};
+		const balls = ballsByPick.get(p.pick) ?? 0;
+		return {
+			...p,
+			odds1: `${(balls / eligibleBalls * 100).toFixed(1)}%`
+		};
+	});
+}
+function applyDynamicSwapPools(picks) {
+	const out = picks.map((p) => ({ ...p }));
+	const assignPool = (origSet, targets) => {
+		const matched = out.filter((p) => p.pick <= 30 && origSet.has(p.origAbbr.toUpperCase())).sort((a, b) => a.pick - b.pick);
+		if (matched.length < targets.length) return;
+		for (let i = 0; i < targets.length; i++) {
+			const p = matched[i];
+			const t = targets[i];
+			p.destAbbr = t.abbr;
+			p.destNameCn = t.nameCn;
+			p.isRocketsRelated = p.origAbbr.toUpperCase() === "HOU" || t.abbr === "HOU";
+		}
+	};
+	assignPool(/* @__PURE__ */ new Set([
+		"CLE",
+		"UTA",
+		"UTAH",
+		"MIN"
+	]), [
+		{
+			abbr: "MEM",
+			nameCn: "灰熊"
+		},
+		{
+			abbr: "UTAH",
+			nameCn: "爵士"
+		},
+		{
+			abbr: "PHX",
+			nameCn: "太阳"
+		}
+	]);
+	assignPool(/* @__PURE__ */ new Set([
+		"MIL",
+		"NO",
+		"NOP"
+	]), [{
+		abbr: "NO",
+		nameCn: "鹈鹕"
+	}, {
+		abbr: "ATL",
+		nameCn: "老鹰"
+	}]);
+	assignPool(/* @__PURE__ */ new Set(["BKN", "HOU"]), [{
+		abbr: "HOU",
+		nameCn: "火箭"
+	}, {
+		abbr: "BKN",
+		nameCn: "篮网"
+	}]);
+	return out;
+}
+function rebuildWithRound2(newLottery, allPicks, lotCount) {
+	const round2First16 = allPicks.slice(30, 30 + lotCount);
+	const inverseLotOrder = [...newLottery].reverse();
+	const reorderedRound2First16 = [];
+	const unusedR2 = [...round2First16];
+	for (let i = 0; i < inverseLotOrder.length; i++) {
+		const orig = inverseLotOrder[i].origAbbr;
+		const matchIdx = unusedR2.findIndex((r) => r.origAbbr === orig);
+		if (matchIdx >= 0) {
+			const matched = unusedR2.splice(matchIdx, 1)[0];
+			reorderedRound2First16.push({
+				...matched,
+				pick: 31 + i
+			});
+		}
+	}
+	while (unusedR2.length > 0) {
+		const rest = unusedR2.shift();
+		reorderedRound2First16.push({
+			...rest,
+			pick: 31 + reorderedRound2First16.length
+		});
+	}
+	return applyDynamicSwapPools([
+		...newLottery,
+		...allPicks.slice(lotCount, 30),
+		...reorderedRound2First16,
+		...allPicks.slice(30 + lotCount)
+	]);
+}
+function applySimSeeds(allPicks, seeds, lotCount) {
+	if (seeds.length !== lotCount) return null;
+	const bySeed = new Map(allPicks.slice(0, lotCount).map((p) => [p.seed, p]));
+	const newLottery = [];
+	for (let i = 0; i < seeds.length; i++) {
+		const item = bySeed.get(seeds[i]);
+		if (!item) return null;
+		newLottery.push({
+			...item,
+			pick: i + 1
+		});
+	}
+	return rebuildWithRound2(newLottery, allPicks, lotCount);
+}
+function loadSameOriginLogo(abbr) {
+	return new Promise((resolve) => {
+		const img = new Image();
+		img.crossOrigin = "anonymous";
+		img.onload = () => resolve(img);
+		img.onerror = () => resolve(null);
+		img.src = `/api/site/rockets/team-logo/${abbr.toLowerCase()}`;
+	});
+}
+function drawLogoContain(ctx, img, x, y, boxW, boxH) {
+	const nw = img.naturalWidth || img.width || boxW;
+	const nh = img.naturalHeight || img.height || boxH;
+	const scale = Math.min(boxW / nw, boxH / nh);
+	const dw = nw * scale;
+	const dh = nh * scale;
+	ctx.drawImage(img, x + (boxW - dw) / 2, y + (boxH - dh) / 2, dw, dh);
+}
+function truncateText(ctx, text, maxWidth) {
+	if (ctx.measureText(text).width <= maxWidth) return text;
+	let s = text;
+	while (s.length > 1 && ctx.measureText(`${s}…`).width > maxWidth) s = s.slice(0, -1);
+	return `${s}…`;
+}
+async function generateSharePosterDataUrl(picks, prospects, shareUrl, _isDark) {
+	const W = 750;
+	const H = 1120;
+	const SCALE = 4;
+	const canvas = document.createElement("canvas");
+	canvas.width = W * SCALE;
+	canvas.height = H * SCALE;
+	const ctx = canvas.getContext("2d");
+	if (!ctx) return "";
+	ctx.scale(SCALE, SCALE);
+	ctx.imageSmoothingEnabled = true;
+	ctx.imageSmoothingQuality = "high";
+	const crimson = "#CE1141";
+	ctx.fillStyle = "#080A0F";
+	ctx.fillRect(0, 0, W, H);
+	const redSpot = ctx.createRadialGradient(540, 90, 0, 540, 90, 480);
+	redSpot.addColorStop(0, "rgba(206, 17, 65, 0.26)");
+	redSpot.addColorStop(.52, "rgba(206, 17, 65, 0.05)");
+	redSpot.addColorStop(1, "rgba(206, 17, 65, 0)");
+	ctx.fillStyle = redSpot;
+	ctx.fillRect(0, 0, W, H);
+	const whiteSpot = ctx.createRadialGradient(160, 0, 0, 160, 0, 360);
+	whiteSpot.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+	whiteSpot.addColorStop(1, "rgba(255, 255, 255, 0)");
+	ctx.fillStyle = whiteSpot;
+	ctx.fillRect(0, 0, W, H);
+	ctx.save();
+	ctx.strokeStyle = "#F8FAFC";
+	ctx.lineWidth = 2.8;
+	ctx.lineCap = "round";
+	ctx.beginPath();
+	ctx.arc(52, 40, 11.5, -Math.PI * .35, Math.PI * 1.4, false);
+	ctx.stroke();
+	ctx.fillStyle = crimson;
+	ctx.beginPath();
+	ctx.arc(52, 40, 3.2, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.restore();
+	ctx.textAlign = "left";
+	ctx.font = "900 24px -apple-system, BlinkMacSystemFont, sans-serif";
+	ctx.fillStyle = "#F8FAFC";
+	ctx.fillText("CLUTCH", 74, 48);
+	const cw = ctx.measureText("CLUTCH").width;
+	ctx.fillStyle = crimson;
+	ctx.fillText("WIRE", 74 + cw + 3, 48);
+	ctx.fillStyle = "rgba(248, 250, 252, 0.54)";
+	ctx.font = "700 13px ui-monospace, SFMono-Regular, Menlo, monospace";
+	ctx.textAlign = "right";
+	ctx.fillText("2027 NBA DRAFT LOTTERY", 710, 46);
+	ctx.textAlign = "left";
+	ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.moveTo(0, 76);
+	ctx.lineTo(W, 76);
+	ctx.stroke();
+	const top16 = picks.slice(0, 16);
+	const logos = await Promise.all(top16.map((p) => loadSameOriginLogo(p.destAbbr)));
+	const p1 = top16[0];
+	const m1 = prospects[0];
+	if (logos[0]) {
+		ctx.save();
+		ctx.beginPath();
+		ctx.rect(0, 76, W, 220);
+		ctx.clip();
+		ctx.globalAlpha = .075;
+		drawLogoContain(ctx, logos[0], 460, 52, 270, 270);
+		ctx.restore();
+	}
+	const numGrad = ctx.createLinearGradient(42, 104, 42, 174);
+	numGrad.addColorStop(0, "#FFFFFF");
+	numGrad.addColorStop(.65, "#CBD5E1");
+	numGrad.addColorStop(1, "#94A3B8");
+	ctx.fillStyle = numGrad;
+	ctx.font = "italic 900 78px -apple-system, BlinkMacSystemFont, sans-serif";
+	ctx.fillText("01", 42, 170);
+	ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
+	ctx.font = "800 12px -apple-system, BlinkMacSystemFont, sans-serif";
+	ctx.fillText("NO.1 OVERALL PICK", 148, 134);
+	ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+	ctx.font = "700 13px -apple-system, 'PingFang SC', sans-serif";
+	ctx.fillText("状元签归属", 148, 156);
+	if (p1) {
+		const teamTitle = p1.origAbbr !== p1.destAbbr ? `${p1.destNameCn}（来自${p1.origNameCn}）` : p1.destNameCn;
+		ctx.fillStyle = "#FFFFFF";
+		ctx.font = "900 34px -apple-system, 'PingFang SC', sans-serif";
+		if (ctx.measureText(teamTitle).width > 440) ctx.font = "900 26px -apple-system, 'PingFang SC', sans-serif";
+		ctx.fillText(truncateText(ctx, teamTitle, 470), 42, 224);
+	}
+	if (m1) {
+		ctx.font = "700 19px -apple-system, 'PingFang SC', sans-serif";
+		const nameStr = m1.name;
+		const nw = ctx.measureText(nameStr).width;
+		ctx.fillStyle = "#E2E8F0";
+		ctx.fillText(nameStr, 42, 260);
+		ctx.fillStyle = "rgba(226, 232, 240, 0.58)";
+		ctx.font = "500 16px -apple-system, 'PingFang SC', sans-serif";
+		const metaStr = ` · ${m1.position} · ${m1.school}`;
+		ctx.fillText(truncateText(ctx, metaStr, Math.max(80, 470 - nw)), 42 + nw, 260);
+	}
+	const crestGlow = ctx.createRadialGradient(612, 186, 0, 612, 186, 96);
+	crestGlow.addColorStop(0, "rgba(206, 17, 65, 0.34)");
+	crestGlow.addColorStop(.5, "rgba(255, 255, 255, 0.10)");
+	crestGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
+	ctx.fillStyle = crestGlow;
+	ctx.beginPath();
+	ctx.arc(612, 186, 96, 0, Math.PI * 2);
+	ctx.fill();
+	if (logos[0]) drawLogoContain(ctx, logos[0], 546, 120, 132, 132);
+	ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.moveTo(0, 296);
+	ctx.lineTo(W, 296);
+	ctx.stroke();
+	const cardW = 218;
+	const cardH = 186;
+	const cardsX0 = 32;
+	const cardsY = 318;
+	for (let i = 1; i <= 3; i++) {
+		const pk = top16[i];
+		if (!pk) continue;
+		const pr = prospects[i];
+		const cx = cardsX0 + (i - 1) * 234;
+		const cy = cardsY;
+		ctx.fillStyle = "rgba(255, 255, 255, 0.038)";
+		ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+		ctx.lineWidth = 1;
+		ctx.beginPath();
+		ctx.roundRect(cx, cy, cardW, cardH, 16);
+		ctx.fill();
+		ctx.stroke();
+		ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
+		ctx.font = "800 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+		ctx.textAlign = "left";
+		ctx.fillText(`#${String(pk.pick).padStart(2, "0")}`, cx + 14, 346);
+		if (logos[i]) drawLogoContain(ctx, logos[i], cx + 76, 362, 66, 66);
+		const tName = pk.origAbbr !== pk.destAbbr ? `${pk.destNameCn}(${pk.origNameCn})` : pk.destNameCn;
+		ctx.textAlign = "center";
+		ctx.fillStyle = "#FFFFFF";
+		ctx.font = "800 18px -apple-system, 'PingFang SC', sans-serif";
+		ctx.fillText(truncateText(ctx, tName, 194), cx + cardW / 2, 454);
+		if (pr) {
+			ctx.fillStyle = "rgba(226, 232, 240, 0.62)";
+			ctx.font = "500 14.5px -apple-system, 'PingFang SC', sans-serif";
+			ctx.fillText(truncateText(ctx, pr.name, 194), cx + cardW / 2, 480);
+		}
+	}
+	ctx.textAlign = "left";
+	ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.moveTo(0, 524);
+	ctx.lineTo(W, 524);
+	ctx.stroke();
+	ctx.fillStyle = "rgba(255, 255, 255, 0.40)";
+	ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+	ctx.textAlign = "left";
+	ctx.fillText("LOTTERY ORDER · #05 — #16", 34, 548);
+	ctx.textAlign = "right";
+	ctx.font = "600 12px -apple-system, 'PingFang SC', sans-serif";
+	ctx.fillText("2027 乐透模拟顺位", 716, 548);
+	ctx.textAlign = "left";
+	const colW = 326;
+	const rowH = 66;
+	const startY = 568;
+	for (let i = 4; i < Math.min(top16.length, 16); i++) {
+		const pk = top16[i];
+		const pr = prospects[i];
+		const idx = i - 4;
+		const col = idx < 6 ? 0 : 1;
+		const row = idx % 6;
+		const x = col === 0 ? 34 : 390;
+		const rowY = startY + row * rowH;
+		ctx.strokeStyle = "rgba(255, 255, 255, 0.075)";
+		ctx.lineWidth = 1;
+		ctx.beginPath();
+		ctx.moveTo(x, rowY + rowH - 1);
+		ctx.lineTo(x + colW, rowY + rowH - 1);
+		ctx.stroke();
+		ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+		ctx.font = "800 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+		ctx.fillText(String(pk.pick).padStart(2, "0"), x + 4, rowY + 38);
+		if (logos[i]) drawLogoContain(ctx, logos[i], x + 36, rowY + 16, 34, 34);
+		const tName = pk.origAbbr !== pk.destAbbr ? `${pk.destNameCn}(${pk.origNameCn})` : pk.destNameCn;
+		ctx.fillStyle = "#F1F5F9";
+		ctx.font = "800 17px -apple-system, 'PingFang SC', sans-serif";
+		ctx.fillText(truncateText(ctx, tName, 236), x + 84, rowY + 28);
+		if (pr) {
+			ctx.fillStyle = "rgba(226, 232, 240, 0.56)";
+			ctx.font = "500 14.5px -apple-system, 'PingFang SC', sans-serif";
+			ctx.fillText(truncateText(ctx, pr.name, 236), x + 84, rowY + 50);
+		}
+	}
+	ctx.fillStyle = "rgba(255, 255, 255, 0.025)";
+	ctx.fillRect(0, 990, W, 130);
+	ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+	ctx.lineWidth = 1;
+	ctx.beginPath();
+	ctx.moveTo(0, 990);
+	ctx.lineTo(W, 990);
+	ctx.stroke();
+	ctx.fillStyle = "#FFFFFF";
+	ctx.font = "800 20px -apple-system, 'PingFang SC', sans-serif";
+	ctx.fillText("扫码参与 2027 选秀乐透模拟", 42, 1046);
+	ctx.fillStyle = "rgba(226, 232, 240, 0.55)";
+	ctx.font = "500 14.5px -apple-system, 'PingFang SC', sans-serif";
+	ctx.fillText("clutchwire.org/schedule · 长按保存高清海报", 42, 1078);
+	const { default: qrcode } = await import("qrcode-generator");
+	const qr = qrcode(0, "M");
+	qr.addData(shareUrl);
+	qr.make();
+	const count = qr.getModuleCount();
+	const cell = 88 / count;
+	const qx = 620;
+	const qy = 1011;
+	ctx.fillStyle = "#FFFFFF";
+	ctx.beginPath();
+	ctx.roundRect(613, 1004, 102, 102, 12);
+	ctx.fill();
+	ctx.fillStyle = "#111827";
+	for (let r = 0; r < count; r++) for (let col = 0; col < count; col++) if (qr.isDark(r, col)) ctx.fillRect(qx + col * cell, qy + r * cell, cell + .15, cell + .15);
+	return canvas.toDataURL("image/png");
+}
+var TEAM_NEEDS = {
+	SAC: ["SF", "PG"],
+	NO: ["C", "PG"],
+	OKC: ["PF", "SF"],
+	CHA: ["C", "SG"],
+	HOU: ["SG", "PG"],
+	MEM: ["SF", "C"],
+	ATL: ["C", "SF"],
+	WSH: ["PG", "SF"],
+	IND: ["C", "SF"],
+	LAC: ["PG", "PF"],
+	CHI: ["C", "PF"],
+	GS: ["C", "SF"],
+	UTAH: ["PG", "SF"],
+	TOR: ["C", "SG"],
+	ORL: ["PG", "SG"],
+	BKN: ["SF", "C"],
+	SA: ["PF", "SF"],
+	BOS: ["C", "PF"],
+	DET: ["PF", "SF"],
+	POR: ["PG", "PF"],
+	PHX: ["C", "PG"],
+	PHI: ["PF", "SG"]
+};
+function logoForAbbr(abbr) {
+	const u = abbr.toUpperCase();
+	return `/logos/nba/${u === "UTAH" || u === "UTA" ? "utah" : u === "NOP" || u === "NO" ? "no" : u === "SAS" || u === "SA" ? "sa" : u === "GSW" || u === "GS" ? "gs" : u === "NYK" || u === "NY" ? "ny" : u.toLowerCase()}.png`;
+}
+function assignProspectsByNeed(picks, baseProspects, isSimulated) {
+	if (!isSimulated) return baseProspects;
+	const pool = [...baseProspects];
+	return picks.map((pick, idx) => {
+		if (idx < 4 || idx >= 30 || pool.length < 2) return pool.shift();
+		const needs = TEAM_NEEDS[pick.destAbbr] ?? [];
+		const first = pool[0];
+		const second = pool[1];
+		const firstMatch = needs.some((n) => first.position.includes(n));
+		const secondMatch = needs.some((n) => second.position.includes(n));
+		if (!firstMatch && secondMatch) return pool.splice(1, 1)[0];
+		return pool.shift();
+	});
+}
+function DraftSimSection() {
+	const [data, setData] = useState(null);
+	const [loading, setLoading] = useState(true);
+	const [view, setView] = useState("order");
+	const [simPicks, setSimPicks] = useState(null);
+	const [assignedProspects, setAssignedProspects] = useState([]);
+	const [isSimulated, setIsSimulated] = useState(false);
+	const [drawActive, setDrawActive] = useState(false);
+	const [isDrawing, setIsDrawing] = useState(false);
+	const [currentDrawPick, setCurrentDrawPick] = useState(null);
+	const [revealedFromPick, setRevealedFromPick] = useState(16);
+	const [machineResetKey, setMachineResetKey] = useState(0);
+	const { user } = useCurrentUser();
+	const [authOpen, setAuthOpen] = useState(false);
+	const [saves, setSaves] = useState([]);
+	const [savesOpen, setSavesOpen] = useState(false);
+	const [savingSim, setSavingSim] = useState(false);
+	const [saveNotice, setSaveNotice] = useState(null);
+	useEffect(() => {
+		if (!user) {
+			setSaves([]);
+			return;
+		}
+		fetchDraftSaves().then(setSaves).catch(() => {});
+	}, [user?.id]);
+	const [winnerPick, setWinnerPick] = useState(null);
+	const timerRef = useRef(null);
+	const [activeProspect, setActiveProspect] = useState(null);
+	const [activePickInfo, setActivePickInfo] = useState(null);
+	const [prospectDetail, setProspectDetail] = useState(null);
+	const [prospectNews, setProspectNews] = useState([]);
+	const [loadingDetail, setLoadingDetail] = useState(false);
+	const [rulesOpen, setRulesOpen] = useState(false);
+	const [shareOpen, setShareOpen] = useState(false);
+	const [sharePosterUrl, setSharePosterUrl] = useState("");
+	const [copiedLink, setCopiedLink] = useState(false);
+	useEffect(() => {
+		let mounted = true;
+		fetchDraftSim().then((res) => {
+			if (!mounted || !res) return;
+			const lotCount = Math.min(res.lotteryCount || 16, 16);
+			const normalizedPicks = normalize2027Odds(res.picks, lotCount);
+			setData({
+				...res,
+				picks: normalizedPicks
+			});
+			const simParam = (typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null)?.get("sim");
+			if (simParam) {
+				const restored = applySimSeeds(normalizedPicks, simParam.split(",").map((s) => Number.parseInt(s, 10)).filter((n) => Number.isFinite(n)), lotCount);
+				if (restored) {
+					setSimPicks(restored);
+					setAssignedProspects(assignProspectsByNeed(restored, res.prospects, true));
+					setIsSimulated(true);
+					setDrawActive(true);
+					setCurrentDrawPick(1);
+					setRevealedFromPick(1);
+					setWinnerPick(restored[0]);
+					return;
+				}
+			}
+			setSimPicks(normalizedPicks);
+			setAssignedProspects(res.prospects);
+		}).finally(() => {
+			if (mounted) setLoading(false);
+		});
+		return () => {
+			mounted = false;
+			if (timerRef.current) clearTimeout(timerRef.current);
+		};
+	}, []);
+	const handleSimLottery = () => {
+		if (!data || data.picks.length < 16) return;
+		if (timerRef.current) clearTimeout(timerRef.current);
+		setDrawActive(true);
+		setIsDrawing(true);
+		setIsSimulated(true);
+		setWinnerPick(null);
+		setCurrentDrawPick(1);
+		setRevealedFromPick(0);
+		setMachineResetKey((k) => k + 1);
+	};
+	const handleDrawnChange = (drawnPicks, isComplete) => {
+		if (!data) return;
+		const lotCount = Math.min(data.lotteryCount || 16, 16);
+		const drawnOrigs = new Set(drawnPicks.map((p) => p.origAbbr));
+		const remainingBase = data.picks.slice(0, lotCount).filter((p) => !drawnOrigs.has(p.origAbbr));
+		const round1Lot = [...drawnPicks, ...remainingBase].map((p, idx) => ({
+			...p,
+			pick: idx + 1
+		}));
+		const round1Playoff = data.picks.slice(lotCount, 30);
+		const baseRound2ByOrig = /* @__PURE__ */ new Map();
+		for (const p of data.picks.slice(30, 60)) baseRound2ByOrig.set(p.origAbbr.toUpperCase(), p);
+		const round2Lot = isComplete ? [...drawnPicks].reverse().map((p, idx) => {
+			const r2Base = baseRound2ByOrig.get(p.origAbbr.toUpperCase());
+			return r2Base ? {
+				...r2Base,
+				pick: 31 + idx
+			} : {
+				...p,
+				pick: 31 + idx,
+				destAbbr: p.origAbbr,
+				destNameCn: p.origNameCn,
+				isRocketsRelated: false,
+				odds1: "次轮",
+				record: "-",
+				winPct: "-"
+			};
+		}) : data.picks.slice(30, 30 + lotCount);
+		const round2Playoff = data.picks.slice(30 + lotCount, 60);
+		const nextPicks = resolveDynamicSwaps([
+			...round1Lot,
+			...round1Playoff,
+			...round2Lot,
+			...round2Playoff
+		]);
+		setSimPicks(nextPicks);
+		setAssignedProspects(assignProspectsByNeed(nextPicks, data.prospects, true));
+		setCurrentDrawPick(drawnPicks.length);
+		setRevealedFromPick(drawnPicks.length);
+		if (isComplete) {
+			setWinnerPick(nextPicks[0] ?? null);
+			setIsDrawing(false);
+		}
+	};
+	const handleReset = () => {
+		if (!data) return;
+		if (timerRef.current) clearTimeout(timerRef.current);
+		setDrawActive(false);
+		setIsDrawing(false);
+		setCurrentDrawPick(null);
+		setRevealedFromPick(1);
+		setWinnerPick(null);
+		setSimPicks(data.picks);
+		setAssignedProspects(data.prospects);
+		setIsSimulated(false);
+	};
+	const handleOpenProspect = async (p, pick, teamAbbr) => {
+		setActiveProspect(p);
+		setActivePickInfo({
+			pick,
+			teamAbbr
+		});
+		setProspectDetail(null);
+		setProspectNews([]);
+		setLoadingDetail(true);
+		const [detail, newsRes, videoRes] = await Promise.all([
+			fetchProspectDetail(p.slug),
+			fetch(`/api/site/pool?category=draft&q=${encodeURIComponent(p.name)}`).then((r) => r.ok ? r.json() : null).catch(() => null),
+			fetch(`/api/site/pool?category=videos&q=${encodeURIComponent(p.name)}`).then((r) => r.ok ? r.json() : null).catch(() => null)
+		]);
+		setProspectDetail(detail);
+		const mergedNews = [];
+		const seen = /* @__PURE__ */ new Set();
+		for (const item of [...videoRes && Array.isArray(videoRes.items) ? videoRes.items : [], ...newsRes && Array.isArray(newsRes.items) ? newsRes.items : []]) {
+			if (!item?.id || seen.has(item.id)) continue;
+			seen.add(item.id);
+			mergedNews.push(item);
+			if (mergedNews.length >= 10) break;
+		}
+		setProspectNews(mergedNews);
+		setLoadingDetail(false);
+	};
+	const handleOpenShare = async () => {
+		if (!simPicks) return;
+		setCopiedLink(false);
+		setShareOpen(true);
+		const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+		const url = await generateSharePosterDataUrl(simPicks, assignedProspects, getShareUrl(), isDark);
+		setSharePosterUrl(url);
+	};
+	const getShareUrl = () => {
+		return `${typeof window !== "undefined" ? window.location.origin : "https://clutchwire.org"}/schedule?tab=draft`;
+	};
+	const handleCopyShareLink = async () => {
+		const url = getShareUrl();
+		try {
+			await navigator.clipboard.writeText(url);
+			setCopiedLink(true);
+			setTimeout(() => setCopiedLink(false), 2500);
+		} catch {}
+	};
+	const handleSaveOrShareImage = async () => {
+		if (!sharePosterUrl) return;
+		try {
+			const blob = await (await fetch(sharePosterUrl)).blob();
+			const file = new File([blob], "clutchwire-2027-draft.png", { type: "image/png" });
+			if (typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })) {
+				await navigator.share({
+					files: [file],
+					title: "2027 NBA 选秀乐透模拟结果",
+					text: `ClutchWire 2027 选秀模拟结果：${getShareUrl()}`
+				});
+				return;
+			}
+		} catch {}
+		const a = document.createElement("a");
+		a.href = sharePosterUrl;
+		a.download = "clutchwire-2027-draft.png";
+		a.click();
+	};
+	if (loading) return /* @__PURE__ */ jsx("div", {
+		className: "py-16 text-center text-xs text-ink-3",
+		children: "正在加载 2027 选秀顺位与新秀榜单..."
+	});
+	if (!data || !simPicks || simPicks.length === 0) return /* @__PURE__ */ jsx("div", {
+		className: "py-16 text-center text-xs text-ink-4",
+		children: "暂未获取到选秀模拟数据，请稍后下拉刷新重试。"
+	});
+	const lotCount = data.lotteryCount || 16;
+	currentDrawPick && simPicks[currentDrawPick - 1];
+	return /* @__PURE__ */ jsxs("div", {
+		className: "-mx-4 lg:mx-0 bg-transparent lg:bg-surface border-b lg:border border-line-soft lg:border-line lg:rounded-2xl overflow-hidden",
+		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center justify-between gap-2 px-4 py-3 border-b border-line-soft",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "inline-grid grid-cols-2 rounded-lg bg-bg-sunk p-0.5 shrink-0",
+					children: [/* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setView("order"),
+						className: `px-3 py-1.5 rounded-md text-[12px] font-semibold transition-all whitespace-nowrap ${view === "order" ? "bg-surface text-ink font-bold shadow-xs" : "text-ink-3 hover:text-ink"}`,
+						children: "抽签顺位"
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setView("mock"),
+						className: `px-3 py-1.5 rounded-md text-[12px] font-semibold transition-all whitespace-nowrap ${view === "mock" ? "bg-surface text-ink font-bold shadow-xs" : "text-ink-3 hover:text-ink"}`,
+						children: "球员模拟"
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-1.5 shrink-0",
+					children: [/* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: handleReset,
+						className: "px-3 py-1.5 rounded-lg border border-line text-xs font-semibold text-ink-2 hover:bg-bg-sunk transition-colors whitespace-nowrap",
+						children: "重置"
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: handleSimLottery,
+						disabled: isDrawing,
+						className: "px-3.5 py-1.5 rounded-lg border border-black/15 dark:border-white/15 bg-white/75 dark:bg-white/10 backdrop-blur-md shadow-[0_2px_8px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14)] text-ink text-xs font-bold active:scale-95 disabled:opacity-50 transition-all whitespace-nowrap",
+						children: isDrawing ? "抽签中..." : "模拟抽签"
+					})]
+				})]
+			}),
+			drawActive && data && data.picks.length >= lotCount && /* @__PURE__ */ jsx(LotteryBallMachine, {
+				baseLotteryPicks: data.picks.slice(0, lotCount),
+				logoForAbbr,
+				onDrawnChange: handleDrawnChange,
+				resolvedLastDrawn: currentDrawPick && currentDrawPick > 0 && revealedFromPick > 0 ? simPicks[currentDrawPick - 1] ?? null : null,
+				onShare: handleOpenShare,
+				resetKey: machineResetKey
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center justify-between px-4 py-2 bg-bg-sunk/60 border-y border-line-soft text-[11.5px] text-ink-3",
+				children: [/* @__PURE__ */ jsx("span", { children: isSimulated ? "已模拟 1-16 乐透 · 完整 60 顺位" : "2027 实时顺位 · 完整 60 顺位" }), /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: () => setRulesOpen(true),
+					className: "font-semibold text-ink-2 hover:text-ink flex items-center gap-0.5",
+					children: "查看抽签规则 ›"
+				})]
+			}),
+			view === "order" ? /* @__PURE__ */ jsx("div", {
+				className: "overflow-x-auto",
+				children: /* @__PURE__ */ jsxs("table", {
+					className: "w-full text-right text-xs font-mono",
+					children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
+						className: "text-ink-4 border-b border-line-soft text-[11px] font-sans",
+						children: [
+							/* @__PURE__ */ jsx("th", {
+								className: "py-2 pl-2.5 pr-1 text-center w-12",
+								children: "顺位"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "py-2 px-1.5 text-left",
+								children: "球队"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "py-2 px-1.5",
+								children: "战绩"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "py-2 px-1.5",
+								children: "胜率"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "py-2 px-1.5 hidden sm:table-cell",
+								children: "胜差"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "py-2 px-1.5",
+								children: "状元%"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "py-2 pl-1 pr-3",
+								children: "球数"
+							})
+						]
+					}) }), /* @__PURE__ */ jsx("tbody", { children: (() => {
+						const baseLot = data.picks.slice(0, lotCount);
+						const relSeeds = new Set([...baseLot].sort((a, b) => parseWinPctVal(a.winPct, a.record) - parseWinPctVal(b.winPct, b.record)).slice(0, 3).map((p) => p.seed));
+						const ballsOf = (seed) => seed <= 10 ? relSeeds.has(seed) ? 2 : 3 : seed <= 14 ? 2 : 1;
+						return simPicks.map((t, idx) => {
+							const pick = idx + 1;
+							const diff = pick <= lotCount ? t.seed - pick : 0;
+							const showEndLottery = pick === lotCount + 1;
+							return /* @__PURE__ */ jsx(FragmentWithDividers, {
+								dividerLabel: showEndLottery ? "END OF LOTTERY（非乐透区 17-30）" : pick === 31 ? "SECOND ROUND（次轮 31-60）" : null,
+								colSpan: 7,
+								children: isDrawing && pick <= lotCount && pick > revealedFromPick ? /* @__PURE__ */ jsxs("tr", {
+									className: "border-b border-line-soft opacity-45",
+									children: [/* @__PURE__ */ jsx("td", {
+										className: "py-2.5 pl-2.5 pr-1 text-center font-extrabold text-ink whitespace-nowrap",
+										children: pick
+									}), /* @__PURE__ */ jsx("td", {
+										colSpan: 6,
+										className: "py-2.5 px-1.5 text-left font-sans text-[12px] text-ink-3",
+										children: "待摇奖揭晓"
+									})]
+								}) : /* @__PURE__ */ jsxs("tr", {
+									className: `border-b border-line-soft transition-all ${currentDrawPick === pick && isDrawing ? "bg-bg-sunk/80" : t.isRocketsRelated ? "border-l-2 border-l-ink hover:bg-bg-sunk/40" : "hover:bg-bg-sunk/40"}`,
+									children: [
+										/* @__PURE__ */ jsxs("td", {
+											className: "py-2.5 pl-2.5 pr-1 text-center font-extrabold text-ink whitespace-nowrap",
+											children: [pick, isSimulated && diff !== 0 && /* @__PURE__ */ jsx("span", {
+												className: `ml-1 text-[10px] ${diff > 0 ? "text-emerald-500" : "text-[#CE1141]"}`,
+												children: diff > 0 ? `▲${diff}` : `▼${Math.abs(diff)}`
+											})]
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-1.5 text-left",
+											children: /* @__PURE__ */ jsxs("div", {
+												className: "flex items-center gap-1.5",
+												children: [/* @__PURE__ */ jsx("img", {
+													src: logoForAbbr(t.origAbbr),
+													alt: t.origNameCn,
+													title: t.origNameCn,
+													className: "size-6 object-contain shrink-0",
+													loading: "lazy"
+												}), t.origAbbr !== t.destAbbr && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+													className: "text-ink-4 text-[11px]",
+													children: "→"
+												}), /* @__PURE__ */ jsx("img", {
+													src: logoForAbbr(t.destAbbr),
+													alt: t.destNameCn,
+													title: t.destNameCn,
+													className: "size-6 object-contain shrink-0",
+													loading: "lazy"
+												})] })]
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-1.5 text-ink-2 whitespace-nowrap",
+											children: t.record
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-1.5 text-ink-3 whitespace-nowrap",
+											children: t.winPct
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-1.5 hidden sm:table-cell text-ink-3 whitespace-nowrap",
+											children: t.gb
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-1.5 text-ink-3 whitespace-nowrap",
+											children: t.odds1
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 pl-1 pr-3 text-ink-2 font-bold whitespace-nowrap",
+											children: pick <= lotCount ? `${ballsOf(t.seed)}球` : "-"
+										})
+									]
+								})
+							}, `ord-${pick}-${t.origAbbr}-${t.destAbbr}`);
+						});
+					})() })]
+				})
+			}) : /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
+				className: "px-3.5 py-2 bg-bg-sunk/80 border-b border-line-soft text-[11px] font-bold text-ink-3 flex justify-between",
+				children: [/* @__PURE__ */ jsx("span", { children: "ROUND 1（首轮 1-30）" }), /* @__PURE__ */ jsx("span", { children: "身高 / 体重" })]
+			}), simPicks.map((t, idx) => {
+				const pick = idx + 1;
+				const prospect = assignedProspects[idx] ?? data.prospects[idx];
+				if (!prospect) return null;
+				const diff = pick <= lotCount ? t.seed - pick : 0;
+				return /* @__PURE__ */ jsxs("div", { children: [pick === 31 && /* @__PURE__ */ jsxs("div", {
+					className: "px-3.5 py-2 bg-bg-sunk/80 border-b border-line-soft text-[11px] font-bold text-ink-3 flex justify-between",
+					children: [/* @__PURE__ */ jsx("span", { children: "ROUND 2（次轮 31-60）" }), /* @__PURE__ */ jsx("span", { children: "身高 / 体重" })]
+				}), isDrawing && pick > revealedFromPick ? /* @__PURE__ */ jsxs("div", {
+					className: "w-full grid grid-cols-[40px_1fr] items-center gap-2 px-3.5 py-3 border-b border-line-soft opacity-45",
+					children: [/* @__PURE__ */ jsx("span", {
+						className: "text-[14px] font-black font-mono text-ink",
+						children: pick
+					}), /* @__PURE__ */ jsx("span", {
+						className: "text-[12px] text-ink-3",
+						children: "待摇奖揭晓"
+					})]
+				}) : /* @__PURE__ */ jsxs("button", {
+					type: "button",
+					onClick: () => handleOpenProspect(prospect, pick, t.destAbbr),
+					className: `w-full text-left grid grid-cols-[40px_42px_1fr_auto] items-center gap-2 px-3.5 py-2.5 border-b border-line-soft transition-colors active:bg-bg-sunk/60 ${t.isRocketsRelated ? "border-l-2 border-l-ink hover:bg-bg-sunk/40" : "hover:bg-bg-sunk/40"}`,
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-1 font-mono",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[14px] font-black text-ink",
+								children: pick
+							}), isSimulated && pick <= lotCount && /* @__PURE__ */ jsx("span", {
+								className: `text-[10px] font-bold ${diff >= 0 ? "text-emerald-500" : "text-[#CE1141]"}`,
+								children: diff === 0 ? "✓" : diff > 0 ? `▲${diff}` : `▼${Math.abs(diff)}`
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "relative w-9 h-7 flex items-center",
+							children: [/* @__PURE__ */ jsx("img", {
+								src: logoForAbbr(t.destAbbr),
+								alt: "",
+								className: "size-7 object-contain",
+								loading: "lazy"
+							}), t.origAbbr !== t.destAbbr && /* @__PURE__ */ jsx("img", {
+								src: logoForAbbr(t.origAbbr),
+								alt: "",
+								className: "size-3.5 object-contain absolute right-0 bottom-0 bg-surface rounded-full p-[1px] shadow-xs",
+								loading: "lazy"
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "text-[13.5px] font-bold text-ink truncate",
+								children: prospect.name
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "text-[11px] text-ink-3 truncate",
+								children: [
+									prospect.position,
+									" · ",
+									prospect.school
+								]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "text-right text-[11px] font-mono text-ink-3 leading-tight whitespace-nowrap",
+							children: [/* @__PURE__ */ jsx("div", { children: prospect.height }), /* @__PURE__ */ jsx("div", { children: prospect.weight })]
+						})
+					]
+				})] }, `mk-${pick}-${prospect.slug}`);
+			})] }),
+			activeProspect && /* @__PURE__ */ jsx("div", {
+				className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs sm:p-6",
+				onClick: () => setActiveProspect(null),
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "bg-surface border-t sm:border border-line rounded-t-[22px] sm:rounded-2xl max-w-lg w-full max-h-[86vh] flex flex-col overflow-hidden shadow-2xl",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ jsx("div", { className: "sm:hidden w-9 h-1 rounded-full bg-line-strong mx-auto mt-2.5 mb-1 shrink-0" }),
+						/* @__PURE__ */ jsxs("div", {
+							className: "px-5 py-3.5 border-b border-line-soft flex items-start justify-between gap-3 shrink-0 bg-surface",
+							children: [/* @__PURE__ */ jsxs("div", { children: [
+								/* @__PURE__ */ jsx("h3", {
+									className: "text-xl font-black text-ink",
+									children: activeProspect.name
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "flex flex-wrap items-center gap-1.5 mt-1.5",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "px-2 py-0.5 rounded bg-bg-sunk text-ink-2 text-[11.5px] font-bold",
+										children: activeProspect.position
+									}), /* @__PURE__ */ jsx("span", {
+										className: "px-2 py-0.5 rounded bg-blue-700 text-white text-[11.5px] font-bold",
+										children: activeProspect.school
+									})]
+								}),
+								/* @__PURE__ */ jsxs("p", {
+									className: "text-xs text-ink-3 mt-2",
+									children: [
+										"身高 ",
+										activeProspect.height,
+										" · 体重 ",
+										activeProspect.weight,
+										activeProspect.age ? ` · ${activeProspect.age}` : ""
+									]
+								})
+							] }), /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => setActiveProspect(null),
+								className: "size-8 rounded-full bg-bg-sunk text-ink-2 flex items-center justify-center text-xs shrink-0",
+								children: "✕"
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "overflow-y-auto flex-1 pb-6",
+							children: [activePickInfo && /* @__PURE__ */ jsxs("div", {
+								className: "grid grid-cols-2 gap-3 px-5 py-3 border-b border-line-soft",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "border border-line rounded-xl overflow-hidden text-center",
+									children: [/* @__PURE__ */ jsx("div", {
+										className: "bg-blue-900 text-white text-[10.5px] font-bold py-1",
+										children: "BIG BOARD 综合榜"
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "py-2 text-xs font-extrabold text-ink font-mono",
+										children: [
+											"OVR #",
+											activeProspect.rank,
+											" · ",
+											activeProspect.position
+										]
+									})]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "border border-line rounded-xl overflow-hidden text-center",
+									children: [/* @__PURE__ */ jsx("div", {
+										className: "bg-blue-900 text-white text-[10.5px] font-bold py-1",
+										children: "MOCK DRAFT 模拟"
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "py-2 text-xs font-extrabold text-ink font-mono flex items-center justify-center gap-1.5",
+										children: [
+											/* @__PURE__ */ jsx("img", {
+												src: logoForAbbr(activePickInfo.teamAbbr),
+												alt: "",
+												className: "size-4 object-contain"
+											}),
+											"RD ",
+											activePickInfo.pick <= 30 ? 1 : 2,
+											" · PICK ",
+											activePickInfo.pick
+										]
+									})]
+								})]
+							}), loadingDetail ? /* @__PURE__ */ jsx("div", {
+								className: "py-8 text-center text-xs text-ink-3",
+								children: "正在加载球员详细数据..."
+							}) : /* @__PURE__ */ jsxs(Fragment, { children: [
+								/* @__PURE__ */ jsx("div", {
+									className: "bg-blue-900 text-white text-[11px] font-bold px-5 py-1.5",
+									children: "场均数据 PER GAME AVERAGES"
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "grid grid-cols-5 gap-y-3 px-3 py-3.5 text-center font-mono border-b border-line-soft",
+									children: [
+										{
+											k: "G",
+											v: prospectDetail?.perGame["G"] ?? "-"
+										},
+										{
+											k: "MP",
+											v: prospectDetail?.perGame["MP"] ?? "-"
+										},
+										{
+											k: "FG%",
+											v: prospectDetail?.perGame["FG%"] ?? "-"
+										},
+										{
+											k: "3P%",
+											v: prospectDetail?.perGame["3P%"] ?? "-"
+										},
+										{
+											k: "FT%",
+											v: prospectDetail?.perGame["FT%"] ?? "-"
+										},
+										{
+											k: "REB",
+											v: prospectDetail?.perGame["REB"] ?? activeProspect.reb
+										},
+										{
+											k: "AST",
+											v: prospectDetail?.perGame["AST"] ?? activeProspect.ast
+										},
+										{
+											k: "BLK",
+											v: prospectDetail?.perGame["BLK"] ?? activeProspect.blk
+										},
+										{
+											k: "STL",
+											v: prospectDetail?.perGame["STL"] ?? activeProspect.stl
+										},
+										{
+											k: "PTS",
+											v: prospectDetail?.perGame["PTS"] ?? activeProspect.pts,
+											hi: true
+										}
+									].map((s) => /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+										className: `text-[14px] font-extrabold ${s.hi ? "text-[#CE1141]" : "text-ink"}`,
+										children: s.v
+									}), /* @__PURE__ */ jsx("div", {
+										className: "text-[10px] text-ink-4 mt-0.5",
+										children: s.k
+									})] }, s.k))
+								}),
+								prospectDetail && Object.keys(prospectDetail.advanced).length > 0 && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
+									className: "bg-blue-900 text-white text-[11px] font-bold px-5 py-1.5",
+									children: "进阶效率 ADVANCED STATS"
+								}), /* @__PURE__ */ jsx("div", {
+									className: "grid grid-cols-4 gap-y-3 px-3 py-3.5 text-center font-mono",
+									children: [
+										"TS%",
+										"EFG%",
+										"3PAR",
+										"FTAR",
+										"PER",
+										"ORTG",
+										"DRTG",
+										"BPM"
+									].filter((k) => prospectDetail.advanced[k]).map((k) => /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("div", {
+										className: "text-[13.5px] font-extrabold text-ink",
+										children: prospectDetail.advanced[k]
+									}), /* @__PURE__ */ jsx("div", {
+										className: "text-[10px] text-ink-4 mt-0.5",
+										children: k
+									})] }, k))
+								})] }),
+								prospectNews.length > 0 && /* @__PURE__ */ jsxs("div", {
+									className: "border-t border-line-soft px-5 py-3.5",
+									children: [/* @__PURE__ */ jsx("div", {
+										className: "text-[11.5px] font-bold text-ink-3 mb-2",
+										children: "近期 NCAA / 选秀情报"
+									}), /* @__PURE__ */ jsx("div", {
+										className: "divide-y divide-line-soft",
+										children: prospectNews.map((item) => /* @__PURE__ */ jsxs("a", {
+											href: `/items/${item.id}`,
+											className: "block py-2 hover:opacity-80 transition-opacity",
+											children: [/* @__PURE__ */ jsx("div", {
+												className: "text-[13px] font-bold text-ink leading-snug",
+												children: item.title
+											}), /* @__PURE__ */ jsxs("div", {
+												className: "text-[11px] text-ink-4 mt-0.5",
+												children: [item.source?.name || "选秀情报", item.publishedAt ? ` · ${item.publishedAt.slice(5, 10)}` : ""]
+											})]
+										}, item.id))
+									})]
+								})
+							] })]
+						})
+					]
+				})
+			}),
+			rulesOpen && /* @__PURE__ */ jsx("div", {
+				className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs sm:p-6",
+				onClick: () => setRulesOpen(false),
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "bg-surface border-t sm:border border-line rounded-t-[22px] sm:rounded-2xl max-w-lg w-full max-h-[84vh] flex flex-col overflow-hidden shadow-2xl",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ jsx("div", { className: "sm:hidden w-9 h-1 rounded-full bg-line-strong mx-auto mt-2.5 mb-1 shrink-0" }),
+						/* @__PURE__ */ jsxs("div", {
+							className: "px-5 py-3.5 border-b border-line-soft flex items-center justify-between",
+							children: [/* @__PURE__ */ jsx("h3", {
+								className: "text-[16px] font-black text-ink",
+								children: "确定 NBA 选秀顺序"
+							}), /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => setRulesOpen(false),
+								className: "size-8 rounded-full bg-bg-sunk text-ink-2 flex items-center justify-center text-xs",
+								children: "✕"
+							})]
+						}),
+						/* @__PURE__ */ jsx("div", {
+							className: "overflow-y-auto px-5 py-3 divide-y divide-line-soft",
+							children: LOTTERY_RULES_CN.map((rule, idx) => /* @__PURE__ */ jsxs("div", {
+								className: "flex items-start gap-3 py-2.5 text-[12.5px] leading-relaxed text-ink-2",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "size-5 rounded-md bg-bg-sunk text-ink font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5",
+									children: idx + 1
+								}), /* @__PURE__ */ jsx("span", { children: rule })]
+							}, idx))
+						})
+					]
+				})
+			}),
+			shareOpen && /* @__PURE__ */ jsx("div", {
+				className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs sm:p-6",
+				onClick: () => setShareOpen(false),
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "bg-surface border-t sm:border border-line rounded-t-[22px] sm:rounded-2xl max-w-md w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ jsx("div", { className: "sm:hidden w-9 h-1 rounded-full bg-line-strong mx-auto mt-2.5 mb-1 shrink-0" }),
+						/* @__PURE__ */ jsxs("div", {
+							className: "px-5 py-3 border-b border-line-soft flex items-center justify-between",
+							children: [/* @__PURE__ */ jsx("h3", {
+								className: "text-[15.5px] font-black text-ink",
+								children: "分享 2027 选秀模拟结果"
+							}), /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => setShareOpen(false),
+								className: "size-8 rounded-full bg-bg-sunk text-ink-2 flex items-center justify-center text-xs",
+								children: "✕"
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "overflow-y-auto p-4 space-y-3",
+							children: [sharePosterUrl ? /* @__PURE__ */ jsx("img", {
+								src: sharePosterUrl,
+								alt: "2027 选秀模拟海报",
+								className: "w-full rounded-xl border border-line object-contain"
+							}) : /* @__PURE__ */ jsx("div", {
+								className: "py-12 text-center text-xs text-ink-3",
+								children: "正在生成分享海报..."
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "grid grid-cols-2 gap-2.5",
+								children: [/* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: handleSaveOrShareImage,
+									className: "py-2.5 rounded-xl bg-ink text-bg text-xs font-bold hover:opacity-90 transition-opacity",
+									children: "保存 / 分享图片"
+								}), /* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: handleCopyShareLink,
+									className: "py-2.5 rounded-xl border border-line bg-bg-sunk text-ink text-xs font-bold hover:bg-bg-sunk/80 transition-colors",
+									children: copiedLink ? "✓ 已复制链接" : "复制结果链接"
+								})]
+							})]
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "px-4 pb-6",
+				children: /* @__PURE__ */ jsx(CommentSection, {
+					targetType: "draft_sim",
+					targetId: "2027",
+					title: "评论区"
+				})
+			}),
+			/* @__PURE__ */ jsx(AuthModal, {
+				open: authOpen,
+				onClose: () => setAuthOpen(false)
+			})
+		]
+	});
+}
+function FragmentWithDividers({ dividerLabel, colSpan, children }) {
+	return /* @__PURE__ */ jsxs(Fragment, { children: [dividerLabel && /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
+		colSpan,
+		className: "bg-bg-sunk/80 py-1.5 text-center text-[10.5px] font-extrabold text-ink-3 tracking-wider border-b border-line-soft font-sans",
+		children: dividerLabel
+	}) }), children] });
 }
 //#endregion
 //#region app/features/schedule/ScheduleCalendar.tsx
@@ -6521,6 +9392,8 @@ function ScheduleCalendar({ initialSchedule, initialStandings, initialPlayers } 
 	const [gameBreakdown, setGameBreakdown] = useState(null);
 	const [isLoadingGame, setIsLoadingGame] = useState(false);
 	const [activePlayer, setActivePlayer] = useState(null);
+	const initialTabParam = searchParams.get("tab");
+	const [mobileTab, setMobileTab] = useState(initialTabParam === "standings" || initialTabParam === "roster" || initialTabParam === "draft" ? initialTabParam : "games");
 	async function loadAllData(silent = false) {
 		if (!silent && !hasExistingData) setIsLoadingInitial(true);
 		try {
@@ -6547,6 +9420,11 @@ function ScheduleCalendar({ initialSchedule, initialStandings, initialPlayers } 
 	}
 	useEffect(() => {
 		loadAllData(hasExistingData);
+		const onRefresh = () => {
+			loadAllData(true);
+		};
+		window.addEventListener("app-refresh", onRefresh);
+		return () => window.removeEventListener("app-refresh", onRefresh);
 	}, []);
 	useEffect(() => {
 		if (!schedule.some((g) => g.status === "live")) return;
@@ -6650,8 +9528,61 @@ function ScheduleCalendar({ initialSchedule, initialStandings, initialPlayers } 
 		})]
 	});
 	return /* @__PURE__ */ jsxs("div", {
-		className: "w-full space-y-6 sm:space-y-7",
+		className: "w-full space-y-3 lg:space-y-7",
 		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "lg:hidden sticky top-0 z-30 -mx-4 px-4 pt-3 pb-0 bg-bg/95 backdrop-blur-md border-b border-line-soft",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center justify-between h-8",
+					children: [/* @__PURE__ */ jsx("span", {
+						className: "font-black text-[18px] tracking-tight text-ink",
+						children: "数据"
+					}), /* @__PURE__ */ jsx("span", {
+						className: "text-[11.5px] font-medium text-ink-4",
+						children: "2026-27 常规赛"
+					})]
+				}), /* @__PURE__ */ jsx("nav", {
+					"aria-label": "数据视图",
+					className: "mt-1.5 flex items-center gap-6 overflow-x-auto scrollbar-none",
+					children: [
+						{
+							key: "games",
+							label: "赛程"
+						},
+						{
+							key: "standings",
+							label: "战绩榜"
+						},
+						{
+							key: "roster",
+							label: "球员数据"
+						},
+						{
+							key: "draft",
+							label: "选秀模拟"
+						}
+					].map((t) => {
+						const on = mobileTab === t.key;
+						return /* @__PURE__ */ jsxs("button", {
+							type: "button",
+							onClick: () => {
+								if (on) {
+									window.scrollTo({
+										top: 0,
+										behavior: "smooth"
+									});
+									loadAllData(true);
+								} else setMobileTab(t.key);
+							},
+							className: "relative flex flex-col items-center pt-2 pb-2.5 shrink-0 outline-none",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: `text-[14px] leading-none tracking-tight transition-colors ${on ? "font-extrabold text-ink" : "font-medium text-ink-3 hover:text-ink"}`,
+								children: t.label
+							}), on && /* @__PURE__ */ jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] w-5 rounded-full bg-[#CE1141]" })]
+						}, t.key);
+					})
+				})]
+			}),
 			syncNotice && /* @__PURE__ */ jsxs("div", {
 				className: "mb-4 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between",
 				children: [/* @__PURE__ */ jsxs("span", { children: ["✓ ", syncNotice] }), /* @__PURE__ */ jsx("button", {
@@ -6661,24 +9592,57 @@ function ScheduleCalendar({ initialSchedule, initialStandings, initialPlayers } 
 					children: "✕"
 				})]
 			}),
-			/* @__PURE__ */ jsx(RocketsHeroBanner, {
-				standings,
-				totalGames: schedule.length,
-				totalPlayers: players.length
+			/* @__PURE__ */ jsx("div", {
+				className: "hidden lg:block",
+				children: /* @__PURE__ */ jsx(RocketsHeroBanner, {
+					standings,
+					totalGames: schedule.length,
+					totalPlayers: players.length
+				})
 			}),
-			/* @__PURE__ */ jsx(RocketsScheduleRail, {
-				games: schedule,
-				onSelectGame: handleOpenGame,
-				selectedGameId: activeGameId
+			/* @__PURE__ */ jsx("div", {
+				className: mobileTab === "games" ? "block" : "hidden lg:block",
+				children: /* @__PURE__ */ jsx(RocketsScheduleRail, {
+					games: schedule,
+					onSelectGame: handleOpenGame,
+					selectedGameId: activeGameId
+				})
 			}),
-			/* @__PURE__ */ jsx(RocketsStandingsSection, {
-				standings,
-				onRefresh: handleSyncRefresh,
-				isSyncing
+			/* @__PURE__ */ jsxs("div", {
+				className: mobileTab === "standings" ? "block" : "hidden lg:block",
+				children: [/* @__PURE__ */ jsx("div", {
+					className: "lg:hidden",
+					children: /* @__PURE__ */ jsx(RocketsStandingsSection, {
+						standings,
+						onRefresh: handleSyncRefresh,
+						isSyncing,
+						alwaysExpanded: true
+					})
+				}), /* @__PURE__ */ jsx("div", {
+					className: "hidden lg:block",
+					children: /* @__PURE__ */ jsx(RocketsStandingsSection, {
+						standings,
+						onRefresh: handleSyncRefresh,
+						isSyncing
+					})
+				})]
 			}),
-			/* @__PURE__ */ jsx(RocketsRosterSection, {
-				players,
-				onSelectPlayer: handleOpenPlayer
+			/* @__PURE__ */ jsx("div", {
+				className: mobileTab === "roster" ? "block" : "hidden lg:block",
+				children: /* @__PURE__ */ jsx(RocketsRosterSection, {
+					players,
+					onSelectPlayer: handleOpenPlayer
+				})
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: mobileTab === "draft" ? "block" : "hidden lg:block",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "hidden lg:flex items-center gap-2 mb-3",
+					children: [/* @__PURE__ */ jsx("span", { className: "w-1.5 h-4 bg-[#CE1141] rounded-full inline-block" }), /* @__PURE__ */ jsx("h2", {
+						className: "text-base font-bold text-ink tracking-tight",
+						children: "2027 NBA 选秀模拟 (Tankathon)"
+					})]
+				}), /* @__PURE__ */ jsx(DraftSimSection, {})]
 			}),
 			(activeGameId || isLoadingGame) && /* @__PURE__ */ jsx(RocketsGameDetail, {
 				breakdown: gameBreakdown,
@@ -6695,12 +9659,13 @@ function ScheduleCalendar({ initialSchedule, initialStandings, initialPlayers } 
 //#endregion
 //#region app/routes/schedule.tsx
 var schedule_exports = /* @__PURE__ */ __exportAll({
+	clientLoader: () => clientLoader,
 	default: () => schedule_default,
 	headers: () => headers$25,
-	loader: () => loader$33,
+	loader: () => loader$35,
 	meta: () => meta$38
 });
-async function loader$33({ request }) {
+async function loader$35({ request }) {
 	const [schedule, standings, players] = await Promise.all([
 		apiGet("/api/site/rockets/schedule", { signal: request.signal }).catch(() => []),
 		apiGet("/api/site/rockets/standings", { signal: request.signal }).catch(() => null),
@@ -6712,28 +9677,31 @@ async function loader$33({ request }) {
 		players
 	};
 }
+async function clientLoader({ request, serverLoader }) {
+	return withClientCache(request.url, serverLoader, 18e4);
+}
 function headers$25() {
 	return { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" };
 }
 function meta$38() {
 	return pageMeta({
-		title: "火箭赛程战绩 · 比赛日程、战果与球员技术统计",
-		description: `${SITE.name} 独家赛程战绩：休斯敦火箭 2026-27 赛季全部赛程安排、比赛战果、实时比分与球员技术统计。`,
+		title: "数据中心 · 赛程、战绩榜、球员数据与选秀模拟",
+		description: `${SITE.name} 火箭数据中心：2026-27 赛季赛程战报、东西部战绩榜、球员技术统计与 2027 NBA 选秀乐透模拟。`,
 		path: "/schedule"
 	});
 }
 var schedule_default = UNSAFE_withComponentProps(function SchedulePage() {
 	const { schedule, standings, players } = useLoaderData();
 	return /* @__PURE__ */ jsxs("div", {
-		className: "pb-10 pt-3 sm:pt-5",
+		className: "pb-10 lg:pt-5",
 		children: [/* @__PURE__ */ jsxs("div", {
-			className: "mb-4 sm:mb-6",
+			className: "hidden lg:block mb-6",
 			children: [/* @__PURE__ */ jsx("h1", {
-				className: "text-[22px] font-black tracking-tight text-ink sm:text-[26px] lg:text-3xl",
-				children: "赛程战绩"
+				className: "text-3xl font-black tracking-tight text-ink",
+				children: "数据中心"
 			}), /* @__PURE__ */ jsx("p", {
-				className: "mt-1 text-xs text-ink-3 sm:text-sm",
-				children: "休斯敦火箭 2026-27 赛季官方赛程战果与全队球员技术统计"
+				className: "mt-1 text-sm text-ink-3",
+				children: "休斯敦火箭 2026-27 赛季赛程战报、东西部战绩榜、球员数据与选秀模拟"
 			})]
 		}), /* @__PURE__ */ jsx(ScheduleCalendar, {
 			initialSchedule: schedule,
@@ -6809,73 +9777,6 @@ function ScoreLabel({ score, compact = false }) {
 			className: "text-[10px] font-semibold opacity-80",
 			children: "热度"
 		})]
-	});
-}
-//#endregion
-//#region app/components/ui/Menu.tsx
-/** A small dropdown anchored to a trigger; closes on outside click, Escape or choosing an entry. */
-function Menu({ trigger, label, children, align = "right" }) {
-	const [open, setOpen] = useState(false);
-	const ref = useRef(null);
-	useEffect(() => {
-		if (!open) return;
-		const onDown = (e) => {
-			if (ref.current && !ref.current.contains(e.target)) setOpen(false);
-		};
-		const onKey = (e) => e.key === "Escape" && setOpen(false);
-		document.addEventListener("pointerdown", onDown);
-		document.addEventListener("keydown", onKey);
-		return () => {
-			document.removeEventListener("pointerdown", onDown);
-			document.removeEventListener("keydown", onKey);
-		};
-	}, [open]);
-	return /* @__PURE__ */ jsxs("div", {
-		ref,
-		className: "relative",
-		children: [/* @__PURE__ */ jsx("button", {
-			type: "button",
-			"aria-label": label,
-			title: label,
-			"aria-haspopup": "menu",
-			"aria-expanded": open,
-			onClick: () => setOpen(!open),
-			className: `inline-flex size-8 items-center justify-center rounded-control transition-colors ${open ? "bg-bg-sunk text-ink" : "text-ink-3 hover:bg-bg-sunk hover:text-ink"}`,
-			children: trigger
-		}), /* @__PURE__ */ jsx(Presence, {
-			show: open,
-			enter: "anim-drop-in",
-			exit: "anim-drop-out",
-			duration: 140,
-			children: /* @__PURE__ */ jsx("div", {
-				role: "menu",
-				className: `absolute top-10 z-50 min-w-[168px] overflow-hidden rounded-tile border border-line bg-raised py-1 shadow-[var(--shadow-pop)] ${align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left"}`,
-				children: children(() => setOpen(false))
-			})
-		})]
-	});
-}
-/** One entry of a Menu (a button or a link). */
-function MenuItem({ icon, children, onSelect, href, download }) {
-	const cls = "flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] text-ink-2 transition-colors hover:bg-bg-sunk hover:text-ink";
-	const inner = /* @__PURE__ */ jsxs(Fragment, { children: [icon && /* @__PURE__ */ jsx("span", {
-		className: "text-ink-4",
-		children: icon
-	}), children] });
-	if (href) return /* @__PURE__ */ jsx("a", {
-		role: "menuitem",
-		href,
-		download,
-		onClick: onSelect,
-		className: cls,
-		children: inner
-	});
-	return /* @__PURE__ */ jsx("button", {
-		role: "menuitem",
-		type: "button",
-		onClick: onSelect,
-		className: cls,
-		children: inner
 	});
 }
 //#endregion
@@ -6971,131 +9872,6 @@ function Followups({ items, more, story }) {
 			}) }, d.factId))
 		})]
 	});
-}
-//#endregion
-//#region app/components/ui/VideoModal.tsx
-function VideoModal({ open, videoUrl, poster, onClose }) {
-	const dialog = useRef(null);
-	const videoRef = useRef(null);
-	const closeButton = useRef(null);
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState(false);
-	useEffect(() => {
-		if (!open) {
-			setLoading(true);
-			setError(false);
-			return;
-		}
-		const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-		const root = document.documentElement;
-		const overflow = root.style.overflow;
-		root.style.overflow = "hidden";
-		closeButton.current?.focus({ preventScroll: true });
-		const onKey = (e) => {
-			if (e.key === "Escape") onClose();
-		};
-		document.addEventListener("keydown", onKey);
-		return () => {
-			document.removeEventListener("keydown", onKey);
-			root.style.overflow = overflow;
-			opener?.focus({ preventScroll: true });
-		};
-	}, [open, onClose]);
-	if (typeof document === "undefined") return null;
-	return createPortal(/* @__PURE__ */ jsx(Presence, {
-		show: open && !!videoUrl,
-		enter: "anim-fade-in",
-		exit: "anim-fade-out",
-		duration: 160,
-		children: /* @__PURE__ */ jsxs("div", {
-			ref: dialog,
-			role: "dialog",
-			"aria-modal": "true",
-			"aria-label": "视频播放器",
-			onClick: onClose,
-			className: "fixed inset-0 z-[80] grid place-items-center bg-black/90 p-3 sm:p-8 backdrop-blur-sm",
-			children: [/* @__PURE__ */ jsxs("div", {
-				className: "relative max-h-[calc(100dvh-4rem)] max-w-full overflow-hidden rounded-2xl bg-black/95 shadow-2xl flex flex-col items-center justify-center border border-white/10",
-				onClick: (e) => e.stopPropagation(),
-				children: [
-					loading && !error && /* @__PURE__ */ jsxs("div", {
-						className: "absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/60 backdrop-blur-xs text-white",
-						children: [/* @__PURE__ */ jsx("div", { className: "size-10 rounded-full border-3 border-white/20 border-t-[#CE1141] animate-spin" }), /* @__PURE__ */ jsx("span", {
-							className: "mt-3 text-[13px] font-medium text-white/80 tracking-wide",
-							children: "视频极速缓冲中…"
-						})]
-					}),
-					error && /* @__PURE__ */ jsxs("div", {
-						className: "absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 p-6 text-center text-white",
-						children: [
-							/* @__PURE__ */ jsx("span", {
-								className: "text-2xl mb-2",
-								children: "⚠️"
-							}),
-							/* @__PURE__ */ jsx("p", {
-								className: "text-[14px] font-bold text-white/90",
-								children: "视频源加载遇到波动"
-							}),
-							/* @__PURE__ */ jsx("p", {
-								className: "mt-1 text-[12.5px] text-white/60 max-w-xs",
-								children: "因原平台跨国节点延迟，可尝试重新缓冲或直接打开原视频链接。"
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "mt-4 flex items-center gap-3",
-								children: [/* @__PURE__ */ jsx("button", {
-									type: "button",
-									onClick: () => {
-										setError(false);
-										setLoading(true);
-										if (videoRef.current) {
-											videoRef.current.load();
-											videoRef.current.play().catch(() => {});
-										}
-									},
-									className: "rounded-full bg-[#CE1141] px-4 py-1.5 text-[12.5px] font-bold text-white shadow-sm hover:bg-[#b00e36]",
-									children: "重新加载"
-								}), videoUrl && /* @__PURE__ */ jsx("a", {
-									href: videoUrl,
-									target: "_blank",
-									rel: "noreferrer",
-									className: "rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[12.5px] font-medium text-white hover:bg-white/20",
-									children: "新窗口播放"
-								})]
-							})
-						]
-					}),
-					videoUrl && /* @__PURE__ */ jsx("video", {
-						ref: videoRef,
-						src: videoUrl,
-						poster: poster ?? void 0,
-						controls: true,
-						autoPlay: true,
-						playsInline: true,
-						preload: "auto",
-						onLoadStart: () => {
-							setLoading(true);
-							setError(false);
-						},
-						onWaiting: () => setLoading(true),
-						onCanPlay: () => setLoading(false),
-						onPlaying: () => setLoading(false),
-						onError: () => {
-							setLoading(false);
-							setError(true);
-						},
-						className: "max-h-[calc(100dvh-5rem)] max-w-[calc(100vw-2rem)] md:max-w-4xl rounded-2xl object-contain shadow-inner"
-					}, videoUrl)
-				]
-			}), /* @__PURE__ */ jsx("button", {
-				ref: closeButton,
-				type: "button",
-				"aria-label": "关闭视频",
-				onClick: onClose,
-				className: "absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white/15 text-white shadow-lg transition-all hover:bg-white/25 active:scale-95",
-				children: /* @__PURE__ */ jsx(IconClose, { size: 20 })
-			})]
-		})
-	}), document.body);
 }
 //#endregion
 //#region app/features/item/MediaGallery.tsx
@@ -7239,12 +10015,27 @@ function MediaGallery({ media, postUrl }) {
 								autoPlay: true,
 								playsInline: true,
 								preload: "auto",
+								onPlay: (e) => {
+									const v = e.currentTarget;
+									v.onfullscreenerror = () => {
+										setModalVideo({
+											url: m.videoUrl,
+											poster: m.poster ?? m.url
+										});
+									};
+								},
 								className: "block max-h-[520px] max-w-full w-auto h-auto object-contain rounded-tile"
 							})]
 						}, m.url);
 						return /* @__PURE__ */ jsxs("button", {
 							type: "button",
-							onClick: () => setPlayingVideoUrl(m.videoUrl),
+							onClick: () => {
+								if (m.videoUrl?.includes("youtube.com") || m.videoUrl?.includes("youtu.be")) setModalVideo({
+									url: m.videoUrl,
+									poster: m.poster ?? m.url
+								});
+								else setPlayingVideoUrl(m.videoUrl);
+							},
 							"aria-label": "在当前页面播放视频",
 							className: `${currentTile} cursor-pointer text-left focus:outline-none`,
 							children: [
@@ -7302,7 +10093,7 @@ function MediaGallery({ media, postUrl }) {
 }
 //#endregion
 //#region app/components/ui/YouTubeEmbed.tsx
-function YouTubeEmbed({ info, poster, className = "", autoPlay = false }) {
+function YouTubeEmbed({ info, poster, directUrl, className = "", autoPlay = false }) {
 	const [playing, setPlaying] = useState(autoPlay);
 	const [mode, setMode] = useState(info.videoId ? "video" : "playlist");
 	let currentEmbedUrl = info.embedUrl;
@@ -7327,7 +10118,7 @@ function YouTubeEmbed({ info, poster, className = "", autoPlay = false }) {
 					})
 				}), /* @__PURE__ */ jsx("span", {
 					className: "text-white/95",
-					children: info.channelName ? `${info.channelName} · 在线播放` : "YouTube 视频在线播放"
+					children: info.channelName ? `${info.channelName} · 在线播放` : "高清视频在线播放"
 				})]
 			}), /* @__PURE__ */ jsxs("div", {
 				className: "flex items-center gap-3",
@@ -7350,17 +10141,25 @@ function YouTubeEmbed({ info, poster, className = "", autoPlay = false }) {
 						className: `rounded px-2 py-0.5 transition-colors ${mode === "playlist" ? "bg-white text-black font-semibold" : "text-white/70 hover:text-white"}`,
 						children: "频道列表"
 					})]
-				}), /* @__PURE__ */ jsxs("a", {
+				}), !directUrl && /* @__PURE__ */ jsxs("a", {
 					href: info.originalUrl,
 					target: "_blank",
 					rel: "noopener noreferrer",
 					className: "inline-flex items-center gap-1 text-[12px] text-white/60 transition-colors hover:text-white",
-					children: ["在 YouTube 打开 ", /* @__PURE__ */ jsx(IconExternal, { size: 12 })]
+					children: ["打开原视频 ", /* @__PURE__ */ jsx(IconExternal, { size: 12 })]
 				})]
 			})]
 		}), /* @__PURE__ */ jsx("div", {
 			className: "relative aspect-video w-full bg-black",
-			children: playing ? /* @__PURE__ */ jsx("iframe", {
+			children: playing ? directUrl ? /* @__PURE__ */ jsx("video", {
+				src: directUrl,
+				poster: coverImage ?? void 0,
+				controls: true,
+				autoPlay: true,
+				playsInline: true,
+				preload: "auto",
+				className: "size-full"
+			}) : /* @__PURE__ */ jsx("iframe", {
 				src: currentEmbedUrl,
 				title: "YouTube video player",
 				className: "size-full border-0",
@@ -7406,98 +10205,15 @@ function YouTubeEmbed({ info, poster, className = "", autoPlay = false }) {
 	});
 }
 //#endregion
-//#region app/lib/youtube.ts
-var KNOWN_CHANNELS = {
-	lockedonrockets: {
-		playlistId: "UUnizQkhQWv7GwQ1PY2EJGLw",
-		defaultVideoId: "HXAWBBwAtKw",
-		name: "Locked On Rockets"
-	},
-	houstonrockets: {
-		playlistId: "UUhdTjGHWrl-scbthhYSGB3g",
-		name: "休斯顿火箭官方 YouTube"
-	}
-};
-/**
-* Extracts a YouTube video ID from a URL or text string.
-*/
-function extractYouTubeVideoId(text) {
-	if (!text) return null;
-	const match = text.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/|live\/))([a-zA-Z0-9_-]{11})/i);
-	return match ? match[1] : null;
-}
-/**
-* Extracts a YouTube channel handle (e.g. "@LockedOnRockets") from a URL or text string.
-*/
-function extractYouTubeChannel(text) {
-	if (!text) return null;
-	const match = text.match(/youtube\.com\/@([a-zA-Z0-9_.-]+)/i);
-	return match ? match[1] : null;
-}
-/**
-* Detects any YouTube video or channel embedded in an item's fields.
-*/
-function detectYouTube(item) {
-	const original = item.links?.original ?? "";
-	const directVid = extractYouTubeVideoId(original);
-	if (directVid) return {
-		videoId: directVid,
-		playlistId: null,
-		channelHandle: null,
-		embedUrl: `https://www.youtube-nocookie.com/embed/${directVid}`,
-		originalUrl: original
-	};
-	const candidates = [
-		item.links?.original ?? "",
-		item.summary ?? "",
-		item.x?.text ?? "",
-		item.x?.quoted?.text ?? "",
-		item.x?.quoted?.url ?? "",
-		item.body?.original ?? "",
-		item.body?.zh ?? ""
-	].filter(Boolean);
-	for (const text of candidates) {
-		const vid = extractYouTubeVideoId(text);
-		if (vid) return {
-			videoId: vid,
-			playlistId: null,
-			channelHandle: null,
-			embedUrl: `https://www.youtube-nocookie.com/embed/${vid}`,
-			originalUrl: `https://www.youtube.com/watch?v=${vid}`
-		};
-	}
-	for (const text of candidates) {
-		const handle = extractYouTubeChannel(text);
-		if (handle) {
-			const known = KNOWN_CHANNELS[handle.toLowerCase()];
-			const videoId = known?.defaultVideoId ?? null;
-			const playlistId = known?.playlistId ?? null;
-			let embedUrl;
-			if (videoId) embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
-			else if (playlistId) embedUrl = `https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}`;
-			else embedUrl = `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(handle)}`;
-			return {
-				videoId,
-				playlistId,
-				channelHandle: handle,
-				embedUrl,
-				originalUrl: `https://www.youtube.com/@${handle}`,
-				channelName: known?.name ?? `@${handle}`
-			};
-		}
-	}
-	return null;
-}
-//#endregion
 //#region app/routes/item.tsx
 var item_exports = /* @__PURE__ */ __exportAll({
 	default: () => item_default,
 	headers: () => headers$23,
-	loader: () => loader$32,
+	loader: () => loader$34,
 	meta: () => meta$36
 });
-var PosterSheet$1 = lazy(() => import("./assets/PosterSheet-B6RAC96v.js"));
-async function loader$32({ params, request }) {
+var PosterSheet$1 = lazy(() => import("./assets/PosterSheet-BQKKR0Wu.js"));
+async function loader$34({ params, request }) {
 	return { item: await loadOr404(`/api/site/items/${encodeURIComponent(params.id)}`, { signal: request.signal }) };
 }
 function meta$36({ loaderData }) {
@@ -7530,7 +10246,7 @@ function meta$36({ loaderData }) {
 	});
 }
 function headers$23() {
-	return { "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=120" };
+	return { "Cache-Control": "public, max-age=120, s-maxage=600, stale-while-revalidate=300" };
 }
 /** A 2px accent line across the top that follows long bodies. */
 function ReadingProgress() {
@@ -7567,22 +10283,6 @@ function hostOf(url) {
 		return "";
 	}
 }
-async function shareOrCopy(item) {
-	const url = `${siteUrl()}/items/${item.id}`;
-	try {
-		if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-			await navigator.share({
-				title: item.title,
-				url
-			});
-			return "shared";
-		}
-		await navigator.clipboard.writeText(`${item.title}\n${url}`);
-		return "copied";
-	} catch {
-		return null;
-	}
-}
 var item_default = UNSAFE_withComponentProps(function ItemPage() {
 	const { item } = useLoaderData();
 	const navigate = useNavigate();
@@ -7598,12 +10298,18 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 		return () => clearTimeout(t);
 	}, [toast]);
 	const closePoster = useCallback(() => setPosterOpen(false), []);
-	const openPoster = () => {
-		setPosterRequested(true);
-		setPosterOpen(true);
-	};
+	const [shareOpen, setShareOpen] = useState(false);
 	const share = async () => {
-		if (await shareOrCopy(item) === "copied") setToast("链接已复制");
+		if (typeof navigator !== "undefined" && typeof navigator.share === "function") try {
+			await navigator.share({
+				title: item.title,
+				url: `${siteUrl()}/items/${item.id}`
+			});
+			return;
+		} catch (e) {
+			if (e?.name === "AbortError") return;
+		}
+		setShareOpen(true);
 	};
 	const [translatedData, setTranslatedData] = useState(null);
 	const [showTranslation, setShowTranslation] = useState(false);
@@ -7685,62 +10391,26 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 	const bodyLabel = !item.body ? null : lang === "zh" && item.body.zhKind === "translation" ? "正文 · 中文翻译" : lang === "original" && hasTranslation ? "正文 · 原文" : "正文";
 	const isX = item.channel === "x" && !!item.x;
 	const publishedIso = item.publishedAt ?? item.discoveredAt;
+	const ytInfo = detectYouTube(item);
+	const isVideo = item.category === "videos" || !!ytInfo;
+	const isPodcast = !isVideo && (item.category === "podcasts" || !ytInfo && (!!item.podcast || !!item.links?.original && item.links.original.includes("/episodes/")));
 	const summaryOnly = item.readingMode === "summary-only";
-	const isPodcast = item.category === "podcasts" || !!item.podcast || !!item.links?.original && item.links.original.includes("/episodes/");
 	const showOutline = item.outline.length >= 3;
 	const originalLabel = isX ? "在 X 查看原推" : "打开原文";
 	const related = item.relatedStories.filter((s) => s.publicId !== item.story?.publicId);
-	const ytInfo = detectYouTube(item);
 	const poster = item.x?.media?.[0]?.url ?? item.x?.quoted?.media?.[0]?.url ?? null;
-	const back = () => {
-		if (window.history.state?.idx > 0) navigate(-1);
-		else navigate(item.selected ? "/" : "/all");
+	const backTarget = isVideo ? "/videos" : isPodcast ? "/podcasts" : item.selected ? "/" : "/all";
+	const back = (e) => {
+		if (typeof window !== "undefined" && window.history.length > 1 && window.history.state?.idx > 0) {
+			e.preventDefault();
+			navigate(-1);
+		}
 	};
-	const backButton = /* @__PURE__ */ jsxs("button", {
-		type: "button",
+	const backButton = /* @__PURE__ */ jsxs(Link, {
+		to: backTarget,
 		onClick: back,
 		className: "-ml-1.5 inline-flex h-8 items-center gap-1.5 rounded-full px-1.5 text-[14px] text-ink-2 transition-colors hover:text-ink lg:text-[13px] lg:text-ink-3",
 		children: [/* @__PURE__ */ jsx(IconArrowLeft, { size: 16 }), " 返回"]
-	});
-	const moreMenu = /* @__PURE__ */ jsx(Menu, {
-		label: "更多操作",
-		trigger: /* @__PURE__ */ jsx(IconMenu, { size: 17 }),
-		children: (close) => /* @__PURE__ */ jsxs(Fragment, { children: [
-			/* @__PURE__ */ jsx(MenuItem, {
-				icon: /* @__PURE__ */ jsx(IconShare, { size: 15 }),
-				onSelect: () => {
-					close();
-					share();
-				},
-				children: "分享链接"
-			}),
-			/* @__PURE__ */ jsx(MenuItem, {
-				icon: /* @__PURE__ */ jsx(IconImage, { size: 15 }),
-				onSelect: () => {
-					close();
-					openPoster();
-				},
-				children: "生成分享海报"
-			}),
-			/* @__PURE__ */ jsx(MenuItem, {
-				icon: /* @__PURE__ */ jsx(IconCopy, { size: 15 }),
-				onSelect: async () => {
-					close();
-					try {
-						await navigator.clipboard.writeText(`${siteUrl()}/items/${item.id}`);
-						setToast("链接已复制");
-					} catch {}
-				},
-				children: "复制链接"
-			}),
-			item.markdownAvailable && /* @__PURE__ */ jsx(MenuItem, {
-				icon: /* @__PURE__ */ jsx(IconDownload, { size: 15 }),
-				href: `/items/${item.id}/markdown`,
-				download: true,
-				onSelect: close,
-				children: "导出 Markdown"
-			})
-		] })
 	});
 	const actions = /* @__PURE__ */ jsxs("div", {
 		className: "flex items-center gap-1",
@@ -7760,12 +10430,18 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 				item,
 				size: 32
 			}),
-			moreMenu
+			/* @__PURE__ */ jsx("button", {
+				type: "button",
+				"aria-label": "分享",
+				onClick: share,
+				className: "inline-flex size-8 items-center justify-center rounded-full text-ink-3 hover:text-ink",
+				children: /* @__PURE__ */ jsx(IconShare, { size: 17 })
+			})
 		]
 	});
-	const verdict = (item.selected || item.score !== null) && /* @__PURE__ */ jsxs("div", {
+	const verdict = item.score !== null && /* @__PURE__ */ jsx("div", {
 		className: "flex items-center gap-2",
-		children: [item.selected && /* @__PURE__ */ jsx(SelectedBadge, {}), /* @__PURE__ */ jsx(ScoreLabel, { score: item.score })]
+		children: /* @__PURE__ */ jsx(ScoreLabel, { score: item.score })
 	});
 	const facts = /* @__PURE__ */ jsxs(RailSection, {
 		title: "来源",
@@ -7857,8 +10533,7 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 						onClick: share,
 						className: "inline-flex size-8 items-center justify-center rounded-full text-ink-3 hover:text-ink",
 						children: /* @__PURE__ */ jsx(IconShare, { size: 17 })
-					}),
-					moreMenu
+					})
 				]
 			}),
 			/* @__PURE__ */ jsxs(ArticleLayout, {
@@ -7903,10 +10578,6 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 								/* @__PURE__ */ jsxs("span", {
 									suppressHydrationWarning: true,
 									children: ["· ", relativeTime(publishedIso)]
-								}),
-								item.selected && /* @__PURE__ */ jsx("span", {
-									className: "ml-1 lg:hidden",
-									children: /* @__PURE__ */ jsx(SelectedBadge, {})
 								}),
 								item.score !== null && /* @__PURE__ */ jsx("span", {
 									className: "ml-1 lg:hidden",
@@ -7997,7 +10668,8 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 							className: "mt-4",
 							children: /* @__PURE__ */ jsx(YouTubeEmbed, {
 								info: ytInfo,
-								poster
+								poster,
+								directUrl: item.video?.directUrl
 							})
 						}),
 						isX && item.x.media.length > 0 && (!ytInfo || item.x.media.length > 1) && /* @__PURE__ */ jsx(MediaGallery, {
@@ -8047,6 +10719,10 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 									children: s.title
 								}) }, s.publicId))
 							})]
+						}),
+						/* @__PURE__ */ jsx(CommentSection, {
+							targetType: "item",
+							targetId: item.id
 						})
 					]
 				})]
@@ -8058,6 +10734,69 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 					title: item.title,
 					open: posterOpen,
 					onClose: closePoster
+				})
+			}),
+			shareOpen && /* @__PURE__ */ jsx("div", {
+				className: "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs sm:p-4",
+				onClick: () => setShareOpen(false),
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl bg-surface border border-line p-5 shadow-2xl",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between mb-4",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[15px] font-bold text-ink",
+								children: "分享到社交媒体"
+							}), /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => setShareOpen(false),
+								className: "text-[13px] text-ink-3 hover:text-ink px-2 py-1",
+								children: "关闭"
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "grid grid-cols-3 gap-2.5",
+							children: [
+								/* @__PURE__ */ jsx("a", {
+									href: `https://service.weibo.com/share/share.php?url=${encodeURIComponent(`${siteUrl()}/items/${item.id}`)}&title=${encodeURIComponent(item.title)}`,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									onClick: () => setShareOpen(false),
+									className: "flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line-soft bg-bg py-3 text-[12.5px] font-medium text-ink hover:border-ink-3 transition-colors",
+									children: /* @__PURE__ */ jsx("span", { children: "微博" })
+								}),
+								/* @__PURE__ */ jsx("a", {
+									href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${siteUrl()}/items/${item.id}`)}&text=${encodeURIComponent(item.title)}`,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									onClick: () => setShareOpen(false),
+									className: "flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line-soft bg-bg py-3 text-[12.5px] font-medium text-ink hover:border-ink-3 transition-colors",
+									children: /* @__PURE__ */ jsx("span", { children: "X / Twitter" })
+								}),
+								/* @__PURE__ */ jsx("a", {
+									href: `https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${encodeURIComponent(`${siteUrl()}/items/${item.id}`)}&title=${encodeURIComponent(item.title)}`,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									onClick: () => setShareOpen(false),
+									className: "flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line-soft bg-bg py-3 text-[12.5px] font-medium text-ink hover:border-ink-3 transition-colors",
+									children: /* @__PURE__ */ jsx("span", { children: "QQ 空间" })
+								})
+							]
+						}),
+						/* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: async () => {
+								try {
+									await navigator.clipboard.writeText(`${siteUrl()}/items/${item.id}`);
+									setToast("链接已复制，可粘贴到微信分享");
+								} catch {}
+								setShareOpen(false);
+							},
+							className: "mt-3 w-full rounded-xl border border-line-soft bg-bg py-2.5 text-[13px] font-medium text-ink-2 hover:text-ink transition-colors",
+							children: "复制链接（去微信粘贴）"
+						})
+					]
 				})
 			}),
 			toast && /* @__PURE__ */ jsx("div", {
@@ -8073,10 +10812,10 @@ var item_default = UNSAFE_withComponentProps(function ItemPage() {
 var item_original_exports = /* @__PURE__ */ __exportAll({
 	default: () => item_default,
 	headers: () => headers$23,
-	loader: () => loader$31,
+	loader: () => loader$33,
 	meta: () => meta$36
 });
-async function loader$31({ params, request }) {
+async function loader$33({ params, request }) {
 	return { item: await loadOr404(`/api/site/items/${encodeURIComponent(params.id)}/original`, { signal: request.signal }) };
 }
 //#endregion
@@ -8313,11 +11052,11 @@ function Delta({ trend, pct, className = "" }) {
 var hot_exports = /* @__PURE__ */ __exportAll({
 	default: () => hot_default,
 	headers: () => headers$22,
-	loader: () => loader$30,
+	loader: () => loader$32,
 	meta: () => meta$35
 });
-var PosterSheet = lazy(() => import("./assets/PosterSheet-B6RAC96v.js"));
-async function loader$30({ request }) {
+var PosterSheet = lazy(() => import("./assets/PosterSheet-BQKKR0Wu.js"));
+async function loader$32({ request }) {
 	return { hot: await loadOr404("/api/site/hot", { signal: request.signal }) };
 }
 function meta$35() {
@@ -9128,10 +11867,10 @@ function HeatChart({ points }) {
 var story_exports = /* @__PURE__ */ __exportAll({
 	default: () => story_default,
 	headers: () => headers$21,
-	loader: () => loader$29,
+	loader: () => loader$31,
 	meta: () => meta$34
 });
-async function loader$29({ params, request }) {
+async function loader$31({ params, request }) {
 	const res = await fetch(`${process.env.API_BASE_URL || "http://127.0.0.1:3001"}/api/site/stories/${encodeURIComponent(params.publicId)}`, {
 		redirect: "manual",
 		signal: AbortSignal.any([request.signal, AbortSignal.timeout(15e3)])
@@ -11365,10 +14104,10 @@ function ReportPaper({ report, index }) {
 var report_latest_exports = /* @__PURE__ */ __exportAll({
 	default: () => report_latest_default,
 	headers: () => headers$20,
-	loader: () => loader$28,
+	loader: () => loader$30,
 	meta: () => meta$33
 });
-async function loader$28({ request }) {
+async function loader$30({ request }) {
 	const kind = kindFromPath(new URL(request.url).pathname);
 	const { index, report } = await loadOr404(`/api/site/reports/${kind}/latest-page`, { signal: request.signal });
 	return {
@@ -11411,10 +14150,10 @@ var report_latest_default = UNSAFE_withComponentProps(function ReportLatestPage(
 var daily_archive_exports = /* @__PURE__ */ __exportAll({
 	default: () => daily_archive_default,
 	headers: () => headers$19,
-	loader: () => loader$27,
+	loader: () => loader$29,
 	meta: () => meta$32
 });
-async function loader$27({ request }) {
+async function loader$29({ request }) {
 	const { items: index } = await apiGet("/api/site/reports/daily", { signal: request.signal });
 	return {
 		index,
@@ -11520,7 +14259,7 @@ var daily_archive_default = UNSAFE_withComponentProps(function DailyArchive() {
 var report_detail_exports = /* @__PURE__ */ __exportAll({
 	default: () => report_detail_default,
 	headers: () => headers$18,
-	loader: () => loader$26,
+	loader: () => loader$28,
 	meta: () => meta$31
 });
 var PATTERN = {
@@ -11528,7 +14267,7 @@ var PATTERN = {
 	weekly: /^\d{4}-W\d{2}$/,
 	monthly: /^\d{4}-\d{2}$/
 };
-async function loader$26({ request, params }) {
+async function loader$28({ request, params }) {
 	const kind = kindFromPath(new URL(request.url).pathname);
 	const key = params.key ?? "";
 	if (!PATTERN[kind].test(key)) throw data({ message: "not_found" }, { status: 404 });
@@ -11573,9 +14312,9 @@ var report_detail_default = UNSAFE_withComponentProps(function ReportDetailPage(
 //#region app/routes/topics.tsx
 var topics_exports = /* @__PURE__ */ __exportAll({
 	default: () => topics_default,
-	loader: () => loader$25
+	loader: () => loader$27
 });
-async function loader$25() {
+async function loader$27() {
 	return redirect("/all");
 }
 var topics_default = UNSAFE_withComponentProps(function TopicsPage() {
@@ -11585,9 +14324,9 @@ var topics_default = UNSAFE_withComponentProps(function TopicsPage() {
 //#region app/routes/topic.tsx
 var topic_exports = /* @__PURE__ */ __exportAll({
 	default: () => topic_default,
-	loader: () => loader$24
+	loader: () => loader$26
 });
-async function loader$24() {
+async function loader$26() {
 	return redirect("/all");
 }
 var topic_default = UNSAFE_withComponentProps(function TopicPage() {
@@ -12151,14 +14890,14 @@ function SignalRiver({ sources, focus, onArrive, className = "", children }) {
 var about_exports = /* @__PURE__ */ __exportAll({
 	default: () => about_default,
 	headers: () => headers$17,
-	loader: () => loader$23,
+	loader: () => loader$25,
 	meta: () => meta$30
 });
 /** Shared caches may keep this page for five minutes. */
 function headers$17() {
 	return { "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600" };
 }
-async function loader$23({ request }) {
+async function loader$25({ request }) {
 	const [contact, stats] = await Promise.all([apiGet("/api/site/contact", { signal: request.signal }).catch(() => ({
 		wechatQr: null,
 		feishuQr: null,
@@ -12968,14 +15707,14 @@ function dateHeading(date) {
 var changelog_exports = /* @__PURE__ */ __exportAll({
 	default: () => changelog_default,
 	headers: () => headers$13,
-	loader: () => loader$22,
+	loader: () => loader$24,
 	meta: () => meta$26
 });
 /** Shared caches may keep this page for five minutes. */
 function headers$13() {
 	return { "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600" };
 }
-async function loader$22({ request }) {
+async function loader$24({ request }) {
 	return apiGet("/api/site/changelog", { signal: request.signal });
 }
 function meta$26() {
@@ -13532,7 +16271,7 @@ function headers$11() {
 }
 function meta$24() {
 	return pageMeta({
-		title: "更多",
+		title: "我的",
 		path: "/more",
 		noindex: true
 	});
@@ -13570,9 +16309,9 @@ var GROUPS = [{
 }];
 function Group({ title, children }) {
 	return /* @__PURE__ */ jsxs("section", {
-		className: "card overflow-hidden",
+		className: "-mx-4 border-b border-line-soft lg:mx-0 lg:rounded-2xl lg:border lg:border-line lg:bg-surface lg:overflow-hidden",
 		children: [/* @__PURE__ */ jsx("div", {
-			className: "px-4 pb-1 pt-3 text-[11.5px] text-ink-4",
+			className: "px-4 pb-1.5 pt-3.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-4",
 			children: title
 		}), /* @__PURE__ */ jsx("ul", {
 			className: "divide-y divide-line-soft",
@@ -13583,14 +16322,28 @@ function Group({ title, children }) {
 var more_default = UNSAFE_withComponentProps(function MorePage() {
 	const changelogDot = useChangelogDot(useRouteLoaderData("root")?.changelogVersion ?? null);
 	return /* @__PURE__ */ jsxs("div", {
-		className: "mx-auto max-w-[var(--page-max-reading)] pb-8",
+		className: "pb-8 lg:mx-auto lg:max-w-[var(--page-max-reading)]",
 		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "lg:hidden sticky top-0 z-30 -mx-4 mb-1 flex items-center justify-between border-b border-line-soft bg-bg/95 px-4 py-3 backdrop-blur-md",
+				children: [/* @__PURE__ */ jsx("span", {
+					className: "text-[18px] font-black tracking-tight text-ink",
+					children: "我的"
+				}), /* @__PURE__ */ jsx("span", {
+					className: "text-[11.5px] font-medium text-ink-4",
+					children: SITE.name
+				})]
+			}),
 			/* @__PURE__ */ jsx("h1", {
-				className: "pb-4 pt-5 text-[22px] font-bold text-ink lg:pt-1",
-				children: "更多"
+				className: "hidden lg:block pb-4 pt-1 text-[22px] font-bold text-ink",
+				children: "我的"
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: "space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 2xl:grid-cols-3",
+				className: "my-3",
+				children: /* @__PURE__ */ jsx(MyAccountCard, {})
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "space-y-1 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 2xl:grid-cols-3",
 				children: GROUPS.map((g) => /* @__PURE__ */ jsxs(Group, {
 					title: g.title,
 					children: [g.rows.map((r) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, {
@@ -13792,9 +16545,9 @@ var install_default = UNSAFE_withComponentProps(function InstallGuidePage() {
 							}), /* @__PURE__ */ jsxs("div", {
 								className: "mt-1.5 flex items-center gap-3 text-[12.5px] text-ink-3",
 								children: [
-									/* @__PURE__ */ jsx("span", { children: "版本 v1.2.0" }),
+									/* @__PURE__ */ jsx("span", { children: "版本 v2.1.3" }),
 									/* @__PURE__ */ jsx("span", { children: "·" }),
-									/* @__PURE__ */ jsx("span", { children: "约 12MB" }),
+									/* @__PURE__ */ jsx("span", { children: "约 15MB" }),
 									/* @__PURE__ */ jsx("span", { children: "·" }),
 									/* @__PURE__ */ jsx("span", { children: "Android 7.0+" })
 								]
@@ -13802,10 +16555,10 @@ var install_default = UNSAFE_withComponentProps(function InstallGuidePage() {
 						}), /* @__PURE__ */ jsx("div", {
 							className: "shrink-0",
 							children: /* @__PURE__ */ jsxs("a", {
-								href: "/download/clutchwire.apk?v=14",
-								download: "ClutchWire.apk",
+								href: "/download/clutchwire_2.1.3.apk",
+								download: "ClutchWire_v2.1.3.apk",
 								className: "w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3 text-[14px] font-semibold text-bg shadow-sm transition-all hover:opacity-90 active:scale-[0.98]",
-								children: [/* @__PURE__ */ jsx(IconDownload, { size: 16 }), /* @__PURE__ */ jsx("span", { children: "下载安装包 (12MB)" })]
+								children: [/* @__PURE__ */ jsx(IconDownload, { size: 16 }), /* @__PURE__ */ jsx("span", { children: "下载安装包 (15MB)" })]
 							})
 						})]
 					})
@@ -14162,7 +16915,7 @@ function CodeBlock({ code, lang, title }) {
 var agent_exports = /* @__PURE__ */ __exportAll({
 	default: () => agent_default,
 	headers: () => headers$9,
-	loader: () => loader$21,
+	loader: () => loader$23,
 	meta: () => meta$21
 });
 /** Shared caches may keep this page for five minutes. */
@@ -14202,7 +16955,7 @@ var TABS = [
 		label: "REST API"
 	}
 ];
-async function loader$21({ request }) {
+async function loader$23({ request }) {
 	const tab = new URL(request.url).searchParams.get("tab");
 	let healthy = true;
 	try {
@@ -15240,10 +17993,10 @@ function ResetCalendar({ marks, events, today, historyFrom, now, avatar, selecte
 var codex_reset_exports = /* @__PURE__ */ __exportAll({
 	default: () => codex_reset_default,
 	headers: () => headers$8,
-	loader: () => loader$20,
+	loader: () => loader$22,
 	meta: () => meta$20
 });
-async function loader$20({ request, params }) {
+async function loader$22({ request, params }) {
 	const [data, day] = await Promise.all([loadOr404("/api/site/codex-reset", { signal: request.signal }), params.date ? loadOr404(`/api/site/codex-reset/days/${encodeURIComponent(params.date)}`, { signal: request.signal }) : null]);
 	return {
 		...data,
@@ -16196,7 +18949,7 @@ function Podium({ entries, board }) {
 var leaderboard_exports = /* @__PURE__ */ __exportAll({
 	default: () => leaderboard_default,
 	headers: () => headers$6,
-	loader: () => loader$19,
+	loader: () => loader$21,
 	meta: () => meta$19
 });
 var CATEGORY_KEYS = /* @__PURE__ */ new Set([
@@ -16205,7 +18958,7 @@ var CATEGORY_KEYS = /* @__PURE__ */ new Set([
 	"knowledge",
 	"professional"
 ]);
-async function loader$19({ params, request }) {
+async function loader$21({ params, request }) {
 	const key = params.key ?? "overall";
 	if (params.key !== void 0 && !CATEGORY_KEYS.has(params.key)) throw data({ message: "not_found" }, { status: 404 });
 	return loadOr404(`/api/site/leaderboard/boards/${key}`, { signal: request.signal });
@@ -16370,10 +19123,10 @@ function StatusChip({ status, large = false }) {
 var leaderboard_sources_exports = /* @__PURE__ */ __exportAll({
 	default: () => leaderboard_sources_default,
 	headers: () => headers$5,
-	loader: () => loader$18,
+	loader: () => loader$20,
 	meta: () => meta$18
 });
-async function loader$18({ request }) {
+async function loader$20({ request }) {
 	return loadOr404("/api/site/leaderboard/sources", { signal: request.signal });
 }
 function meta$18() {
@@ -16527,10 +19280,10 @@ var leaderboard_sources_default = UNSAFE_withComponentProps(function Leaderboard
 var leaderboard_source_exports = /* @__PURE__ */ __exportAll({
 	default: () => leaderboard_source_default,
 	headers: () => headers$4,
-	loader: () => loader$17,
+	loader: () => loader$19,
 	meta: () => meta$17
 });
-async function loader$17({ params, request }) {
+async function loader$19({ params, request }) {
 	return loadOr404(`/api/site/leaderboard/sources/${encodeURIComponent(params.key)}`, { signal: request.signal });
 }
 function meta$17({ loaderData }) {
@@ -16793,10 +19546,10 @@ var leaderboard_source_default = UNSAFE_withComponentProps(function LeaderboardS
 var leaderboard_rules_exports = /* @__PURE__ */ __exportAll({
 	default: () => leaderboard_rules_default,
 	headers: () => headers$3,
-	loader: () => loader$16,
+	loader: () => loader$18,
 	meta: () => meta$16
 });
-async function loader$16({ request }) {
+async function loader$18({ request }) {
 	return loadOr404("/api/site/leaderboard/rules", { signal: request.signal });
 }
 function meta$16() {
@@ -17116,10 +19869,10 @@ var leaderboard_rules_default = UNSAFE_withComponentProps(function LeaderboardRu
 var leaderboard_model_exports = /* @__PURE__ */ __exportAll({
 	default: () => leaderboard_model_default,
 	headers: () => headers$2,
-	loader: () => loader$15,
+	loader: () => loader$17,
 	meta: () => meta$15
 });
-async function loader$15({ params, request }) {
+async function loader$17({ params, request }) {
 	return loadOr404(`/api/site/leaderboard/models/${encodeURIComponent(params.slug)}`, { signal: request.signal });
 }
 function meta$15({ loaderData }) {
@@ -17781,7 +20534,7 @@ var leaderboard_model_default = UNSAFE_withComponentProps(function LeaderboardMo
 var admin_login_exports = /* @__PURE__ */ __exportAll({
 	default: () => admin_login_default,
 	headers: () => headers$1,
-	loader: () => loader$14,
+	loader: () => loader$16,
 	meta: () => meta$14
 });
 var ERRORS = {
@@ -17789,7 +20542,7 @@ var ERRORS = {
 	unset: "还没有设置管理员密码：在 .env 里设置 ADMIN_PASSWORD（至少 12 位），重启后再登录。",
 	"too-many": "尝试次数太多，请 15 分钟后再试。"
 };
-async function loader$14({ request }) {
+async function loader$16({ request }) {
 	const url = new URL(request.url);
 	const returnTo = url.searchParams.get("return") ?? "/admin";
 	const options = await apiGet("/api/auth/options", { signal: request.signal }).catch(() => ({
@@ -17979,11 +20732,11 @@ async function adminGet(request, path) {
 var layout_exports = /* @__PURE__ */ __exportAll({
 	default: () => layout_default,
 	headers: () => headers,
-	loader: () => loader$13,
+	loader: () => loader$15,
 	meta: () => meta$13,
 	shouldRevalidate: () => shouldRevalidate
 });
-async function loader$13({ request }) {
+async function loader$15({ request }) {
 	const [me, counts] = await Promise.all([adminGet(request, "/api/admin/me"), adminGet(request, "/api/admin/nav-counts").catch(() => ({}))]);
 	return {
 		me,
@@ -18002,6 +20755,14 @@ var headers = () => ({
 var NAV = [{
 	group: "内容",
 	items: [
+		{
+			to: "/admin/growth",
+			label: "运营数据"
+		},
+		{
+			to: "/admin/users",
+			label: "用户"
+		},
 		{
 			to: "/admin/content",
 			label: "内容诊断"
@@ -18185,13 +20946,327 @@ var layout_default = UNSAFE_withComponentProps(function AdminLayout({ loaderData
 //#region app/routes/admin/index.tsx
 var admin_exports = /* @__PURE__ */ __exportAll({
 	default: () => admin_default,
-	loader: () => loader$12
+	loader: () => loader$14
 });
-function loader$12() {
+function loader$14() {
 	throw redirect("/admin/sources");
 }
 var admin_default = UNSAFE_withComponentProps(function AdminIndex() {
 	return null;
+});
+//#endregion
+//#region app/routes/admin/growth.tsx
+var growth_exports = /* @__PURE__ */ __exportAll({
+	default: () => growth_default,
+	loader: () => loader$13
+});
+async function loader$13({ request }) {
+	return { data: await adminGet(request, "/api/admin/growth") };
+}
+function MetricCard({ label, value, sub }) {
+	return /* @__PURE__ */ jsxs("div", {
+		className: "rounded-xl border border-line bg-surface p-4",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				className: "text-[12px] font-medium text-ink-3",
+				children: label
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "mt-1.5 text-2xl font-black text-ink num tracking-tight",
+				children: value
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "mt-1 text-[11.5px] text-ink-4",
+				children: sub
+			})
+		]
+	});
+}
+var growth_default = UNSAFE_withComponentProps(function AdminGrowthPage({ loaderData }) {
+	const { data } = loaderData;
+	const s = data.summary;
+	return /* @__PURE__ */ jsxs("div", {
+		className: "space-y-6 pb-10",
+		children: [
+			/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h1", {
+				className: "text-xl font-bold text-ink",
+				children: "运营与广告主核心数据看板"
+			}), /* @__PURE__ */ jsx("p", {
+				className: "mt-1 text-[13px] text-ink-3",
+				children: "真实注册用户规模、日活/周活/月活（DAU/WAU/MAU）、留存率与球迷互动沉淀，用于商务合作与广告招商展示"
+			})] }),
+			/* @__PURE__ */ jsxs("div", {
+				className: "grid grid-cols-2 lg:grid-cols-4 gap-3",
+				children: [
+					/* @__PURE__ */ jsx(MetricCard, {
+						label: "累计注册用户",
+						value: s.totalUsers,
+						sub: `今日新增 ${s.todayNewUsers} · 近7日新增 ${s.weekNewUsers}`
+					}),
+					/* @__PURE__ */ jsx(MetricCard, {
+						label: "日活 / 月活 (DAU / MAU)",
+						value: `${s.dau} / ${s.mau}`,
+						sub: `周活 WAU ${s.wau}`
+					}),
+					/* @__PURE__ */ jsx(MetricCard, {
+						label: "次日及后续回访率",
+						value: `${s.retentionNextDayPct}%`,
+						sub: "近30天注册用户次日后回访占比"
+					}),
+					/* @__PURE__ */ jsx(MetricCard, {
+						label: "全站球迷互动",
+						value: s.totalComments + s.totalLikes + s.totalDraftSaves,
+						sub: `评论 ${s.totalComments} · 点赞 ${s.totalLikes} · 选秀存档 ${s.totalDraftSaves}`
+					})
+				]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "rounded-xl border border-line bg-surface overflow-hidden",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "px-4 py-3 border-b border-line-soft flex items-center justify-between",
+					children: [/* @__PURE__ */ jsx("h2", {
+						className: "text-[14px] font-bold text-ink",
+						children: "近 14 天增长与活跃趋势"
+					}), /* @__PURE__ */ jsx("span", {
+						className: "text-[11.5px] text-ink-4",
+						children: "北京时间按日统计"
+					})]
+				}), /* @__PURE__ */ jsx("div", {
+					className: "overflow-x-auto",
+					children: /* @__PURE__ */ jsxs("table", {
+						className: "w-full text-right text-[12.5px] font-mono",
+						children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
+							className: "border-b border-line-soft text-ink-3 font-sans text-[11.5px]",
+							children: [
+								/* @__PURE__ */ jsx("th", {
+									className: "py-2.5 px-4 text-left",
+									children: "日期"
+								}),
+								/* @__PURE__ */ jsx("th", {
+									className: "py-2.5 px-4",
+									children: "新增注册"
+								}),
+								/* @__PURE__ */ jsx("th", {
+									className: "py-2.5 px-4",
+									children: "日活 (DAU)"
+								}),
+								/* @__PURE__ */ jsx("th", {
+									className: "py-2.5 px-4",
+									children: "新增评论"
+								}),
+								/* @__PURE__ */ jsx("th", {
+									className: "py-2.5 px-4",
+									children: "选秀存档"
+								})
+							]
+						}) }), /* @__PURE__ */ jsx("tbody", {
+							className: "divide-y divide-line-soft",
+							children: data.dailySeries.map((d) => /* @__PURE__ */ jsxs("tr", {
+								className: "hover:bg-bg-sunk/40",
+								children: [
+									/* @__PURE__ */ jsx("td", {
+										className: "py-2 px-4 text-left text-ink font-semibold",
+										children: d.date
+									}),
+									/* @__PURE__ */ jsx("td", {
+										className: "py-2 px-4 text-ink-2",
+										children: d.newUsers
+									}),
+									/* @__PURE__ */ jsx("td", {
+										className: "py-2 px-4 text-ink font-bold",
+										children: d.dau
+									}),
+									/* @__PURE__ */ jsx("td", {
+										className: "py-2 px-4 text-ink-2",
+										children: d.comments
+									}),
+									/* @__PURE__ */ jsx("td", {
+										className: "py-2 px-4 text-ink-2",
+										children: d.draftSaves
+									})
+								]
+							}, d.date))
+						})]
+					})
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "grid grid-cols-1 lg:grid-cols-2 gap-4",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "rounded-xl border border-line bg-surface overflow-hidden",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "px-4 py-3 border-b border-line-soft",
+						children: /* @__PURE__ */ jsx("h2", {
+							className: "text-[14px] font-bold text-ink",
+							children: "热门互动内容 Top 10"
+						})
+					}), data.topDiscussed.length === 0 ? /* @__PURE__ */ jsx("div", {
+						className: "p-6 text-center text-[12.5px] text-ink-4",
+						children: "暂无互动数据"
+					}) : /* @__PURE__ */ jsx("div", {
+						className: "divide-y divide-line-soft",
+						children: data.topDiscussed.map((t, i) => /* @__PURE__ */ jsxs("div", {
+							className: "px-4 py-2.5 flex items-center justify-between gap-3 text-[13px]",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "min-w-0 flex items-center gap-2",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "font-mono text-[11.5px] font-bold text-ink-4 w-5",
+									children: i + 1
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-ink font-medium truncate",
+									children: t.title
+								})]
+							}), /* @__PURE__ */ jsxs("span", {
+								className: "text-[11.5px] text-ink-3 font-mono shrink-0",
+								children: [
+									t.commentsCount,
+									" 评 · ",
+									t.likesSum,
+									" 赞"
+								]
+							})]
+						}, `${t.targetType}-${t.targetId}`))
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "rounded-xl border border-line bg-surface overflow-hidden",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "px-4 py-3 border-b border-line-soft",
+						children: /* @__PURE__ */ jsx("h2", {
+							className: "text-[14px] font-bold text-ink",
+							children: "最新注册用户"
+						})
+					}), data.recentUsers.length === 0 ? /* @__PURE__ */ jsx("div", {
+						className: "p-6 text-center text-[12.5px] text-ink-4",
+						children: "暂无注册用户"
+					}) : /* @__PURE__ */ jsx("div", {
+						className: "divide-y divide-line-soft",
+						children: data.recentUsers.map((u) => /* @__PURE__ */ jsxs("div", {
+							className: "px-4 py-2.5 flex items-center justify-between gap-3 text-[12.5px]",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center gap-2 min-w-0",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "size-6 rounded-full flex items-center justify-center text-[10px] font-black text-white shrink-0",
+									style: { backgroundColor: u.avatarColor },
+									children: u.displayName.slice(0, 1).toUpperCase()
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ jsx("div", {
+										className: "font-semibold text-ink truncate",
+										children: u.displayName
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "text-[11px] text-ink-4 truncate",
+										children: ["@", u.username]
+									})]
+								})]
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "text-right text-[11px] text-ink-3 font-mono shrink-0",
+								children: [/* @__PURE__ */ jsxs("div", { children: [
+									u.commentsCount,
+									" 评 · ",
+									u.savesCount,
+									" 档"
+								] }), /* @__PURE__ */ jsx("div", {
+									className: "text-ink-4",
+									children: u.createdAt.slice(0, 10)
+								})]
+							})]
+						}, u.id))
+					})]
+				})]
+			})
+		]
+	});
+});
+//#endregion
+//#region app/routes/admin/users.tsx
+var users_exports = /* @__PURE__ */ __exportAll({
+	default: () => users_default,
+	loader: () => loader$12
+});
+async function loader$12({ request }) {
+	return adminGet(request, "/api/admin/users");
+}
+function formatTime(iso) {
+	try {
+		return new Date(iso).toLocaleString("zh-CN", {
+			timeZone: "Asia/Shanghai",
+			year: "numeric",
+			month: "2-digit",
+			day: "2-digit",
+			hour: "2-digit",
+			minute: "2-digit"
+		});
+	} catch {
+		return iso;
+	}
+}
+var users_default = UNSAFE_withComponentProps(function AdminUsersPage() {
+	const { totalUsers, rows } = useLoaderData();
+	return /* @__PURE__ */ jsxs("div", {
+		className: "space-y-6",
+		children: [/* @__PURE__ */ jsx("div", {
+			className: "flex flex-wrap items-center justify-between gap-3",
+			children: /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h1", {
+				className: "text-2xl font-bold text-ink",
+				children: "注册用户"
+			}), /* @__PURE__ */ jsxs("p", {
+				className: "text-[13px] text-ink-3 mt-1",
+				children: [
+					"当前共有 ",
+					totalUsers,
+					" 位注册用户（最多显示最近 100 位）"
+				]
+			})] })
+		}), /* @__PURE__ */ jsx("div", {
+			className: "card overflow-hidden p-0",
+			children: /* @__PURE__ */ jsx("div", {
+				className: "overflow-x-auto",
+				children: /* @__PURE__ */ jsxs("table", {
+					className: "w-full text-left text-[13px]",
+					children: [/* @__PURE__ */ jsx("thead", {
+						className: "border-b border-line-soft bg-bg text-ink-3",
+						children: /* @__PURE__ */ jsxs("tr", { children: [
+							/* @__PURE__ */ jsx("th", {
+								className: "px-4 py-3 font-medium",
+								children: "ID"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "px-4 py-3 font-medium",
+								children: "用户名"
+							}),
+							/* @__PURE__ */ jsx("th", {
+								className: "px-4 py-3 font-medium",
+								children: "注册时间（北京时间）"
+							})
+						] })
+					}), /* @__PURE__ */ jsx("tbody", {
+						className: "divide-y divide-line-soft",
+						children: rows.length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
+							colSpan: 3,
+							className: "px-4 py-8 text-center text-ink-4",
+							children: "暂无注册用户"
+						}) }) : rows.map((u) => /* @__PURE__ */ jsxs("tr", {
+							className: "hover:bg-bg/60",
+							children: [
+								/* @__PURE__ */ jsx("td", {
+									className: "px-4 py-2.5 mono text-ink-4",
+									children: u.id
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "px-4 py-2.5 font-medium text-ink",
+									children: u.username
+								}),
+								/* @__PURE__ */ jsx("td", {
+									className: "px-4 py-2.5 mono text-ink-3",
+									children: formatTime(u.created_at)
+								})
+							]
+						}, u.id))
+					})]
+				})
+			})
+		})]
+	});
 });
 //#endregion
 //#region app/features/admin/labels.ts
@@ -23431,7 +26506,7 @@ var audit_default = UNSAFE_withComponentProps(function Audit({ loaderData }) {
 //#region \0virtual:react-router/server-manifest
 var server_manifest_default = {
 	"entry": {
-		"module": "/assets/entry.client-6tyZgf_X.js",
+		"module": "/assets/entry.client-DYaOG7_f.js",
 		"imports": [],
 		"css": []
 	},
@@ -23449,15 +26524,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": true,
-			"module": "/assets/root-CMNy9bgd.js",
+			"module": "/assets/root-CMgiRlmy.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/Sidebar-C9wG6cjZ.js",
-				"/assets/Chrome-Blw614G1.js",
-				"/assets/features-DbRQZ5Mo.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/Sidebar-lwKs1rbu.js",
+				"/assets/Chrome-BoawWrkl.js",
+				"/assets/features-BkG2uDEc.js"
 			],
-			"css": ["/assets/root-iG8uZB8c.css"],
+			"css": ["/assets/root-Dek2JN3d.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -23476,8 +26551,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-Be1aHk1h.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js"],
+			"module": "/assets/home-C9-UZl-q.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -23493,20 +26568,20 @@ var server_manifest_default = {
 			"hasAction": false,
 			"hasLoader": true,
 			"hasClientAction": false,
-			"hasClientLoader": false,
+			"hasClientLoader": true,
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/all-CCHcgOv4.js",
+			"module": "/assets/all-H38Uwdkr.js",
 			"imports": [
-				"/assets/all-6u1Xsths.js",
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/Filters-CtFXvnz3.js"
+				"/assets/all-DgyeIK1i.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/Filters-DSxYc00K.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
-			"clientLoaderModule": void 0,
+			"clientLoaderModule": "/assets/all-client-loader-COdYx87n.js",
 			"clientMiddlewareModule": void 0,
 			"hydrateFallbackModule": void 0
 		},
@@ -23519,15 +26594,15 @@ var server_manifest_default = {
 			"hasAction": false,
 			"hasLoader": true,
 			"hasClientAction": false,
-			"hasClientLoader": false,
+			"hasClientLoader": true,
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/podcasts-Cs9oErOv.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/podcasts-main-DDx2JeBZ.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
-			"clientLoaderModule": void 0,
+			"clientLoaderModule": "/assets/podcasts-client-loader-COdYx87n.js",
 			"clientMiddlewareModule": void 0,
 			"hydrateFallbackModule": void 0
 		},
@@ -23540,15 +26615,15 @@ var server_manifest_default = {
 			"hasAction": false,
 			"hasLoader": true,
 			"hasClientAction": false,
-			"hasClientLoader": false,
+			"hasClientLoader": true,
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/videos-C9xc9nST.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/videos-main-BjiLAWtP.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
-			"clientLoaderModule": void 0,
+			"clientLoaderModule": "/assets/videos-client-loader-COdYx87n.js",
 			"clientMiddlewareModule": void 0,
 			"hydrateFallbackModule": void 0
 		},
@@ -23561,15 +26636,19 @@ var server_manifest_default = {
 			"hasAction": false,
 			"hasLoader": true,
 			"hasClientAction": false,
-			"hasClientLoader": false,
+			"hasClientLoader": true,
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/schedule-C3pq-BaM.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/schedule-main-5wJQwv5k.js",
+			"imports": [
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/CommentSection-GmTgjb5t.js"
+			],
 			"css": [],
 			"clientActionModule": void 0,
-			"clientLoaderModule": void 0,
+			"clientLoaderModule": "/assets/schedule-client-loader-DrdrJC16.js",
 			"clientMiddlewareModule": void 0,
 			"hydrateFallbackModule": void 0
 		},
@@ -23586,12 +26665,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/search-busy-DTXrd8dt.js",
+			"module": "/assets/search-busy-CzlQMDT6.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/all-6u1Xsths.js",
-				"/assets/Filters-CtFXvnz3.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/all-DgyeIK1i.js",
+				"/assets/Filters-DSxYc00K.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23612,12 +26691,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/search-busy-DTXrd8dt.js",
+			"module": "/assets/search-busy-CzlQMDT6.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/all-6u1Xsths.js",
-				"/assets/Filters-CtFXvnz3.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/all-DgyeIK1i.js",
+				"/assets/Filters-DSxYc00K.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23638,11 +26717,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/item-IIfCZiqT.js",
+			"module": "/assets/item-CLcGJXGk.js",
 			"imports": [
-				"/assets/item-B3nD-X56.js",
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js"
+				"/assets/item-bzehmF9K.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/CommentSection-GmTgjb5t.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23663,11 +26743,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/item-original-IIfCZiqT.js",
+			"module": "/assets/item-original-CLcGJXGk.js",
 			"imports": [
-				"/assets/item-B3nD-X56.js",
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js"
+				"/assets/item-bzehmF9K.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/CommentSection-GmTgjb5t.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23688,11 +26769,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/hot-BirAs1sL.js",
+			"module": "/assets/hot-Bg8ziVpU.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/Filters-CtFXvnz3.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/Filters-DSxYc00K.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23713,8 +26794,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/story-D1CobGx9.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/story-L6XhBh9p.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -23734,11 +26815,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/report-latest-kstUbv58.js",
+			"module": "/assets/report-latest-CM55IQlp.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ReportPaper-C2r44rVz.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ReportPaper-DGPrapNd.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23759,11 +26840,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/daily-archive-DgyzLTT0.js",
+			"module": "/assets/daily-archive-DYb9h91o.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ReportPaper-C2r44rVz.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ReportPaper-DGPrapNd.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23784,11 +26865,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/report-detail-DfGplee6.js",
+			"module": "/assets/report-detail-ru8r5yRw.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ReportPaper-C2r44rVz.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ReportPaper-DGPrapNd.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23809,11 +26890,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/report-latest-kstUbv58.js",
+			"module": "/assets/report-latest-CM55IQlp.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ReportPaper-C2r44rVz.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ReportPaper-DGPrapNd.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23834,11 +26915,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/report-detail-DfGplee6.js",
+			"module": "/assets/report-detail-ru8r5yRw.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ReportPaper-C2r44rVz.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ReportPaper-DGPrapNd.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23859,11 +26940,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/report-latest-kstUbv58.js",
+			"module": "/assets/report-latest-CM55IQlp.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ReportPaper-C2r44rVz.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ReportPaper-DGPrapNd.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23884,11 +26965,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/report-detail-DfGplee6.js",
+			"module": "/assets/report-detail-ru8r5yRw.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ReportPaper-C2r44rVz.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ReportPaper-DGPrapNd.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -23909,8 +26990,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/topics-CbkCNoUZ.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js"],
+			"module": "/assets/topics-mqakW2M8.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -23930,8 +27011,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/topic-CbkCNoUZ.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js"],
+			"module": "/assets/topic-mqakW2M8.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -23951,8 +27032,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/topic-CbkCNoUZ.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js"],
+			"module": "/assets/topic-mqakW2M8.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -23972,8 +27053,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/about-BCPqyXzn.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/about-Bwzdhbgf.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -23993,8 +27074,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/sponsor-CS8tl0Qj.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/sponsor-D89hF0En.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24014,11 +27095,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/terms-Dixndj-E.js",
+			"module": "/assets/terms-zXurv-Z0.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/CopyPage-BzckJApB.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/CopyPage-BrflNK1m.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24039,11 +27120,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/privacy-CXAc80Hk.js",
+			"module": "/assets/privacy-DipTJi-z.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/CopyPage-BzckJApB.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/CopyPage-BrflNK1m.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24064,8 +27145,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/changelog-DJ3K-Sj5.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/changelog-BWiT5RxA.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24085,8 +27166,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/feedback-JHVBu-Gi.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/feedback-3vKjdXwC.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24106,12 +27187,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/more-B70UOqAu.js",
+			"module": "/assets/more-DS9dSvGX.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/Sidebar-C9wG6cjZ.js",
-				"/assets/features-DbRQZ5Mo.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/Sidebar-lwKs1rbu.js",
+				"/assets/features-BkG2uDEc.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24132,8 +27213,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/install--WLAcnnr.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/install-Bcrru5A9.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24153,8 +27234,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/starred-DOfoM4Qr.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/starred-DAYyX9pH.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24174,11 +27255,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/agent-DDOAdM1S.js",
+			"module": "/assets/agent-BbRYUyYz.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/features-DbRQZ5Mo.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/features-BkG2uDEc.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24199,8 +27280,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/codex-reset-CY9lhKHZ.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/codex-reset-DvnhpwKR.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24220,8 +27301,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/codex-reset-CY9lhKHZ.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/codex-reset-DvnhpwKR.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24241,8 +27322,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/leaderboard-boards-BFdCdYNS.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/leaderboard-boards-WmuYZvcK.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24262,12 +27343,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/leaderboard-BT8V6e45.js",
+			"module": "/assets/leaderboard-DOwKrxcX.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/leaderboard-B_82JODD.js",
-				"/assets/Evidence-D5oM9MGM.js"
+				"/assets/Evidence-Dwcn3gcM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24288,12 +27369,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/leaderboard-BT8V6e45.js",
+			"module": "/assets/leaderboard-DOwKrxcX.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/leaderboard-B_82JODD.js",
-				"/assets/Evidence-D5oM9MGM.js"
+				"/assets/Evidence-Dwcn3gcM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24314,11 +27395,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/leaderboard-sources-CxpjTKKJ.js",
+			"module": "/assets/leaderboard-sources-C55gNe1U.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/StatusChip-BZDSWyyQ.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/StatusChip-BKGd2WF-.js",
 				"/assets/leaderboard-B_82JODD.js"
 			],
 			"css": [],
@@ -24340,11 +27421,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/leaderboard-source-C8YBQsoe.js",
+			"module": "/assets/leaderboard-source-DIcwaXPX.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/StatusChip-BZDSWyyQ.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/StatusChip-BKGd2WF-.js",
 				"/assets/leaderboard-B_82JODD.js"
 			],
 			"css": [],
@@ -24366,8 +27447,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/leaderboard-rules-BDMtKtOL.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/leaderboard-rules-CtLdkm8t.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24387,11 +27468,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/leaderboard-model-B6KpvkId.js",
+			"module": "/assets/leaderboard-model-ChdDIl4h.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/Evidence-D5oM9MGM.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/Evidence-Dwcn3gcM.js",
 				"/assets/leaderboard-B_82JODD.js"
 			],
 			"css": [],
@@ -24413,8 +27494,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/admin-login-WtChonUp.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js", "/assets/shared-D1U31cjg.js"],
+			"module": "/assets/admin-login-DY_-1oNZ.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js", "/assets/shared-B8k1QC81.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24434,14 +27515,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/layout-BobbSh2x.js",
+			"module": "/assets/layout-DY3y1jPf.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/features-DbRQZ5Mo.js",
-				"/assets/Chrome-Blw614G1.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/features-BkG2uDEc.js",
+				"/assets/Chrome-BoawWrkl.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24462,8 +27543,50 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/index-CbkCNoUZ.js",
-			"imports": ["/assets/entry.client-6tyZgf_X.js"],
+			"module": "/assets/index-mqakW2M8.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js"],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"routes/admin/growth": {
+			"id": "routes/admin/growth",
+			"parentId": "admin-layout",
+			"path": "admin/growth",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": true,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/growth-Bw-SoKKd.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js"],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"routes/admin/users": {
+			"id": "routes/admin/users",
+			"parentId": "admin-layout",
+			"path": "admin/users",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": true,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/users-BmPFT7pV.js",
+			"imports": ["/assets/entry.client-DYaOG7_f.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -24483,13 +27606,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/content-DwkrJfXN.js",
+			"module": "/assets/content-DvEBiu4y.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/labels-vA-4i93T.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/motion-CuSVH8Op.js"
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/motion-DPQ-6BaK.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24510,15 +27633,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/content-item-CJSceVFl.js",
+			"module": "/assets/content-item-BmTYzQdC.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/labels-vA-4i93T.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24539,13 +27662,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/sources-2RW4I8F7.js",
+			"module": "/assets/sources-DmNU0kUy.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/labels-vA-4i93T.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/motion-CuSVH8Op.js"
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/motion-DPQ-6BaK.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24566,15 +27689,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/source-new-CblTIg6D.js",
+			"module": "/assets/source-new-Dd-A6EWY.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/labels-vA-4i93T.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24595,15 +27718,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/source-D1zwbt0k.js",
+			"module": "/assets/source-Ba2NSSdC.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/labels-vA-4i93T.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24624,14 +27747,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/monitor-IPvBJa7a.js",
+			"module": "/assets/monitor-DJb99AhW.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24652,15 +27775,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/feedback-BpbuKzYw.js",
+			"module": "/assets/feedback-DZi9p0Dp.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
 				"/assets/labels-vA-4i93T.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24681,14 +27804,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/runs-D1SgdPqF.js",
+			"module": "/assets/runs-BdB_h3gd.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24709,14 +27832,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/models-Diep0nF2.js",
+			"module": "/assets/models-VPCicho1.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js",
-				"/assets/toast-BQPDoh_d.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js",
+				"/assets/toast-BuVukQoM.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24737,14 +27860,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/selectbench-DbAXeCod.js",
+			"module": "/assets/selectbench-C22r8e2n.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/toast-BQPDoh_d.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/toast-BuVukQoM.js",
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24765,12 +27888,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/selectbench-run-Nf3-tSmV.js",
+			"module": "/assets/selectbench-run-DNI5oAAp.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/motion-CuSVH8Op.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/motion-DPQ-6BaK.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24791,14 +27914,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/settings-BN53OiQx.js",
+			"module": "/assets/settings-anGv2EsZ.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/toast-BQPDoh_d.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/action-CRyC0vm2.js",
-				"/assets/motion-CuSVH8Op.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/toast-BuVukQoM.js",
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/action-DKnHdYG0.js",
+				"/assets/motion-DPQ-6BaK.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24819,12 +27942,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/audit-B3q6ddbk.js",
+			"module": "/assets/audit-BckX2V3x.js",
 			"imports": [
-				"/assets/entry.client-6tyZgf_X.js",
-				"/assets/shared-D1U31cjg.js",
-				"/assets/ui-bcJdyzHy.js",
-				"/assets/motion-CuSVH8Op.js"
+				"/assets/entry.client-DYaOG7_f.js",
+				"/assets/shared-B8k1QC81.js",
+				"/assets/ui-DeQLS4kS.js",
+				"/assets/motion-DPQ-6BaK.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -24833,8 +27956,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-9a3ed372.js",
-	"version": "9a3ed372",
+	"url": "/assets/manifest-ce64d821.js",
+	"version": "ce64d821",
 	"sri": void 0
 };
 //#endregion
@@ -25203,6 +28326,22 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: admin_exports
+	},
+	"routes/admin/growth": {
+		id: "routes/admin/growth",
+		parentId: "admin-layout",
+		path: "admin/growth",
+		index: void 0,
+		caseSensitive: void 0,
+		module: growth_exports
+	},
+	"routes/admin/users": {
+		id: "routes/admin/users",
+		parentId: "admin-layout",
+		path: "admin/users",
+		index: void 0,
+		caseSensitive: void 0,
+		module: users_exports
 	},
 	"routes/admin/content": {
 		id: "routes/admin/content",
